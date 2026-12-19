@@ -1,0 +1,37 @@
+{
+  "title": "Terms of Service – AI Face Generator",
+  "description": "The terms for using AI Face Generator: what the service provides, how generated faces may be used, acceptable use, and billing terms for paid plans.",
+  "h1": "Terms of service",
+  "heroText": "Plain-language terms for using this site and its paid plans. By using the site you accept them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "using-the-service",
+      "title": "Using the service",
+      "body": "AI Face Generator produces synthetic faces that depict no real person and offers them as-is, without warranty. The free generator runs in your browser; paid plans add resolution and download allowances as described on the [pricing page](/pricing/). We may change or end features, and we will keep this page current if we do."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Generated faces depict no real person, but respect for personality rights still governs how you use them: do not use an image to impersonate anyone, real or fictional, in a way that deceives; do not use it for misleading profiles, false endorsements or material that would be unlawful. You may use the images you download in your own projects; the homepage's licensing section gives the details."
+    },
+    {
+      "id": "billing-terms",
+      "title": "Billing terms",
+      "body": "Subscriptions renew automatically until cancelled, and cancelling stops the next charge while keeping access until the period you paid for ends. One-time face packs are charged once. Refunds follow the [refund policy](/refund/); billing questions go through the [contact form](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Service",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Face Generator"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Face Generator"
+    }
+  }
+}

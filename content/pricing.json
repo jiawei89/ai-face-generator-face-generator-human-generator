@@ -1,0 +1,152 @@
+{
+  "title": "AI Face Generator Pricing – Plans & Downloads",
+  "description": "Free faces in your browser, or a plan for 2048 px resolution and batch downloads. Pro from $9.99/month, Studio from $19.99/month, or a one-time face pack. Cancel anytime.",
+  "h1": "AI Face Generator pricing",
+  "heroText": "The free tool in your browser covers most jobs. These plans are for teams and creators who need higher resolution, batch downloads and more of them each month.",
+  "ctas": [
+    {
+      "label": "Get Pro – first month $1",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "Buy the Face Pack",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "face_pack_20",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Every paid plan keeps the same generator; what you buy is resolution and volume. Yearly billing saves 17% against paying monthly.",
+      "items": [
+        {
+          "title": "Free – $0",
+          "body": "The generator as you already know it: free, no sign-up, runs in your browser, watermark-free PNG downloads. Start from the [homepage](/)."
+        },
+        {
+          "title": "Pro – first month $1, then $9.99/month",
+          "body": "New customers pay $1 for the first month, then $9.99/month, cancel anytime. 50 downloads a month at up to 2048 px."
+        },
+        {
+          "title": "Pro yearly – $8.25/month, billed $99 yearly",
+          "body": "Save 17% against the monthly plan. The same 50 downloads a month and 2048 px, on one yearly bill."
+        },
+        {
+          "title": "Studio – $19.99/month",
+          "body": "For teams that ship faces daily: 200 downloads a month at up to 2048 px, cancel anytime."
+        },
+        {
+          "title": "Studio yearly – $16.58/month, billed $199 yearly",
+          "body": "Save 17% against monthly. The same 200 downloads a month and 2048 px, billed once a year."
+        },
+        {
+          "title": "Face Pack - 20 – $19 once",
+          "body": "A one-time purchase, no subscription: 20 downloads at up to 2048 px. Good for a single project."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "One glance, the differences only.",
+      "table": {
+        "caption": "Plan comparison",
+        "columns": [
+          "Free",
+          "Pro",
+          "Studio",
+          "Face Pack – 20"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Monthly downloads",
+              "Every generation in your browser is downloadable",
+              "50",
+              "200"
+            ],
+            "status": "working",
+            "recordKey": "cmp-downloads",
+            "observedAt": "2026-12-19"
+          },
+          {
+            "cells": [
+              "Highest resolution",
+              "As generated in your browser",
+              "2048 px",
+              "2048 px"
+            ],
+            "status": "working",
+            "recordKey": "cmp-resolution",
+            "observedAt": "2026-12-19"
+          },
+          {
+            "cells": [
+              "Billing",
+              "Free",
+              "Monthly or yearly",
+              "Monthly or yearly"
+            ],
+            "status": "working",
+            "recordKey": "cmp-billing",
+            "observedAt": "2026-12-19"
+          }
+        ],
+        "lastCheckedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "The five things buyers ask most, answered once here."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When am I charged?",
+      "answer": "Monthly plans renew on the same date each month and yearly plans once a year. Your first Pro month costs $1 if you are a new customer, then the regular monthly price from month two."
+    },
+    {
+      "question": "Can I cancel anytime?",
+      "answer": "Yes. Cancel from your account and you keep access, and your downloads allowance, until the end of the period you already paid for."
+    },
+    {
+      "question": "What is the refund policy?",
+      "answer": "Refunds follow the terms on the [refund policy page](/refund/). If a purchase does not work as described, [contact us](/contact/) with the details and we will make it right."
+    },
+    {
+      "question": "Do Face Pack downloads expire?",
+      "answer": "No. A one-time face pack is yours until the downloads are used; nothing resets monthly and nothing lapses."
+    },
+    {
+      "question": "Which payment methods do you accept?",
+      "answer": "Checkout runs on Stripe, so major credit and debit cards are accepted. Payments are processed by Stripe; card details never touch this site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "AI Face Generator plans",
+    "description": "Plans for the AI Face Generator: a free in-browser tool plus paid tiers for higher resolution and batch downloads.",
+    "brand": {
+      "@type": "Brand",
+      "name": "AI Face Generator"
+    }
+  }
+}

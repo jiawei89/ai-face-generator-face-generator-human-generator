@@ -1,0 +1,227 @@
+{
+  "title": "AI Face Generator – Free, No Watermark, No Sign-Up",
+  "description": "Free AI face generator that runs in your browser. Pick age, sex, ethnicity, emotion, glasses and hair, then download a watermark-free photorealistic face. No sign-up.",
+  "h1": "AI Face Generator",
+  "heroText": "Create a photorealistic face that depicts no real person, right in your browser. Set the look you need — sex, age, ethnicity, emotion, glasses, hair — or tap for a random one, then download the result as a watermark-free PNG. Nothing is uploaded and there is no sign-up. Need a face with no settings at all? The [random face generator](/random-face-generator/) gives you one in a single tap.",
+  "ctas": [
+    {
+      "label": "See Pro plans for batch downloads",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "create-the-face-you-need",
+      "title": "Create the face you need",
+      "body": "Every project needs a different person. You choose the traits, the model renders the rest, and each result is a face that belongs to no one.",
+      "items": [
+        {
+          "title": "Sex and age",
+          "body": "Generate an adult of any age range, from young adults to seniors, as a man or a woman."
+        },
+        {
+          "title": "Ethnicity and skin tone",
+          "body": "Produce faces across a range of ethnic appearances, so your set of placeholder faces reflects the audience you are designing for."
+        },
+        {
+          "title": "Emotion",
+          "body": "Ask for a neutral portrait or a specific expression, from a smile to a serious look."
+        },
+        {
+          "title": "Glasses and hair",
+          "body": "Add eyewear and steer the hairstyle, so the face matches the character brief instead of fighting it."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "The whole generation runs on your device. Nothing is uploaded and nothing reaches a server, and the face you download exists only where you made it.",
+      "steps": [
+        {
+          "title": "Choose your settings",
+          "body": "Pick the traits you want, or leave everything unset and let the tool choose. Either way you start from a random seed, which is the number that makes this exact face reproducible."
+        },
+        {
+          "title": "The model renders in your browser",
+          "body": "A generative neural network turns that seed into a photorealistic face on your computer, using its own processor and graphics chip. The face is drawn, not retrieved: no two seeds produce the same person."
+        },
+        {
+          "title": "Download the PNG",
+          "body": "The finished portrait saves straight from the page as a watermark-free, high resolution PNG file. You can download as many faces as you like — no counter, no trial clock."
+        },
+        {
+          "title": "Tweak and repeat",
+          "body": "Not the right person? Change one trait and the same seed renders a new variation, or take a fresh seed for a completely different face."
+        }
+      ]
+    },
+    {
+      "id": "licensing",
+      "title": "Licensing and commercial use",
+      "body": "Every face you download from the free tool is yours to use, including commercial use in ads, products, websites and client work. The portraits depict people who do not exist, so there is no model release to chase and no personality rights to clear — that is the point of a synthetic face.",
+      "items": [
+        {
+          "title": "What you may do",
+          "body": "Use downloaded faces in designs, mockups, avatar systems, test data and marketing material, for personal or commercial projects alike. The full terms live in our [Terms of Service](/terms/)."
+        },
+        {
+          "title": "How this differs from paid trials elsewhere",
+          "body": "Other generators gate the clean output behind a subscription or stamp trial images with a watermark: Generated Photos, for example, puts a watermark on everything its 3-day trial produces (its [Face Generator page](https://generated.photos/face-generator/new), read 19 Dec 2026). Here the download you get on the first click is the clean file."
+        },
+        {
+          "title": "When to step up to a paid plan",
+          "body": "If a project needs dozens of faces at once or exports above the standard output, the Pro plans on our [pricing page](/pricing/) add batch downloads and higher-resolution exports."
+        }
+      ]
+    },
+    {
+      "id": "who-uses-it",
+      "title": "What teams use it for",
+      "body": "A synthetic portrait solves the same problem in many jobs: you need a believable human face, fast, without hiring a model or licensing a photo.",
+      "items": [
+        {
+          "title": "Marketing visuals",
+          "body": "Draft campaign layouts with representative faces before anyone books a photoshoot."
+        },
+        {
+          "title": "Avatars and profile pictures",
+          "body": "Fill an app or community with distinct, realistic-looking profiles that belong to nobody."
+        },
+        {
+          "title": "Placeholder faces for design",
+          "body": "Drop believable portraits into wireframes and client presentations instead of stock photos of real people."
+        },
+        {
+          "title": "Test data",
+          "body": "Populate a database or a form's avatar field with varied faces when you are building or QA-ing software."
+        },
+        {
+          "title": "Game and story characters",
+          "body": "Sketch casting and character sheets with faces that match a written brief before commissioning art."
+        },
+        {
+          "title": "Teaching and research material",
+          "body": "Illustrate material about identity, privacy or machine learning with images that carry no personal data."
+        }
+      ]
+    },
+    {
+      "id": "honest-limits",
+      "title": "What to expect",
+      "body": "Two honest limits, stated plainly.",
+      "items": [
+        {
+          "title": "Speed depends on your device",
+          "body": "Because the model runs locally, generation takes longer on an older phone than on a recent laptop, and the first face waits for the model to load. After that, each face is quick."
+        },
+        {
+          "title": "Something looks off?",
+          "body": "If a face comes out with a flaw the settings cannot fix, regenerate with a new seed. If a trait you need is missing, tell us through the form on the [contact page](/contact/) — requests from visitors shape what gets built next."
+        }
+      ]
+    },
+    {
+      "id": "start-generating",
+      "title": "Start generating",
+      "body": "Scroll up, pick your traits or none at all, and download your first face in under a minute."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the AI face generator really free?",
+      "answer": "Yes. The tool on this page runs in your browser at no charge and asks for no account. You can generate and download watermark-free faces as many times as you like. Paid plans exist only for batch downloads and higher-resolution exports."
+    },
+    {
+      "question": "Can I use the generated faces for commercial work?",
+      "answer": "Yes. Faces you download are synthetic portraits of people who do not exist, and you may use them in commercial projects — advertising, apps, websites, client work — under the terms on our Terms of Service page."
+    },
+    {
+      "question": "Do these faces depict real people?",
+      "answer": "No. Each face is rendered from a random seed by a generative model, not retrieved from a photo database. The result is a person who was never photographed, which is why no model release or personality-rights clearance is needed."
+    },
+    {
+      "question": "What file do I get, and how large is it?",
+      "answer": "Each face downloads as a watermark-free PNG portrait. The free tool produces the standard output size; paid plans export at higher resolution, up to 2048 px."
+    },
+    {
+      "question": "Are my uploads or results stored on your servers?",
+      "answer": "There is nothing to store. Generation happens on your device, and the image never leaves your browser unless you choose to download or share it. Details are on our [privacy policy](/privacy/) page."
+    },
+    {
+      "question": "Who runs this site?",
+      "answer": "AI Face Generator is an independent site run by its owner. It is not affiliated with any other face-generation service named on these pages."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Face Generator",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web",
+        "description": "Generates photorealistic synthetic faces of people who do not exist in the visitor's browser, from a random seed and visitor-set attributes, returning a downloadable watermark-free PNG.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the AI face generator really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The tool on this page runs in your browser at no charge and asks for no account. You can generate and download watermark-free faces as many times as you like. Paid plans exist only for batch downloads and higher-resolution exports."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the generated faces for commercial work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Faces you download are synthetic portraits of people who do not exist, and you may use them in commercial projects under the site's Terms of Service."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do these faces depict real people?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Each face is rendered from a random seed by a generative model, not retrieved from a photo database."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What file do I get, and how large is it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each face downloads as a watermark-free PNG portrait. The free tool produces the standard output size; paid plans export at higher resolution, up to 2048 px."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my uploads or results stored on your servers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There is nothing to store. Generation happens on your device, and the image never leaves your browser unless you choose to download or share it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who runs this site?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AI Face Generator is an independent site run by its owner. It is not affiliated with any other face-generation service named on these pages."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

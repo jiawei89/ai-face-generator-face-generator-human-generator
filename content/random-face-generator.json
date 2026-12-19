@@ -1,0 +1,121 @@
+{
+  "title": "Random Face Generator – Free AI Faces, One Click",
+  "description": "Get a random face in one click, free and right in your browser. Every synthetic face depicts no real person, and downloads come as watermark-free PNGs. No sign-up.",
+  "h1": "Random Face Generator",
+  "heroText": "Tap once and this random face generator hands you a photorealistic synthetic face of someone who is not a real person. It is free, needs no sign-up, runs entirely in your browser, and the download is a clean, watermark-free PNG.",
+  "ctas": [
+    {
+      "label": "Generate a random face",
+      "href": "/random-face-generator/",
+      "primary": true
+    },
+    {
+      "label": "See what the paid plans add",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "There is nothing to configure and nothing to learn. The whole run takes a few seconds, and every step happens on your device.",
+      "steps": [
+        {
+          "title": "Open the page",
+          "body": "The generator is already set up for random results, so there are no parameters to pick and no prompt to write."
+        },
+        {
+          "title": "Tap generate",
+          "body": "One tap produces a face from a random seed. Your browser does the work, so no photo or personal data is uploaded anywhere."
+        },
+        {
+          "title": "Download the PNG",
+          "body": "Save the face you like as a photorealistic PNG with no watermark on it. Not quite right? Tap again for fresh face variations until one fits the project."
+        }
+      ]
+    },
+    {
+      "id": "what-you-get",
+      "title": "What you get",
+      "body": "One tap, one usable image. Every result shares three qualities.",
+      "items": [
+        {
+          "title": "A watermark-free PNG",
+          "body": "The download is the full image, clean and ready to drop into a mockup, a slide or a design file."
+        },
+        {
+          "title": "Photorealistic quality",
+          "body": "Results are rendered to look like studio portraits: believable skin, lighting and framing, not obvious render artifacts."
+        },
+        {
+          "title": "A face of nobody",
+          "body": "Each result is a synthetic face that depicts no real person, so there is no private individual behind the picture you publish."
+        }
+      ]
+    },
+    {
+      "id": "when-to-use-it",
+      "title": "When a random face helps",
+      "body": "A random face generator earns its keep wherever you need a believable human image fast, without hiring, shooting or licensing a photo of a real model.",
+      "items": [
+        {
+          "title": "Placeholder faces",
+          "body": "Fill wireframes, layout drafts and client presentations with convincing faces while the real assets are still in production."
+        },
+        {
+          "title": "Character and avatar starting points",
+          "body": "Grab a base look for a game, story or profile concept, then refine it in your own tools."
+        },
+        {
+          "title": "Test and demo data",
+          "body": "Populate staging environments, sample galleries and UI demos with faces that belong to no one."
+        }
+      ]
+    },
+    {
+      "id": "how-it-compares",
+      "title": "Random or by parameters?",
+      "body": "This page is the one-tap route. For a face you steer, the full face generator on the [homepage](/) takes attributes like sex, age, emotion and glasses, the way [Generated Photos' parameter-based Face Generator](https://generated.photos/face-generator/new) does (as of 19 Dec 2026). The generator here runs entirely in your browser, so it stays free: nothing is sent to a server, and there is no per-image cost to pass on. If you need higher resolution or batch downloads, the [paid plans](/pricing/) sell those."
+    },
+    {
+      "id": "get-your-face",
+      "title": "Get your next face",
+      "body": "Scroll up and tap generate. Questions or a result that looks off? [Tell us through the contact page](/contact/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are the generated faces real people?",
+      "answer": "No. Every image is a synthetic face produced from a random seed, not a photograph of any existing person. That is the point of the tool: you get a believable portrait without borrowing anyone's likeness."
+    },
+    {
+      "question": "Can I use the downloaded images in my projects?",
+      "answer": "Yes. Downloads are watermark-free PNGs with no real person depicted, and the site's licensing section on the homepage explains how you may use them."
+    },
+    {
+      "question": "Is the random face generator really free?",
+      "answer": "Yes. It runs in your own browser, so a random face costs nothing to make and there is no account to create. Paid plans exist for higher resolution and batch downloads, and they are optional."
+    },
+    {
+      "question": "How do I get a different face?",
+      "answer": "Tap generate again. Each tap draws a new random seed, so you get a fresh set of face variations to choose from until one matches what the project needs."
+    },
+    {
+      "question": "Do I need to install anything?",
+      "answer": "No. The generator works in a current desktop or mobile browser. There is no app, no extension and no sign-up between you and the download button."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AI Face Generator",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Web browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+}

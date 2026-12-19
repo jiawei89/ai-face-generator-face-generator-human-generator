@@ -1,0 +1,16 @@
+{
+  "name": "AI Face Generator",
+  "short_name": "AI Face Generator",
+  "description": "Generate realistic AI faces in your browser. Free, no sign-up, no watermark, safe for commercial use. Pick age, emotion, glasses and more, then download.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#14161a",
+  "theme_color": "#14161a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

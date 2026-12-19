@@ -1,0 +1,77 @@
+{
+  "title": "Refund Policy – AI Face Generator",
+  "description": "AI Face Generator refunds: 14-day money-back on first payments, how to cancel a subscription, and how to request a refund through the contact form.",
+  "h1": "Refund Policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-this-covers",
+      "title": "What this policy covers",
+      "body": "This policy applies to the paid plans on AI Face Generator: the Pro and Studio subscriptions and the one-time Face Pack. The free tools — the AI face generator and the random face generator — need no payment and no account, so there is nothing to refund there. Current prices and quotas live on the pricing page."
+    },
+    {
+      "id": "subscriptions",
+      "title": "Subscriptions",
+      "body": "Subscriptions renew automatically until you cancel, and you can cancel at any time.",
+      "items": [
+        {
+          "title": "First payment",
+          "body": "Every first subscription payment carries a 14-day money-back guarantee. Write to us within 14 days of the charge and we refund it in full, no questions asked."
+        },
+        {
+          "title": "Renewals",
+          "body": "A renewal can be refunded if you contact us within 14 days of the renewal charge and have not yet used that billing period's batch downloads."
+        },
+        {
+          "title": "Cancelling",
+          "body": "Cancelling stops all future charges. Your plan stays active until the end of the period you have already paid for."
+        }
+      ]
+    },
+    {
+      "id": "face-pack",
+      "title": "Face Pack",
+      "body": "The Face Pack is a one-time purchase of 20 downloads at 2048 px, watermark-free, for $19. If it is not what you expected, write to us within 14 days of buying it and we refund it in full."
+    },
+    {
+      "id": "images-you-keep",
+      "title": "Images you have already downloaded",
+      "body": "A refund returns your payment; it does not recall images you have already downloaded. Those PNG files carry no watermark, and under our terms you may keep using them, including commercially. That is by design: each face is produced by a generative adversarial network, which composes new faces from patterns in its training data rather than copying any photo in it, so the result depicts no real person and carries no one's personality rights."
+    },
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Send us a message through the contact form. Include the email address you paid with, the plan or pack, and the date of the charge, and we will process the refund to your original payment method.",
+      "steps": [
+        {
+          "title": "Write through the contact form",
+          "body": "Tell us which plan or pack you are refunding and why, if you would like to share it — the reason helps us improve but is never required."
+        },
+        {
+          "title": "We process it",
+          "body": "Refunds go back to the original payment method. Your bank usually shows the amount within a few business days."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I get a refund after the 14 days?",
+      "answer": "Past the 14-day window we refund renewals only when the billing period has not been used. If something went wrong with your payment or a download failed, contact us anyway — we would rather fix it than argue about the calendar."
+    },
+    {
+      "question": "Does cancelling delete my account?",
+      "answer": "No. Cancelling a subscription only stops future charges. Your account and anything tied to it stay as they are unless you ask us to delete them."
+    },
+    {
+      "question": "Is the $1 first month refundable?",
+      "answer": "Yes. The $1 first month for new Pro customers falls under the same 14-day money-back guarantee as any first payment."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy – AI Face Generator"
+  }
+}

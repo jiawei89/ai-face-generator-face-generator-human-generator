@@ -1,0 +1,46 @@
+{
+  "title": "Privacy Policy – AI Face Generator",
+  "description": "How AI Face Generator handles your data: faces are generated in your own browser, photos are never uploaded, and contact-form messages stay with the owner.",
+  "h1": "Privacy policy",
+  "heroText": "Short version: this site collects as little as a website can. Faces are generated on your own device, so the images you make are never uploaded to us.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-collect",
+      "title": "What we collect",
+      "body": "Three things, and no more.",
+      "items": [
+        {
+          "title": "Messages you send",
+          "body": "When you write through the contact form, we keep what you wrote so we can reply. Say plainly in the message if you want it deleted."
+        },
+        {
+          "title": "Payment data, handled by Stripe",
+          "body": "If you buy a plan, Stripe processes the payment and keeps your card details. This site never sees them; it keeps only the purchase record it needs to serve your plan."
+        },
+        {
+          "title": "Basic usage analytics",
+          "body": "Anonymous, aggregated page-visit statistics, used to see which pages help people and which do not."
+        }
+      ]
+    },
+    {
+      "id": "what-we-never-do",
+      "title": "What we never do",
+      "body": "We do not ask for an account to use the free generator, we do not receive the faces you create, and we do not sell or share personal data with advertisers or data brokers."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Face Generator"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Face Generator"
+    }
+  }
+}

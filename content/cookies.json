@@ -1,0 +1,57 @@
+{
+  "title": "Cookie Policy – AI Face Generator",
+  "description": "How AI Face Generator uses cookies: what we store, what we never track, and how to control or delete cookies in your own browser.",
+  "h1": "Cookie Policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cookies-and-the-tool",
+      "title": "Cookies and the tool",
+      "body": "This page covers the cookies AI Face Generator sets and how you can control them. The tool itself does not need them: the random face generator runs entirely in your browser, and the face parameters you choose — sex, age, ethnicity, emotion, glasses, hair — never leave your device, so there is nothing to track about the faces you create."
+    },
+    {
+      "id": "cookies-we-use",
+      "title": "Cookies we use",
+      "body": "We keep cookies to the minimum the site needs to work.",
+      "items": [
+        {
+          "title": "Essential cookies only",
+          "body": "When you buy a paid plan, a session cookie keeps you signed in between pages. Without it, your plan could not be recognised."
+        },
+        {
+          "title": "No advertising cookies",
+          "body": "We set no advertising, retargeting or cross-site tracking cookies, and we do not sell visitor data."
+        },
+        {
+          "title": "Your generated images",
+          "body": "Faces you generate stay in your browser session. We do not store copies of the images you create or download."
+        }
+      ]
+    },
+    {
+      "id": "control-cookies",
+      "title": "How to control cookies",
+      "body": "You can delete or block cookies in your browser at any time. If you block all cookies, browsing the site still works; only a paid-plan sign-in would be affected.",
+      "steps": [
+        {
+          "title": "Open your browser settings",
+          "body": "Look for the privacy or security section. Every major browser keeps cookie controls there."
+        },
+        {
+          "title": "Review stored cookies",
+          "body": "You can see which sites have stored cookies and remove them individually or all at once."
+        },
+        {
+          "title": "Set your default",
+          "body": "Choose to block third-party cookies by default, or ask the browser to clear cookies when you close it."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy – AI Face Generator"
+  }
+}
