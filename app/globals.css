@@ -92,6 +92,26 @@
   min-block-size: 1.5em;
 }
 
+/* ── Reading prose links ──────────────────────────────────────────────────────
+   A link inside a reading paragraph must be distinguishable from the text
+   around it by more than colour: underline it (nav, footer and control links
+   keep the layout kit's own treatment). */
+.ss-flow :is(p, li, dd, blockquote) a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* ── Fixed page index fallback grid ───────────────────────────────────────────
+   The page index portals its nav outside the reading sections. Before
+   PageIndex's measured copy runs, the portal's container inherits 16px, so the
+   layout kit's 80ch measure resolves about 100px narrower there than on the
+   reading track (step-0, 18px) and the fallback grid's nav column overlaps
+   prose lines. Resolving the measure on the same step-0 basis aligns the two
+   grids before any JS; the measured copy still wins afterwards. */
+@media (min-width: 64rem) {
+  .ss-index > .ss-container { font-size: var(--step-0); }
+}
+
 /* ── Pricing page notes ───────────────────────────────────────────────────── */
 .ss-plans-note {
   margin: 0 0 var(--ss-group, 1rem);
