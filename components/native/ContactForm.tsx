@@ -26,7 +26,12 @@ export function ContactForm() {
       const response = await fetch("/api/_site/contact", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email, message }),
+        body: JSON.stringify({
+          name: String(data.get("name") ?? "").trim(),
+          email,
+          message,
+          path: window.location.pathname,
+        }),
       });
       if (!response.ok) throw new Error(`contact ${response.status}`);
       form.reset();

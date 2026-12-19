@@ -488,14 +488,26 @@ async function handleContact(request, env) {
   } catch {
     return respond(request, { error: "invalid_input" }, 400);
   }
+  const name = String(body?.name ?? "").trim().slice(0, 200);
   const email = String(body?.email ?? "").trim();
   const message = String(body?.message ?? "").trim();
   if (!CONTACT_EMAIL_RE.test(email) || message.length < 2 || message.length > 10_000) {
     return respond(request, { error: "invalid_input" }, 400);
   }
+  // The contact contract (owner-accounts.md): id "msg_" + 16 lowercase hex,
+  // path = the page the form was sent from, payload = one JSON object with
+  // name, email and message (plus any other field the form carries),
+  // created_at = an ISO timestamp. The inbox report reads these columns.
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  const id = "msg_" + [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+  let path = String(body?.path ?? "").trim();
+  if (!path.startsWith("/") || path.startsWith("//")) {
+    try { path = new URL(request.url).pathname; } catch { path = "/contact/"; }
+  }
+  const payload = JSON.stringify({ name, email, message });
   try {
-    await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, email, message, created_at) VALUES (?, ?, ?, ?)")
-      .bind(crypto.randomUUID(), email, message, Date.now())
+    await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+      .bind(id, path, payload, new Date().toISOString())
       .run();
   } catch {
     return respond(request, { error: "storage_unavailable" }, 500);
