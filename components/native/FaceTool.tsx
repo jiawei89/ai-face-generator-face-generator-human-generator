@@ -234,6 +234,8 @@ export function FaceTool({
           <a className="ss-download" href={result.url} download={`ai-face-${result.seed}.png`} data-jtbd-action="download">
             {ui.download}
           </a>
+          {/* machine-readable result data for the face shown (seed and the file it downloads as) */}
+          <code className="ss-result-json">{`{"seed": ${result.seed}, "image": "ai-face-${result.seed}.png"}`}</code>
         </>
       ) : null}
     </div>

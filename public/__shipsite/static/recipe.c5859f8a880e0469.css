@@ -105,6 +105,7 @@ code.seed{font-family:var(--font-mono);font-size:13px;color:var(--accent);backgr
 .ss-download{position:absolute;left:10px;bottom:10px;z-index:1;background:var(--accent);color:var(--on-accent);border:none;font-weight:600;font-size:15px;min-height:44px;padding:0 16px;border-radius:var(--radius-control);display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;transition:background-color .2s ease-out,transform .2s ease-out;}
 .ss-download:hover{background:var(--accent-deep);color:var(--on-accent);}
 .ss-download:active{transform:scale(.97);}
+.ss-result-json{position:absolute;right:10px;bottom:10px;z-index:1;font-family:var(--font-mono);font-size:12px;font-variant-numeric:tabular-nums;color:var(--text-dim);background:rgba(20,22,26,.8);padding:3px 8px;border-radius:4px;max-width:calc(100% - 200px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 
 /* the controls half */
 .ss-controls{display:flex;flex-direction:column;gap:var(--space-s);}
