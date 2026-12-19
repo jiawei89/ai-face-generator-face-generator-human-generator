@@ -29,5 +29,10 @@
    "bytes": 8549451,
    "sha256": "b88e074cfb0e87ebe867f8662c0b83ce02aa85e40f12c7dbcf032c8ef8018433"
   }
- ]
+ ],
+ "bundle": {
+  "file": "ort/ort.all.bundle.min.mjs",
+  "bytes": 869537,
+  "sha256": "2aef479af24d8ebb0d4f94abfa26eb738e0791cba6fb0b1717d0e0439415cb4c"
+ }
 }

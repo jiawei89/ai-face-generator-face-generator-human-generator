@@ -70,6 +70,15 @@ for (let i = 0; i < jsep.length; i += PART) {
   if (!existsSync(dest) || statSync(dest).size !== buf.length) writeFileSync(dest, buf);
   recorded.jsepParts.push({ file: `ort/${name}`, bytes: buf.length, sha256: sha256(buf) });
 }
+// The API bundle itself is also served from /ort/ (not imported from
+// node_modules): importing the package would make the bundler follow its
+// `new URL("ort-wasm-simd-threaded.jsep.wasm", import.meta.url)` and copy the
+// 29 MB binary into _next/static/media, breaking the per-file deploy cap.
+const BUNDLE = "ort.all.bundle.min.mjs";
+const bundleBuf = readFileSync(join(ORT, BUNDLE));
+const bundleDest = join("dist", "ort", BUNDLE);
+if (!existsSync(bundleDest) || statSync(bundleDest).size !== bundleBuf.length) writeFileSync(bundleDest, bundleBuf);
+recorded.bundle = { file: `ort/${BUNDLE}`, bytes: bundleBuf.length, sha256: sha256(bundleBuf) };
 const record = JSON.stringify(recorded, null, 1);
 writeFileSync(join("public", "models", "ort-runtime.json"), record);
 writeFileSync(join("dist", "models", "ort-runtime.json"), record);

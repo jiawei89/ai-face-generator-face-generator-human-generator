@@ -335,7 +335,13 @@ async function doLoad(): Promise<void> {
     totalMb: totalBytes / 1e6,
   });
   if (!ortMod) {
-    const ort = await import("onnxruntime-web");
+    // The ORT API bundle is served from /ort/ (placed there postbuild, pinned
+    // in models/ort-runtime.json). It must not be imported from node_modules:
+    // the bundler would then copy its 29 MB jsep wasm into _next/static/media.
+    const spec = "/ort/ort.all.bundle.min.mjs";
+    const ort = (await import(
+      /* webpackIgnore: true */ /* turbopackIgnore: true */ spec
+    )) as unknown as Loaded["ort"];
     ort.env.wasm.wasmPaths = "/ort/";
     installJsepPatch();
     ortMod = ort;
