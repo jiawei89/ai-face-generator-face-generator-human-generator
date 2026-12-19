@@ -1,0 +1,69 @@
+// The how-it-works guide: the approved copy explains the seed-to-face
+// pipeline this site's generators run, in the same chrome, palette and
+// section system as the tool pages, and ends back at the random tool.
+// Pure content — no tool, no sign-in, no checkout.
+import { Closing, Faq, Points, Section, inline } from "../Layout";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { uiStringsFor } from "../../lib/ui-strings";
+import type { NativeRouteProps } from "./registry";
+import type { PageSection } from "../../lib/content";
+
+const CLOSING_ID = "try-it";
+
+function renderSection(section: PageSection, cta: { label: string; href: string } | undefined) {
+  if (section.id === CLOSING_ID) {
+    return (
+      <Closing key={section.id} id={section.id} title={section.title}
+        line={section.body ? inline(section.body) : undefined}
+        action={cta ? <a className="ss-primary ss-closing-link" href={cta.href}>{cta.label}</a> : undefined} />
+    );
+  }
+  const hasList = Boolean(section.items?.length);
+  return (
+    <Section key={section.id} id={section.id} title={section.title}
+      lead={section.body && hasList ? section.body : undefined}>
+      {section.body && !hasList ? <p>{inline(section.body)}</p> : null}
+      {section.items?.length ? (
+        <Points
+          ordered={section.id === "pipeline"}
+          items={section.items.map((item) => ({ title: item.title, text: item.body }))}
+        />
+      ) : null}
+    </Section>
+  );
+}
+
+export default function HowAiFaceGenerationWorksPage({ route, content, config }: NativeRouteProps) {
+  const ui = uiStringsFor();
+  const sections = content.sections ?? [];
+  const closing = sections.find((section) => section.id === CLOSING_ID);
+  const ctas = content.ctas ?? [];
+  const primaryCta = ctas.find((cta) => cta.primary) ?? ctas[0];
+  const secondaryCta = ctas.find((cta) => !cta.primary && cta !== primaryCta);
+  const before = sections.filter((section) => section.id !== CLOSING_ID);
+  return (
+    <>
+      <SiteHeader config={config} currentPath={route.path} />
+      <main id="main">
+        <Section id="how-it-works-hero" level={1} title={content.h1} lead={content.heroText || undefined}>
+          <div className="ss-closing-action">
+            {primaryCta ? (
+              <a className="ss-primary ss-closing-link" href={primaryCta.href}>{primaryCta.label}</a>
+            ) : null}
+            {secondaryCta ? (
+              <a className="ss-secondary" href={secondaryCta.href}>{secondaryCta.label}</a>
+            ) : null}
+          </div>
+        </Section>
+        {before.map((section) => renderSection(section, undefined))}
+        {content.faq?.length ? (
+          <Section id="faq" title={ui.faqTitle}>
+            <Faq items={content.faq.map((item) => ({ question: item.question, answer: item.answer }))} />
+          </Section>
+        ) : null}
+        {closing ? renderSection(closing, primaryCta) : null}
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}

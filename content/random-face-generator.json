@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "There is nothing to configure and nothing to learn. The whole run takes a few seconds, and every step happens on your device.",
+      "body": "There is nothing to configure and nothing to learn. The whole run takes a few seconds, and every step happens on your device. Curious what happens between the tap and the portrait? [How AI face generators work](/how-ai-face-generation-works/) walks through the whole pipeline.",
       "steps": [
         {
           "title": "Open the page",

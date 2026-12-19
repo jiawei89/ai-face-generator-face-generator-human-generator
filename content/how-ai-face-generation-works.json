@@ -1,0 +1,95 @@
+{
+  "title": "How AI Face Generators Work: From Seed to New Face",
+  "description": "A plain-language guide to how AI face generators turn a random seed into a photorealistic synthetic face — and why the faces are not real people.",
+  "h1": "How AI Face Generators Work",
+  "heroText": "A random number goes in, a photorealistic portrait of someone who does not exist comes out. This guide walks through every step of that pipeline in plain language — where the faces come from, why none of them is a real person, and what you control along the way. When you are ready to see it live, the generator is one click away.",
+  "ctas": [
+    {
+      "label": "Generate a face now",
+      "href": "/random-face-generator/",
+      "primary": true
+    },
+    {
+      "label": "Try the full generator",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "pipeline",
+      "title": "From seed to face: the pipeline",
+      "body": "Every AI face generator, this site's included, runs the same basic pipeline: a random number goes in and a photorealistic portrait comes out. Nothing is looked up, nothing is sent to a photo library — the image is built from scratch each time. The four stages below follow that journey from the moment you tap generate to the moment a face appears.",
+      "items": [
+        {
+          "title": "It starts with a seed",
+          "body": "When you tap generate, the tool first draws a random seed. The seed is nothing visual — it is simply a number, drawn fresh on every tap. Its only job is to kick off the process: change the seed and you change everything that follows, which is why each tap gives you a completely new face rather than a variation of the last one."
+        },
+        {
+          "title": "The seed becomes an input vector",
+          "body": "The seed is expanded into a long list of numbers called an input vector. The easiest way to picture it is as a set of coordinates. Instead of marking a position on a map, the vector marks a position in a vast mathematical space the network has learned during training, where every point corresponds to one possible human face. Points that sit close together produce faces that look alike; distant points produce very different ones."
+        },
+        {
+          "title": "A trained neural network renders the face",
+          "body": "The vector is fed to a neural network that has been trained on faces. Two families of model do this work. Generative adversarial networks (GANs) pair a generator that paints faces with a discriminator that judges how believable each attempt is, pushing the generator to improve. Diffusion models take the opposite route: they learn to turn pure noise into a coherent image, one refinement step at a time. Either way, the network translates your vector into a plausible arrangement of eyes, nose, mouth, skin and lighting."
+        },
+        {
+          "title": "The result is synthesized, not retrieved",
+          "body": "What comes out is a render, not a lookup. The network does not search a database of photos and hand one back — no photograph of any real person is stored inside the model. It synthesizes the image pixel by pixel from everything it learned about how faces are built, the way a trained portrait artist could paint a face that has never sat for them. The result is a photorealistic synthetic face of someone who does not exist, ready to download. Tap again and a new seed restarts the whole pipeline."
+        }
+      ]
+    },
+    {
+      "id": "training-data",
+      "title": "Where the network's sense of faces comes from",
+      "body": "A neural network is not born knowing what a face looks like; it learns from training data. To train a face generator, researchers show the model very large collections of face photographs. The network is never taught to memorize those pictures — memorizing them would make it worse at its job. Instead, through millions of training rounds, it distills the statistical patterns that run through all of them: how eyes sit relative to noses, how light falls on skin, how age and expression reshape a face. What the model keeps is a compressed sense of the rules of human faces, not a filing cabinet of the source images. That is why the output is always a new combination rather than a stored photo: the generator recombines learned patterns into a face that was never in the training set. If you run a generated face through a reverse image search, you will not find the person it shows, because that person was never photographed."
+    },
+    {
+      "id": "not-real-people",
+      "title": "Why the faces are not real people",
+      "body": "Because the pipeline synthesizes each image from learned patterns, every face it produces depicts a person who does not exist. There is no model release to chase and no personality rights to clear, because there is no real individual behind the picture — no one's likeness has been borrowed, altered or imitated. That is what separates a synthetic face from a photo of a stranger: a stranger can recognize themselves and object; a generated face has no original owner to object. For you, this is the practical payoff. You can publish the image in a mockup, a campaign, an app demo or a test dataset without tracking down consent from anyone, and without implying that a real, identifiable person endorses or appears in your work. The privacy of real people stays untouched, because real people are simply not in the picture."
+    },
+    {
+      "id": "your-controls",
+      "title": "What you control",
+      "body": "The pipeline sounds abstract, but the controls on [this site's random face generator](/random-face-generator/) are deliberately simple. Each one maps onto a stage of the pipeline you just read.",
+      "items": [
+        {
+          "title": "The seed",
+          "body": "Every tap draws a fresh random seed, which is the fastest way to explore the space of possible faces. Paid plans add seed reproducibility: you can return to an exact seed later and get the same face again, which matters once a project depends on a specific result."
+        },
+        {
+          "title": "Face attributes",
+          "body": "The [full generator on the homepage](/) lets you steer the vector instead of drawing it blind: you can set attributes like sex, age, emotion and glasses before generating, and adjust them until the face fits the brief."
+        },
+        {
+          "title": "Resolution and download",
+          "body": "Every face you generate can be downloaded as a clean, watermark-free PNG. Higher resolution is one of the things the paid plans add, alongside batch downloads."
+        }
+      ]
+    },
+    {
+      "id": "runs-in-your-browser",
+      "title": "How this site's generator runs in your browser",
+      "body": "On most sites, the pipeline above runs on a company's servers: your request travels out, a GPU farm renders the face and the image travels back. This site does it differently. The trained model runs on your own device, inside your browser tab, powered by onnxruntime-web — using WebGPU where your browser supports it and falling back to WebAssembly where it does not. Every stage of the pipeline, from the random seed to the rendered face, executes locally. That design is also why no account is needed: there is no server keeping track of you, no sign-up gate in front of the generate button, and no photo or personal data leaving your device, because there is nothing to upload. You open the page, tap generate and the whole neural network does its work right there on your machine."
+    },
+    {
+      "id": "try-it",
+      "title": "See the pipeline for yourself",
+      "body": "The fastest way to understand a seed-to-face pipeline is to run it. [Open the random face generator](/random-face-generator/) for one-tap results, or use the [full generator on the homepage](/) to set attributes like age and emotion first. Either way, the face you get depicts no real person — and now you know exactly why."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are generated faces copyrighted?",
+      "answer": "There is no photographer's copyright to clear, because no photographer exists: the image is synthesized by a model, not shot by a person, and it depicts no real individual. How you may use downloads on this site is laid out in the licensing section on the homepage."
+    },
+    {
+      "question": "Can I use a generated face as an avatar?",
+      "answer": "Yes. An avatar is one of the most natural uses for a synthetic face: it gives you a believable portrait that stands in for you without being you, and without being anyone else either."
+    },
+    {
+      "question": "Why do some generated faces look uncanny?",
+      "answer": "Two honest reasons. First, sampling: the network translates a point in its learned space into an image, and some points land in regions where the learned patterns blend awkwardly — an eye line or a smile that reads as slightly off. Second, training limits: the model's sense of faces is only as complete as its training data, and rare combinations of features are where it is least steady. Regenerating draws a new seed and usually a steadier result."
+    }
+  ]
+}
