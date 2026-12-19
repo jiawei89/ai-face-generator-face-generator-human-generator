@@ -5,8 +5,8 @@
   "heroText": "Create a photorealistic face that depicts no real person, right in your browser. Set the look you need — sex, age, ethnicity, emotion, glasses, hair — or tap for a random one, then download the result as a watermark-free PNG. Nothing is uploaded and there is no sign-up. Need a face with no settings at all? The [random face generator](/random-face-generator/) gives you one in a single tap.",
   "ctas": [
     {
-      "label": "See Pro plans for batch downloads",
-      "href": "/pricing/",
+      "label": "Generate face",
+      "href": "#face-tool",
       "primary": false
     }
   ],
@@ -14,25 +14,7 @@
     {
       "id": "create-the-face-you-need",
       "title": "Create the face you need",
-      "body": "Every project needs a different person. You choose the traits, the model renders the rest, and each result is a face that belongs to no one.",
-      "items": [
-        {
-          "title": "Sex and age",
-          "body": "Generate an adult of any age range, from young adults to seniors, as a man or a woman."
-        },
-        {
-          "title": "Ethnicity and skin tone",
-          "body": "Produce faces across a range of ethnic appearances, so your set of placeholder faces reflects the audience you are designing for."
-        },
-        {
-          "title": "Emotion",
-          "body": "Ask for a neutral portrait or a specific expression, from a smile to a serious look."
-        },
-        {
-          "title": "Glasses and hair",
-          "body": "Add eyewear and steer the hairstyle, so the face matches the character brief instead of fighting it."
-        }
-      ]
+      "body": "Every project needs a different person. Set sex, age, ethnicity, emotion, glasses and hair — or leave every trait unset for a random face — and each result is a face that belongs to no one."
     },
     {
       "id": "how-it-works",

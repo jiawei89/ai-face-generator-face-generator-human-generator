@@ -11,11 +11,8 @@ import type { PageSection } from "../../lib/content";
 type PlanTable = {
   columns: readonly string[];
   rows: ReadonlyArray<{ cells: readonly string[] }>;
-  lastCheckedAt?: string;
   caption?: string;
 };
-
-const CHECKED_PREFIX = "Prices checked";
 
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
   const ui = uiStringsFor();
@@ -25,6 +22,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
   const billingQuestions = sections.find((section) => section.id === "faq");
   const table = (comparison as unknown as { table?: PlanTable } | undefined)?.table;
   const faq = content.faq ?? [];
+  const soon = <span className="ss-plan-rec">Coming soon</span>;
 
   return (
     <>
@@ -45,23 +43,23 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               featured
             />
             <PlanCard
-              name="Pro"
-              price="$1"
-              period="first month"
-              terms="New customers pay $1 for the first month, then $9.99/month, cancel anytime."
+              name={<>Pro {soon}</>}
+              price="$9.99"
+              period="per month"
+              terms="First month $1 for new customers, then $9.99/month, cancel anytime."
               features={["50 downloads a month", "Up to 2048 px"]}
               billing="month"
             />
             <PlanCard
-              name="Pro yearly"
-              price="$8.25"
-              period="per month"
-              terms="Billed $99 yearly. Save 17% against the monthly plan."
-              features={["50 downloads a month", "Up to 2048 px", "One yearly bill"]}
+              name={<>Pro {soon}</>}
+              price="$99"
+              period="per year"
+              terms="Billed once a year. Everything in Pro monthly on one yearly bill."
+              features={["Up to 2048 px", "One yearly bill"]}
               billing="year"
             />
             <PlanCard
-              name="Studio"
+              name={<>Studio {soon}</>}
               price="$19.99"
               period="per month"
               terms="For teams that ship faces daily, cancel anytime."
@@ -69,15 +67,15 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               billing="month"
             />
             <PlanCard
-              name="Studio yearly"
-              price="$16.58"
-              period="per month"
-              terms="Billed $199 yearly. Save 17% against monthly."
-              features={["200 downloads a month", "Up to 2048 px", "Billed once a year"]}
+              name={<>Studio {soon}</>}
+              price="$199"
+              period="per year"
+              terms="Billed once a year. Everything in Studio monthly on one yearly bill."
+              features={["Up to 2048 px", "Billed once a year"]}
               billing="year"
             />
             <PlanCard
-              name="Face Pack – 20"
+              name={<>Face Pack - 20 {soon}</>}
               price="$19"
               period="once"
               terms="A one-time purchase, no subscription. Good for a single project."
@@ -112,15 +110,10 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 </tbody>
               </table>
             </div>
-            {table.lastCheckedAt ? (
-              <p className="ss-plans-note">
-                {CHECKED_PREFIX} <time dateTime={table.lastCheckedAt}>19 December 2026</time>.
-              </p>
-            ) : null}
           </Section>
         ) : null}
         {billingQuestions && faq.length ? (
-          <Section id="billing-questions" title={billingQuestions.title} lead={billingQuestions.body}>
+          <Section id="faq" title={billingQuestions.title} lead={billingQuestions.body}>
             <Faq items={faq.map((item) => ({ question: item.question, answer: item.answer }))} />
           </Section>
         ) : null}

@@ -113,6 +113,13 @@
 }
 
 /* ── Pricing page notes ───────────────────────────────────────────────────── */
+/* The cards' terms are reading copy: with four cards side by side the kit's
+   16rem minimum track leaves each paragraph about 25 characters a line. Give
+   the plan grid a wider minimum track so every visible card's terms keep a
+   45–90 character measure on wide screens. */
+.ss-plans-wrap > .ss-plans {
+  grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
+}
 .ss-plans-note {
   margin: 0 0 var(--ss-group, 1rem);
   color: var(--text-muted, inherit);

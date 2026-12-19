@@ -56,9 +56,8 @@ const en = {
   errorRender:
     "This seed could not be rendered. Try again with a new face.",
   retry: "Try again",
-  freeLine: "Free, watermark-free 512px PNG. No sign-up.",
-  downloadNote:
-    "First face only: your browser downloads the 130 MB face model from this site — every face then renders on your device.",
+  freeLine:
+    "Free: watermark-free 512px PNG downloads, no sign-up — paid plans add higher resolution and batch downloads.",
   moreOptions: "More options",
   seedLabel: "Reuse a seed",
   makeExact: "Render this seed",

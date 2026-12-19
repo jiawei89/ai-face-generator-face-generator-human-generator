@@ -254,7 +254,6 @@ export function FaceTool({
         ) : null}
       </div>
       <p className="ss-free-line">{ui.freeLine}</p>
-      <p className="ss-download-note">{ui.downloadNote}</p>
     </div>
   );
 

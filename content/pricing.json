@@ -28,27 +28,27 @@
       "items": [
         {
           "title": "Free – $0",
-          "body": "The generator as you already know it: free, no sign-up, runs in your browser, watermark-free PNG downloads. Start from the [homepage](/)."
+          "body": "The generator as you already know it: free, no sign-up, runs in your browser."
         },
         {
-          "title": "Pro – first month $1, then $9.99/month",
-          "body": "New customers pay $1 for the first month, then $9.99/month, cancel anytime. 50 downloads a month at up to 2048 px."
+          "title": "Pro – $9.99/month",
+          "body": "First month $1 for new customers, then $9.99/month, cancel anytime. 50 downloads a month at up to 2048 px."
         },
         {
-          "title": "Pro yearly – $8.25/month, billed $99 yearly",
-          "body": "Save 17% against the monthly plan. The same 50 downloads a month and 2048 px, on one yearly bill."
+          "title": "Pro yearly – $99/year",
+          "body": "Billed once a year. Everything in Pro monthly on one yearly bill."
         },
         {
           "title": "Studio – $19.99/month",
           "body": "For teams that ship faces daily: 200 downloads a month at up to 2048 px, cancel anytime."
         },
         {
-          "title": "Studio yearly – $16.58/month, billed $199 yearly",
-          "body": "Save 17% against monthly. The same 200 downloads a month and 2048 px, billed once a year."
+          "title": "Studio yearly – $199/year",
+          "body": "Billed once a year. Everything in Studio monthly on one yearly bill."
         },
         {
-          "title": "Face Pack - 20 – $19 once",
-          "body": "A one-time purchase, no subscription: 20 downloads at up to 2048 px. Good for a single project."
+          "title": "Face Pack - 20",
+          "body": "$19 once: a one-time purchase, no subscription. 20 downloads at up to 2048 px."
         }
       ]
     },
@@ -62,7 +62,7 @@
           "Free",
           "Pro",
           "Studio",
-          "Face Pack – 20"
+          "Face Pack - 20"
         ],
         "rows": [
           {
@@ -73,8 +73,7 @@
               "200"
             ],
             "status": "working",
-            "recordKey": "cmp-downloads",
-            "observedAt": "2026-12-19"
+            "recordKey": "cmp-downloads"
           },
           {
             "cells": [
@@ -84,8 +83,7 @@
               "2048 px"
             ],
             "status": "working",
-            "recordKey": "cmp-resolution",
-            "observedAt": "2026-12-19"
+            "recordKey": "cmp-resolution"
           },
           {
             "cells": [
@@ -95,11 +93,9 @@
               "Monthly or yearly"
             ],
             "status": "working",
-            "recordKey": "cmp-billing",
-            "observedAt": "2026-12-19"
+            "recordKey": "cmp-billing"
           }
-        ],
-        "lastCheckedAt": "2026-12-19"
+        ]
       }
     },
     {
@@ -111,7 +107,7 @@
   "faq": [
     {
       "question": "When am I charged?",
-      "answer": "Monthly plans renew on the same date each month and yearly plans once a year. Your first Pro month costs $1 if you are a new customer, then the regular monthly price from month two."
+      "answer": "Monthly plans renew on the same date each month and yearly plans once a year. The new-customer first-month price shown on the Pro card runs for month one; the regular monthly price applies from month two."
     },
     {
       "question": "Can I cancel anytime?",
