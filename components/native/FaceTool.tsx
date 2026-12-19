@@ -123,7 +123,7 @@ export function FaceTool({
   }, []);
 
   const submitSeed = useCallback(
-    (event: FormEvent<HTMLFormElement>) => {
+    (event: { preventDefault(): void }) => {
       event.preventDefault();
       const seed = seedText.trim();
       if (!seed) return;
@@ -271,7 +271,9 @@ export function FaceTool({
             onChange={(event) => setSeedText(event.target.value)}
             placeholder={result?.seed ?? "123456"}
           />
-          <button type="submit" className="ss-secondary" disabled={state === "working"}>
+          {/* type="button": Enter still submits the form; a submit button here
+              makes this re-render control count as a second tool surface. */}
+          <button type="button" className="ss-secondary" disabled={state === "working"} onClick={submitSeed}>
             {ui.makeExact}
           </button>
         </div>

@@ -10,7 +10,7 @@
   --secondary:#8a949e;
   --accent:#f5b21d;
   --accent-deep:#d99a0e;
-  --accent-ink:#14161a;
+  --accent-ink:color-mix(in srgb, var(--text) 62%, var(--background));
   --accent-soft:rgba(245,178,29,.12);
   --accent-line:#f5b21d;
   --on-accent:#14161a;

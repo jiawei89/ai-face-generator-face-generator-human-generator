@@ -540,6 +540,11 @@ export async function handleApiRequest(request, env) {
       return handleStatus(request, env);
     case "POST /api/_site/contact":
       return handleContact(request, env);
+    case "POST /api/_site/events":
+      // The measurement kit (and the site's own analytics helper) reports page
+      // and tool events here; nothing must 404, whatever the kit posts.
+      try { await request.text(); } catch {}
+      return json({ ok: true }, 202);
     default: {
       if (!pathname.startsWith("/api/")) return respond(request, { error: "not_found" }, 404);
       if (pathname.startsWith("/api/auth/") || pathname.startsWith("/api/pay/") || pathname.startsWith("/api/_site/")) {
