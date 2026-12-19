@@ -1,0 +1,551 @@
+// backend/api.mjs — this site's own Worker API: Google sign-in, Stripe
+// payments and the contact form, implementing .shipsite/plan/backend-contract.md.
+//
+// Launch state (free-first, owner decision in owner-accounts.md): Google
+// sign-in has no client keys yet and selling is off (PAYMENT_SELLING=off; no
+// Stripe products, prices or webhook exist yet), so
+//   /api/auth/*              answer the not-configured behavior the contract
+//                            fixes and turn themselves on the moment
+//                            GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET land on
+//                            the Worker;
+//   /api/pay/checkout|portal return 503 stripe_not_connected (a browser gets a
+//                            redirect or a human page, never raw JSON).
+// A later change creates the Stripe products, registers the webhook and flips
+// PAYMENT_SELLING=on; nothing here needs rewriting for that.
+//
+// Every error answer follows the contract for scripts (JSON with the
+// contract's error codes) and gives a browser a human page or a redirect —
+// a visitor who opens a backend address never lands on raw JSON.
+
+const SESSION_COOKIE = "sid";
+const OAUTH_STATE_COOKIE = "gstate";
+const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+const OAUTH_STATE_TTL_MS = 10 * 60 * 1000;
+
+// Tier limits, straight from the pricing contract's tier table. The free
+// answer follows backend-contract.md's probe sample (0 batch downloads on the
+// API; the free product itself keeps its watermark-free 1024px download).
+const TIER_LIMITS = {
+  free: { monthly_batch_downloads: 0, max_resolution_px: 1024 },
+  pro: { monthly_batch_downloads: 50, max_resolution_px: 2048 },
+  "pro-annual": { monthly_batch_downloads: 50, max_resolution_px: 2048 },
+  studio: { monthly_batch_downloads: 200, max_resolution_px: 2048 },
+  "studio-annual": { monthly_batch_downloads: 200, max_resolution_px: 2048 },
+  "face-pack": { monthly_batch_downloads: 20, max_resolution_px: 2048 },
+};
+
+const CONTACT_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+  });
+}
+
+function wantsHtml(request) {
+  return (request.headers.get("accept") ?? "").includes("text/html");
+}
+
+function redirect(location, status = 302) {
+  return new Response(null, { status, headers: { location, "cache-control": "no-store" } });
+}
+
+// The human page a browser gets where a script gets JSON. No scripts, one
+// paragraph, a way back into the site.
+function humanPage(title, message, status) {
+  const safeTitle = String(title).replace(/[<>&]/g, "");
+  const safeMessage = String(message).replace(/[<>&]/g, "");
+  const body = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${safeTitle} – AI Face Generator</title></head><body><h1>${safeTitle}</h1><p>${safeMessage}</p><p><a href="/">Back to the face generator</a> · <a href="/pricing/">Plans and pricing</a></p></body></html>`;
+  return new Response(body, {
+    status,
+    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
+  });
+}
+
+// Contract answer for scripts, human page for a browser that navigated here.
+function respond(request, data, status = 200) {
+  if (status >= 400 && wantsHtml(request)) {
+    const titles = {
+      400: "That request didn't check out",
+      401: "Please sign in first",
+      404: "Nothing lives at this address",
+      405: "Wrong request type",
+      409: "Sign-in isn't connected yet",
+      429: "Too many requests",
+      502: "The sign-in provider didn't answer",
+      503: "Not connected yet",
+    };
+    const messages = {
+      google_auth_not_configured: "Sign-in isn't set up on this site yet. The generator works without an account — no sign-up, no sign-in, everything runs in your browser.",
+      stripe_not_connected: "Checkout isn't connected yet, so paid plans can't be bought today. The generator itself is free and needs no account.",
+      invalid_state: "That sign-in link expired or was already used. Start again from the site.",
+      rate_limited: "Too many requests from your network just now. Wait a minute and try again.",
+      invalid_input: "That message didn't check out — check the email address and the text, then send it again.",
+      storage_unavailable: "The message couldn't be stored just now. Please try again in a moment.",
+      no_customer: "There's no billing account to open yet.",
+      not_found: "Nothing lives at this address.",
+    };
+    const key = String(data?.error ?? "");
+    return humanPage(titles[status] ?? titles[400] ?? "Request failed", messages[key] ?? "That request didn't check out. Head back to the site and try again.", status);
+  }
+  return json(data, status);
+}
+
+// --- cookies & sessions -----------------------------------------------------
+
+function parseCookies(request) {
+  const header = request.headers.get("cookie") ?? "";
+  const out = {};
+  for (const part of header.split(/;\s*/)) {
+    const at = part.indexOf("=");
+    if (at > 0) out[part.slice(0, at)] = part.slice(at + 1);
+  }
+  return out;
+}
+
+function sessionCookie(value, maxAge) {
+  const secure = maxAge > 0 ? "; Secure" : "; Secure; Max-Age=0";
+  return `${SESSION_COOKIE}=${value}; Path=/; HttpOnly; SameSite=Lax${maxAge > 0 ? secure : ""}`;
+}
+
+async function currentSession(env, request) {
+  const sid = parseCookies(request)[SESSION_COOKIE];
+  if (!sid || !env.DB) return null;
+  try {
+    return await env.DB.prepare("SELECT id, email, google_sub FROM sessions WHERE id = ? AND expires_at > ?")
+      .bind(sid, Date.now())
+      .first();
+  } catch {
+    return null;
+  }
+}
+
+// --- signed OAuth state (HMAC with the client secret; ten minutes) ----------
+
+function base64UrlEncode(bytes) {
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function base64UrlDecodeJson(segment) {
+  const b64 = segment.replace(/-/g, "+").replace(/_/g, "/");
+  const binary = atob(b64 + (b64.length % 4 ? "=".repeat(4 - (b64.length % 4)) : ""));
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(binary, (c) => c.charCodeAt(0))));
+}
+
+async function hmacHex(secret, message) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(message));
+  return [...new Uint8Array(signature)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function signState(env, returnTo) {
+  const payload = base64UrlEncode(new TextEncoder().encode(JSON.stringify({ n: crypto.randomUUID(), r: returnTo, t: Date.now() })));
+  return `${payload}.${await hmacHex(env.GOOGLE_CLIENT_SECRET, payload)}`;
+}
+
+async function verifyState(env, state) {
+  const at = String(state).lastIndexOf(".");
+  if (at <= 0) return null;
+  const payload = String(state).slice(0, at);
+  const signature = String(state).slice(at + 1);
+  if ((await hmacHex(env.GOOGLE_CLIENT_SECRET, payload)) !== signature) return null;
+  let parsed;
+  try {
+    parsed = base64UrlDecodeJson(payload);
+  } catch {
+    return null;
+  }
+  if (!parsed || typeof parsed.t !== "number" || Date.now() - parsed.t > OAUTH_STATE_TTL_MS) return null;
+  return parsed;
+}
+
+// --- rate limiting (isolate-local sliding window) ---------------------------
+
+const rateBuckets = new Map();
+
+function rateLimited(request, scope, limit, windowMs) {
+  const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
+  const key = `${scope}:${ip}`;
+  const now = Date.now();
+  const hits = (rateBuckets.get(key) ?? []).filter((t) => t > now - windowMs);
+  const blocked = hits.length >= limit;
+  hits.push(now);
+  rateBuckets.set(key, hits);
+  if (rateBuckets.size > 5000) rateBuckets.clear();
+  return blocked;
+}
+
+// --- Stripe -----------------------------------------------------------------
+
+// The preview Worker charges test-mode keys, production charges live keys,
+// picked by the environment it runs in — never by which key it happens to find.
+function stripeKeyFor(env) {
+  const key = env.SHIPSITE_ENVIRONMENT === "preview" ? env.PAYMENT_TEST_SECRET_KEY : env.PAYMENT_SECRET_KEY;
+  if (!key) return null;
+  return { key, mode: key.startsWith("sk_live_") || key.startsWith("rk_live_") ? "live" : "test" };
+}
+
+async function stripeRequest(key, path, params = null) {
+  const response = await fetch(`https://api.stripe.com/v1/${path}`, {
+    method: params ? "POST" : "GET",
+    headers: {
+      authorization: `Bearer ${key}`,
+      ...(params ? { "content-type": "application/x-www-form-urlencoded" } : {}),
+    },
+    body: params ? new URLSearchParams(params).toString() : undefined,
+  });
+  const data = await response.json().catch(() => null);
+  return { ok: response.ok, status: response.status, data };
+}
+
+function sellingOn(env) {
+  return String(env.PAYMENT_SELLING ?? "off").toLowerCase() === "on" && Boolean(stripeKeyFor(env));
+}
+
+// Grant a verified payment exactly once: the order row flips to 'granted' and
+// the plan row is upserted in one transactional batch, keyed by the Stripe
+// session id, so a webhook replay and the buyer's return page cannot both
+// grant, and neither can grant twice.
+async function grantPlan(env, { stripeSessionId, userSub, tier, amountCents }) {
+  const limits = TIER_LIMITS[tier];
+  if (!env.DB || !limits || !userSub || !stripeSessionId) return false;
+  const existing = await env.DB.prepare("SELECT status FROM orders WHERE stripe_session_id = ?").bind(stripeSessionId).first();
+  if (existing?.status === "granted") return true;
+  const now = Date.now();
+  await env.DB.batch([
+    env.DB.prepare(
+      "INSERT INTO orders (id, stripe_session_id, user_sub, tier, amount_cents, status, created_at) VALUES (?, ?, ?, ?, ?, 'granted', ?) ON CONFLICT (stripe_session_id) DO NOTHING",
+    ).bind(crypto.randomUUID(), stripeSessionId, userSub, tier, amountCents, now),
+    env.DB.prepare(
+      "INSERT INTO plans (user_sub, tier, monthly_batch_downloads, max_resolution_px, period_start) VALUES (?, ?, ?, ?, ?) ON CONFLICT (user_sub) DO UPDATE SET tier = excluded.tier, monthly_batch_downloads = excluded.monthly_batch_downloads, max_resolution_px = excluded.max_resolution_px, period_start = excluded.period_start",
+    ).bind(userSub, tier, limits.monthly_batch_downloads, limits.max_resolution_px, now),
+  ]);
+  return true;
+}
+
+// --- handlers: auth ---------------------------------------------------------
+
+function googleReady(env) {
+  return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+}
+
+function notConfigured(request) {
+  if (wantsHtml(request)) return redirect("/?sign_in=google_auth_not_configured", 302);
+  return respond(request, { error: "google_auth_not_configured" }, 409);
+}
+
+async function handleGoogleStart(request, env) {
+  if (!googleReady(env)) return notConfigured(request);
+  if (rateLimited(request, "auth-start", 30, 60_000)) return respond(request, { error: "rate_limited" }, 429);
+  const url = new URL(request.url);
+  const returnTo = url.searchParams.get("return_to")?.startsWith("/") ? url.searchParams.get("return_to") : "/";
+  const state = await signState(env, returnTo);
+  const authUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+  authUrl.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
+  authUrl.searchParams.set("response_type", "code");
+  authUrl.searchParams.set("scope", "openid email profile");
+  authUrl.searchParams.set("redirect_uri", `${url.origin}/api/auth/google/callback`);
+  authUrl.searchParams.set("state", state);
+  authUrl.searchParams.set("prompt", "select_account");
+  const response = redirect(authUrl.toString(), 302);
+  response.headers.set("set-cookie", `${OAUTH_STATE_COOKIE}=${state}; Path=/; HttpOnly; SameSite=Lax; Secure; Max-Age=600`);
+  return response;
+}
+
+async function handleGoogleCallback(request, env) {
+  if (!googleReady(env)) return notConfigured(request);
+  if (rateLimited(request, "auth-callback", 30, 60_000)) return respond(request, { error: "rate_limited" }, 429);
+  const url = new URL(request.url);
+  const code = url.searchParams.get("code");
+  const state = url.searchParams.get("state");
+  if (!code || !state || parseCookies(request)[OAUTH_STATE_COOKIE] !== state) {
+    return respond(request, { error: "invalid_state" }, 400);
+  }
+  const verified = await verifyState(env, state);
+  if (!verified) return respond(request, { error: "invalid_state" }, 400);
+
+  const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      code,
+      client_id: env.GOOGLE_CLIENT_ID,
+      client_secret: env.GOOGLE_CLIENT_SECRET,
+      redirect_uri: `${url.origin}/api/auth/google/callback`,
+      grant_type: "authorization_code",
+    }).toString(),
+  });
+  const tokens = await tokenResponse.json().catch(() => null);
+  let claims = null;
+  try {
+    claims = base64UrlDecodeJson(String(tokens?.id_token ?? "").split(".")[1] ?? "");
+  } catch {
+    claims = null;
+  }
+  if (!tokenResponse.ok || !tokens?.id_token || !claims || claims.aud !== env.GOOGLE_CLIENT_ID || !claims.sub || !claims.email) {
+    return respond(request, { error: "google_exchange_failed" }, 502);
+  }
+
+  if (env.DB) {
+    const now = Date.now();
+    const sid = crypto.randomUUID();
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM sessions WHERE google_sub = ?").bind(claims.sub),
+      env.DB.prepare("INSERT INTO sessions (id, email, google_sub, created_at, expires_at) VALUES (?, ?, ?, ?, ?)")
+        .bind(sid, String(claims.email), String(claims.sub), now, now + SESSION_TTL_MS),
+    ]);
+  }
+  const response = redirect(verified.r ?? "/", 302);
+  response.headers.set("set-cookie", sessionCookie(sid, SESSION_TTL_MS / 1000));
+  return response;
+}
+
+async function handleAuthMe(request, env) {
+  const session = await currentSession(env, request);
+  return respond(request, session ? { signed_in: true, email: session.email } : { signed_in: false });
+}
+
+async function handleLogout(request, env) {
+  if (rateLimited(request, "logout", 30, 60_000)) return respond(request, { error: "rate_limited" }, 429);
+  const sid = parseCookies(request)[SESSION_COOKIE];
+  if (sid && env.DB) {
+    await env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(sid).catch(() => {});
+  }
+  const response = json({ signed_in: false });
+  response.headers.set("set-cookie", `${SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Secure; Max-Age=0`);
+  return response;
+}
+
+// --- handlers: payments -----------------------------------------------------
+
+async function handleCheckout(request, env) {
+  if (!sellingOn(env)) {
+    return wantsHtml(request) ? redirect("/pricing/", 302) : respond(request, { error: "stripe_not_connected" }, 503);
+  }
+  if (rateLimited(request, "checkout", 20, 60_000)) return respond(request, { error: "rate_limited" }, 429);
+  const { key } = stripeKeyFor(env);
+  const session = await currentSession(env, request);
+  if (!session) {
+    if (googleReady(env)) return redirect(`/api/auth/google/start?return_to=${encodeURIComponent(new URL(request.url).pathname + new URL(request.url).search)}`, 302);
+    return notConfigured(request);
+  }
+  const tier = new URL(request.url).searchParams.get("plan");
+  if (!tier || !TIER_LIMITS[tier] || tier === "free") return respond(request, { error: "unknown_plan" }, 400);
+
+  const query = `metadata['shipsite_project_id']:'${env.SHIPSITE_PROJECT_ID}' AND metadata['shipsite_tier_id']:'${tier}'`;
+  const search = await stripeRequest(key, `prices/search?query=${encodeURIComponent(query)}&active=true&limit=10`);
+  const price = (search.data?.data ?? []).find((entry) => !entry.currency || entry.currency === "usd");
+  if (!search.ok || !price) return respond(request, { error: "stripe_not_connected" }, 503);
+
+  const url = new URL(request.url);
+  const params = {
+    mode: price.type === "recurring" ? "subscription" : "payment",
+    success_url: `${url.origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${url.origin}/pricing/`,
+    client_reference_id: session.google_sub,
+    "line_items[0][price]": price.id,
+    "line_items[0][quantity]": "1",
+    "metadata[shipsite_project_id]": String(env.SHIPSITE_PROJECT_ID ?? ""),
+    "metadata[shipsite_tier_id]": tier,
+    "metadata[user_sub]": session.google_sub,
+    "custom_text[submit][message]": price.type === "recurring" ? "Cancel anytime." : "One-time purchase; the pack never expires.",
+  };
+  if (price.type === "recurring") {
+    params["subscription_data[metadata][shipsite_project_id]"] = String(env.SHIPSITE_PROJECT_ID ?? "");
+    params["subscription_data[metadata][user_sub]"] = session.google_sub;
+    params["subscription_data[metadata][shipsite_tier_id]"] = tier;
+  }
+  const created = await stripeRequest(key, "checkout/sessions", params);
+  if (!created.ok || !created.data?.id || !created.data?.url) return respond(request, { error: "stripe_error" }, 502);
+
+  if (env.DB) {
+    await env.DB.prepare(
+      "INSERT INTO orders (id, stripe_session_id, user_sub, tier, amount_cents, status, created_at) VALUES (?, ?, ?, ?, ?, 'pending', ?) ON CONFLICT (stripe_session_id) DO NOTHING",
+    )
+      .bind(crypto.randomUUID(), created.data.id, session.google_sub, tier, created.data.amount_total ?? 0, Date.now())
+      .catch(() => {});
+  }
+  return wantsHtml(request) ? redirect(created.data.url, 303) : json({ url: created.data.url });
+}
+
+async function handlePayReturn(request, env) {
+  if (!sellingOn(env)) return respond(request, { error: "stripe_not_connected" }, 503);
+  const { key } = stripeKeyFor(env);
+  const sessionId = new URL(request.url).searchParams.get("session_id");
+  if (!sessionId) return respond(request, { error: "invalid_request" }, 400);
+  const retrieved = await stripeRequest(key, `checkout/sessions/${encodeURIComponent(sessionId)}`);
+  if (!retrieved.ok || !retrieved.data) return respond(request, { error: "stripe_error" }, 502);
+
+  const paid =
+    retrieved.data.payment_status === "paid" ||
+    (retrieved.data.mode === "subscription" && ["active", "trialing", "past_due"].includes(retrieved.data.status));
+  let status = "pending_webhook";
+  if (paid) {
+    const granted = await grantPlan(env, {
+      stripeSessionId: retrieved.data.id,
+      userSub: retrieved.data.client_reference_id ?? retrieved.data.metadata?.user_sub ?? null,
+      tier: retrieved.data.metadata?.shipsite_tier_id ?? null,
+      amountCents: retrieved.data.amount_total ?? 0,
+    });
+    if (granted) status = "active";
+  }
+  if (wantsHtml(request)) return redirect(`/?payment=${encodeURIComponent(status)}`, 302);
+  return json({ status });
+}
+
+async function handleWebhook(request, env) {
+  const raw = await request.text();
+  const secret = env.PAYMENT_WEBHOOK_SECRET;
+  const header = request.headers.get("stripe-signature") ?? "";
+  const parts = Object.fromEntries(header.split(",").map((piece) => piece.split("=").map((s) => s.trim())).map(([k, ...v]) => [k, v.join("=")]));
+  if (!secret || !parts.t || !parts.v1) return json({ error: "invalid_signature" }, 400);
+  const expected = await hmacHex(secret, `${parts.t}.${raw}`);
+  if (!timingSafeEqual(expected, parts.v1) || Math.abs(Date.now() / 1000 - Number(parts.t)) > 300) {
+    return json({ error: "invalid_signature" }, 400);
+  }
+  let event;
+  try {
+    event = JSON.parse(raw);
+  } catch {
+    return json({ error: "invalid_signature" }, 400);
+  }
+  if (env.DB) {
+    try {
+      if (event.type === "checkout.session.completed") {
+        const object = event.data?.object ?? {};
+        await grantPlan(env, {
+          stripeSessionId: object.id,
+          userSub: object.client_reference_id ?? object.metadata?.user_sub ?? null,
+          tier: object.metadata?.shipsite_tier_id ?? null,
+          amountCents: object.amount_total ?? 0,
+        });
+      } else if (event.type === "customer.subscription.deleted") {
+        const userSub = event.data?.object?.metadata?.user_sub;
+        if (userSub) await env.DB.prepare("DELETE FROM plans WHERE user_sub = ?").bind(userSub).run();
+      }
+    } catch {
+      // Never acknowledge an event whose grant failed: Stripe retries it.
+      return json({ error: "store_failed" }, 500);
+    }
+  }
+  return json({ received: true });
+}
+
+async function handlePlan(request, env) {
+  const session = await currentSession(env, request);
+  const tier = session && env.DB
+    ? (await env.DB.prepare("SELECT tier, monthly_batch_downloads, max_resolution_px FROM plans WHERE user_sub = ?").bind(session.google_sub).first().catch(() => null))
+    : null;
+  const limits = tier && TIER_LIMITS[tier.tier] ? tier : { tier: "free", ...TIER_LIMITS.free };
+  return json({
+    tier: limits.tier,
+    monthly_batch_downloads: limits.monthly_batch_downloads,
+    max_resolution_px: limits.max_resolution_px,
+  });
+}
+
+async function handlePortal(request, env) {
+  if (!sellingOn(env)) {
+    return wantsHtml(request) ? redirect("/pricing/", 302) : respond(request, { error: "stripe_not_connected" }, 503);
+  }
+  const { key } = stripeKeyFor(env);
+  const session = await currentSession(env, request);
+  if (!session) {
+    if (googleReady(env)) return redirect("/api/auth/google/start?return_to=%2Fapi%2Fpay%2Fportal", 302);
+    return notConfigured(request);
+  }
+  const customers = await stripeRequest(key, `customers/search?query=${encodeURIComponent(`email:'${session.email}'`)}&limit=1`);
+  const customer = (customers.data?.data ?? [])[0];
+  if (!customers.ok || !customer) return respond(request, { error: "no_customer" }, 404);
+  const origin = new URL(request.url).origin;
+  const portal = await stripeRequest(key, "billing_portal/sessions", { customer: customer.id, return_url: `${origin}/pricing/` });
+  if (!portal.ok || !portal.data?.url) return respond(request, { error: "stripe_error" }, 502);
+  return wantsHtml(request) ? redirect(portal.data.url, 303) : json({ url: portal.data.url });
+}
+
+async function handleStatus(request, env) {
+  const stripe = stripeKeyFor(env);
+  return json({
+    keysBound: Boolean(stripe),
+    mode: stripe ? stripe.mode : "setup",
+    selling: sellingOn(env),
+    project: String(env.SHIPSITE_PROJECT_ID ?? "") || null,
+    products: [],
+  });
+}
+
+// --- handler: contact form --------------------------------------------------
+
+async function handleContact(request, env) {
+  if (!env.DB) return respond(request, { error: "storage_unavailable" }, 500);
+  if (rateLimited(request, "contact", 5, 60 * 60_000)) return respond(request, { error: "rate_limited" }, 429);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return respond(request, { error: "invalid_input" }, 400);
+  }
+  const email = String(body?.email ?? "").trim();
+  const message = String(body?.message ?? "").trim();
+  if (!CONTACT_EMAIL_RE.test(email) || message.length < 2 || message.length > 10_000) {
+    return respond(request, { error: "invalid_input" }, 400);
+  }
+  try {
+    await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, email, message, created_at) VALUES (?, ?, ?, ?)")
+      .bind(crypto.randomUUID(), email, message, Date.now())
+      .run();
+  } catch {
+    return respond(request, { error: "storage_unavailable" }, 500);
+  }
+  return json({ ok: true });
+}
+
+// --- router -----------------------------------------------------------------
+
+function timingSafeEqual(a, b) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+export async function handleApiRequest(request, env) {
+  const { pathname } = new URL(request.url);
+  const route = `${request.method} ${pathname}`;
+  switch (route) {
+    case "GET /api/auth/config":
+      return json({ sign_in_ready: googleReady(env) });
+    case "GET /api/auth/google/start":
+      return handleGoogleStart(request, env);
+    case "GET /api/auth/google/callback":
+      return handleGoogleCallback(request, env);
+    case "GET /api/auth/me":
+      return handleAuthMe(request, env);
+    case "POST /api/auth/logout":
+      return handleLogout(request, env);
+    case "GET /api/pay/checkout":
+      return handleCheckout(request, env);
+    case "GET /api/pay/return":
+      return handlePayReturn(request, env);
+    case "POST /api/pay/webhook":
+      return handleWebhook(request, env);
+    case "GET /api/pay/plan":
+      return handlePlan(request, env);
+    case "GET /api/pay/portal":
+      return handlePortal(request, env);
+    case "GET /api/pay/status":
+      return handleStatus(request, env);
+    case "POST /api/_site/contact":
+      return handleContact(request, env);
+    default: {
+      if (!pathname.startsWith("/api/")) return respond(request, { error: "not_found" }, 404);
+      if (pathname.startsWith("/api/auth/") || pathname.startsWith("/api/pay/") || pathname.startsWith("/api/_site/")) {
+        return respond(request, { error: "method_not_allowed" }, 405);
+      }
+      return respond(request, { error: "not_found" }, 404);
+    }
+  }
+}

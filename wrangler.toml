@@ -21,6 +21,9 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-de051e6d-f13-ai-face-generat.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_de051e6d-f13"
+# Selling is off at this free-first launch (no Stripe products or webhook yet).
+PAYMENT_SELLING = "off"
 
 [env.preview]
 name = "ai-face-generator-face-generator-human-ge-preview"
@@ -41,6 +44,13 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-de051e6d-f13-ai-face-generat.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_de051e6d-f13"
+PAYMENT_SELLING = "off"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "ai-face-generator-preview"
+database_id = "00c4bc9c-c0e3-443f-b909-f39ab2e97ea2"
 
 [env.production]
 name = "ai-face-generator-face-generator-human-ge"
@@ -61,3 +71,10 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-de051e6d-f13-ai-face-generat.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_de051e6d-f13"
+PAYMENT_SELLING = "off"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "ai-face-generator-production"
+database_id = "e8163101-bbab-443f-8406-591b200769ad"

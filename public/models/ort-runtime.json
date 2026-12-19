@@ -1,0 +1,33 @@
+{
+ "version": "1.31.1",
+ "partSize": 20971520,
+ "files": [
+  {
+   "file": "ort/ort-wasm-simd-threaded.jsep.mjs",
+   "bytes": 47250,
+   "sha256": "7838b4b2e77d6f1a739cd0de800e7f18a089328b365e6af4d416a88a94fd7fd3"
+  },
+  {
+   "file": "ort/ort-wasm-simd-threaded.mjs",
+   "bytes": 24738,
+   "sha256": "30ed0b5cd1182ede931fea448afb567d4dc705ec957af09f108a2be5f770dac3"
+  },
+  {
+   "file": "ort/ort-wasm-simd-threaded.wasm",
+   "bytes": 14848852,
+   "sha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d"
+  }
+ ],
+ "jsepParts": [
+  {
+   "file": "ort/ort-wasm-simd-threaded.jsep.wasm.p00",
+   "bytes": 20971520,
+   "sha256": "e5d21add79c145fda4f0291196d501c2f3a67c1d1f62a3649fd4782f211d442e"
+  },
+  {
+   "file": "ort/ort-wasm-simd-threaded.jsep.wasm.p01",
+   "bytes": 8549451,
+   "sha256": "b88e074cfb0e87ebe867f8662c0b83ce02aa85e40f12c7dbcf032c8ef8018433"
+  }
+ ]
+}

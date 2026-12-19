@@ -1,0 +1,75 @@
+{
+ "version": 1,
+ "release": "models-v1",
+ "mapping": {
+  "dtype": "float32",
+  "parts": [
+   {
+    "file": "mapping-f32.p00",
+    "bytes": 5242880,
+    "sha256": "8cfac47b3011c931b9813be5650174926f447ab2f77f8059805994ff13792a28"
+   },
+   {
+    "file": "mapping-f32.p01",
+    "bytes": 3175546,
+    "sha256": "47dff0871aa484d6266bd082fa3721d0b79272296d1cd1461d58f2f8d5b59a7b"
+   }
+  ]
+ },
+ "synthesis": {
+  "dtype": "float32",
+  "postbuild": true,
+  "input": "w",
+  "urlBase": "https://github.com/jiawei89/ai-face-generator-face-generator-human-generator/releases/download/models-v1",
+  "parts": [
+   {
+    "file": "synthesis.p00",
+    "bytes": 15728640,
+    "sha256": "97580df9700a5ca9f4435b0b10b69ff1c043d6819a617e012c53caaa57e0b9e1"
+   },
+   {
+    "file": "synthesis.p01",
+    "bytes": 15728640,
+    "sha256": "480d46bb60f7bdecca42b1e727b2cd54071d74de1882e4ba1b62c1fa0b83c15c"
+   },
+   {
+    "file": "synthesis.p02",
+    "bytes": 15728640,
+    "sha256": "d3b9d5752877d76a5d040d36f77e30bc417bdf074195e3df69a643ec1f4a9f0e"
+   },
+   {
+    "file": "synthesis.p03",
+    "bytes": 15728640,
+    "sha256": "1e7c073f01df1fec7fa003d07c30a39a521827966a0a83d7d9e962607552ad18"
+   },
+   {
+    "file": "synthesis.p04",
+    "bytes": 15728640,
+    "sha256": "4fbe2c3a0b4b4792bbbcabc4a91d085f89a958825e2a1af104130eaa0cacd9c0"
+   },
+   {
+    "file": "synthesis.p05",
+    "bytes": 15728640,
+    "sha256": "02d928c06ec811d8fc3c1c9fdd17a85c83d8321147c0253f9d311a70a228b24e"
+   },
+   {
+    "file": "synthesis.p06",
+    "bytes": 15728640,
+    "sha256": "901ba06cb5a0b3f4307174dfcefeed192ef6d6e5b24f9763b4f18d11b56b4e91"
+   },
+   {
+    "file": "synthesis.p07",
+    "bytes": 11517435,
+    "sha256": "204226536d4e02a315e7e8dad9cf6118326f6f64389918e215ab824620aa00e9"
+   }
+  ]
+ },
+ "directions": {
+  "file": "directions.json",
+  "bytes": 33313,
+  "sha256": "7f9af85013a35a4201f0fb69313cc99b6e60ef97626bc20f9245f15d22d0ce50",
+  "n_pcs": 24,
+  "dim": 512,
+  "num_ws": 16
+ }
+}

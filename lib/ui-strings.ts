@@ -1,54 +1,96 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// The site's UI strings, by key, in the page's language. Client tools receive
+// these as props (uiStringsFor(language)); a client component never imports
+// lib/site-config. Strings the site's own code writes for a visitor — tool
+// labels, states, errors, aria-labels, the chrome's words — come from here.
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
+const en = {
+  // chrome
+  skipToContent: "Skip to content",
+  menuOpen: "Menu",
+  menuClose: "Close",
+  faqTitle: "Frequently asked questions",
 
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
+  // face generator tool (shared by both routes)
+  toolLabel: "Face generator",
+  randomToolLabel: "Random face generator",
+  fieldSex: "Sex",
+  fieldAge: "Age",
+  fieldEthnicity: "Ethnicity (skin tone range)",
+  fieldEmotion: "Emotion",
+  fieldGlasses: "Glasses",
+  fieldHair: "Hair",
+  optAny: "Any",
+  optFemale: "Female",
+  optMale: "Male",
+  optYoung: "Young",
+  optMiddle: "Middle-aged",
+  optOld: "Old",
+  optLight: "Light",
+  optMedium: "Medium",
+  optDark: "Dark",
+  optNeutral: "Neutral",
+  optSmiling: "Smiling",
+  optSad: "Sad",
+  optAngry: "Angry",
+  optNoGlasses: "No glasses",
+  optGlasses: "Glasses",
+  optShort: "Short",
+  optLong: "Long",
+  optBald: "Bald",
+  generate: "Generate face",
+  generateRandom: "Generate random face",
+  again: "Another face",
+  randomTrait: "Random face",
+  download: "Download PNG",
+  seedChip: "seed {seed}",
+  silhouetteAlt: "Preview area — no face generated yet",
+  canvasAlt: "Generated synthetic portrait",
+  progressModel:
+    "Loading the face model from this site · {pct}% · about {mb} MB, first time only",
+  progressEngine: "Preparing the render engine…",
+  progressRender: "Rendering your face…",
+  errorDownload:
+    "The face model could not be downloaded. Check your connection and try again.",
+  errorEngine:
+    "The face engine could not start in this browser. Try a current version of Chrome, Edge, Firefox or Safari.",
+  errorRender:
+    "This seed could not be rendered. Try again with a new face.",
+  retry: "Try again",
+  freeLine: "Free, watermark-free 512px PNG. No sign-up.",
+  downloadNote:
+    "First face only: your browser downloads the 130 MB face model from this site — every face then renders on your device.",
+  moreOptions: "More options",
+  seedLabel: "Reuse a seed",
+  makeExact: "Render this seed",
+  pngLabel: "512px PNG",
+  jsonSummary: "Result data (JSON)",
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+  // pricing page (checkout is not connected at launch)
+  billingMonthly: "Monthly",
+  billingYearly: "Yearly",
+  billingPeriodsLabel: "Billing period",
+  plansPending:
+    "Paid checkout is not connected yet, so paid plans cannot be bought at the moment. The generator itself stays free.",
 
-/** The strings of one language, the primary text filling any key it lacks. */
-export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
+  // contact form
+  contactFormTitle: "Send a message",
+  contactEmailLabel: "Your email",
+  contactEmailHint: "Only used to reply to you.",
+  contactMessageLabel: "Your message",
+  contactMessageHint: "Say what it is about, and anything that helps us reproduce a problem.",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactSent: "Message stored — thank you. We reply to the email you gave.",
+  contactError: "The message could not be stored. Please try again in a moment.",
+  contactMissing: "Add your email and a short message, then send again.",
+} as const;
+
+export type UiStrings = typeof en;
+export type Language = "en";
+
+export function uiStringsFor(_language: Language = "en"): UiStrings {
+  return en;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
-}
+/** The site's single language: every page passes uiStringsFor() down. */
+export const siteLanguage: Language = "en";
