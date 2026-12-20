@@ -32,7 +32,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
           <ContactForm />
           {config.contactEmail ? (
             <p>
-              Prefer email? Write to <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>.
+              The form sends text only — it takes no attachments. To point at a broken result, link to a screenshot or describe what you saw in your message.
             </p>
           ) : null}
         </Section>

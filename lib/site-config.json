@@ -1046,6 +1046,10 @@
   "analyticsTags": {
     "ga4": "G-R522QCNHFY",
     "clarity": "zvv5owcs7i",
-    "gtm": "GTM-NV5H37TR"
+    "gtm": "GTM-NV5H37TR",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "ai-face-generator.com"
+    }
   }
 }

@@ -69,6 +69,8 @@ export type PageContent = {
   title?: string;
   description?: string;
   eyebrow?: string;
+  updated?: string;
+  updatedISO?: string;
   h1: string;
   heroText: string;
   ctas: PageCta[];
