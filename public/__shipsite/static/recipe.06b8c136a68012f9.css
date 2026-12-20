@@ -62,9 +62,9 @@ button.ss-primary:hover,a.ss-primary:hover{background:var(--accent-deep);color:v
 .ss-face-tool button.ss-primary{min-width:172px;padding:0 28px;}
 button.ss-primary:active,a.ss-primary:active{background:#b8830a;color:var(--on-accent);transform:scale(.97);}
 button.ss-primary:disabled{filter:saturate(.35) brightness(.75);cursor:not-allowed;}
-button.ss-secondary,button.ss-secondary{background:transparent;color:var(--text);border:1px solid var(--control-line);font-weight:600;font-size:16px;min-height:48px;padding:0 18px;border-radius:var(--radius-control);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s ease-out,background-color .2s ease-out,transform .2s ease-out,filter .2s ease-out;}
-button.ss-secondary:hover{border-color:var(--accent);background:var(--surface-alt);}
-button.ss-secondary:active{background:var(--line);transform:scale(.97);}
+button.ss-secondary,a.ss-secondary{background:transparent;color:var(--text);border:1px solid var(--control-line);font-weight:600;font-size:16px;min-height:48px;padding:0 18px;border-radius:var(--radius-control);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;transition:border-color .2s ease-out,background-color .2s ease-out,transform .2s ease-out,filter .2s ease-out;}
+button.ss-secondary:hover,a.ss-secondary:hover{border-color:var(--accent);background:var(--surface-alt);color:var(--text);}
+button.ss-secondary:active,a.ss-secondary:active{background:var(--line);color:var(--text);transform:scale(.97);}
 button.ss-secondary:disabled{filter:saturate(.35) brightness(.75);cursor:not-allowed;}
 button.ss-compact{min-height:44px;padding:0 16px;}
 select,input[type=text],input[type=search]{appearance:none;background:var(--surface-alt);color:var(--text);border:1px solid var(--control-line);border-radius:var(--radius-control);min-height:44px;padding:0 34px 0 12px;font:inherit;width:100%;}
@@ -140,7 +140,7 @@ code.seed{font-family:var(--font-mono);font-size:13px;color:var(--accent);backgr
 .ss-faq summary::before{content:"";width:7px;height:7px;flex:none;border-right:2px solid var(--secondary);border-bottom:2px solid var(--secondary);transform:rotate(45deg);transition:transform .2s ease-out;}
 .ss-faq details[open] summary::before{transform:rotate(225deg);}
 .ss-faq p{color:var(--text-dim);margin:8px 0 0;}
-.ss-closing-link{margin-top:var(--space-s);}
+.ss-closing-link{margin-block-start:0;}
 
 @media (prefers-reduced-motion:reduce){
   *{transition-duration:.01ms!important;animation-duration:.01ms!important;}

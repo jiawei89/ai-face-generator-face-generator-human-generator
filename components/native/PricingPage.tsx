@@ -70,7 +70,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               name={<>Studio {soon}</>}
               price="$199"
               period="per year"
-              terms="Billed once a year. Everything in Studio monthly on one yearly bill."
+              terms="A year at $199 works out to about $16.60 a month for the same 200 downloads."
               features={["Up to 2048 px", "Billed once a year"]}
               billing="year"
             />
