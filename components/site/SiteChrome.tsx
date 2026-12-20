@@ -60,11 +60,25 @@ export function SiteFooter({
   config: {
     footerGroups?: { title: string; links: { label: string; href: string }[] }[];
     footerNote?: string | null;
+    contactEmail?: string | null;
   };
 }) {
   const groups = config.footerGroups ?? [];
+  const contactEmail = config.contactEmail;
   return (
-    <Footer smallprint={config.footerNote ?? undefined}>
+    <Footer
+      smallprint={
+        <>
+          {config.footerNote}
+          {contactEmail ? (
+            <>
+              {" · "}
+              <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+            </>
+          ) : null}
+        </>
+      }
+    >
       {groups.map((group) => (
         <div key={group.title} className="ss-footer-col">
           <h2 className="ss-footer-head">{group.title}</h2>

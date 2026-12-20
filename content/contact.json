@@ -2,7 +2,7 @@
   "title": "Contact AI Face Generator",
   "description": "Write to AI Face Generator about a result that looks wrong, a missing feature, a billing question or a privacy request. The form reaches the site's owner directly.",
   "h1": "Contact AI Face Generator",
-  "heroText": "This site is run by one person, and the form below reaches them directly. Most messages get a reply within a couple of days.",
+  "heroText": "This site is run by one person, and the form below reaches them directly. Most messages get a reply within a couple of days. Prefer email? Write to [hello@ai-face-generator.com](mailto:hello@ai-face-generator.com).",
   "ctas": [],
   "sections": [
     {
@@ -40,11 +40,13 @@
     "headline": "Contact AI Face Generator",
     "author": {
       "@type": "Organization",
-      "name": "AI Face Generator"
+      "name": "AI Face Generator",
+      "email": "hello@ai-face-generator.com"
     },
     "publisher": {
       "@type": "Organization",
-      "name": "AI Face Generator"
+      "name": "AI Face Generator",
+      "email": "hello@ai-face-generator.com"
     }
   }
 }

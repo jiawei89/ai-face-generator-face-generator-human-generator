@@ -12,7 +12,7 @@
       "items": [
         {
           "title": "Messages you send",
-          "body": "When you write through the contact form, we keep what you wrote so we can reply. Say plainly in the message if you want it deleted."
+          "body": "When you write through the contact form, we keep what you wrote so we can reply. Say plainly in the message if you want it deleted. Email to hello@ai-face-generator.com is kept the same way."
         },
         {
           "title": "Payment data, handled by Stripe",
@@ -36,11 +36,13 @@
     "headline": "Privacy Policy",
     "author": {
       "@type": "Organization",
-      "name": "AI Face Generator"
+      "name": "AI Face Generator",
+      "email": "hello@ai-face-generator.com"
     },
     "publisher": {
       "@type": "Organization",
-      "name": "AI Face Generator"
+      "name": "AI Face Generator",
+      "email": "hello@ai-face-generator.com"
     }
   }
 }

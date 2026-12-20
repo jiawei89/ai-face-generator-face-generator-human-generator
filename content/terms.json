@@ -18,7 +18,7 @@
     {
       "id": "billing-terms",
       "title": "Billing terms",
-      "body": "Subscriptions renew automatically until cancelled, and cancelling stops the next charge while keeping access until the period you paid for ends. One-time face packs are charged once. Refunds follow the [refund policy](/refund/); billing questions go through the [contact form](/contact/)."
+      "body": "Subscriptions renew automatically until cancelled, and cancelling stops the next charge while keeping access until the period you paid for ends. One-time face packs are charged once. Refunds follow the [refund policy](/refund/); billing questions go through the [contact form](/contact/) or to [hello@ai-face-generator.com](mailto:hello@ai-face-generator.com)."
     }
   ],
   "schema": {
@@ -27,11 +27,13 @@
     "headline": "Terms of Service",
     "author": {
       "@type": "Organization",
-      "name": "AI Face Generator"
+      "name": "AI Face Generator",
+      "email": "hello@ai-face-generator.com"
     },
     "publisher": {
       "@type": "Organization",
-      "name": "AI Face Generator"
+      "name": "AI Face Generator",
+      "email": "hello@ai-face-generator.com"
     }
   }
 }

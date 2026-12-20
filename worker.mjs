@@ -158,6 +158,26 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// - Production's workers.dev address is not the site's home: once the site
+//   serves its own domain (NEXT_PUBLIC_SITE_URL), every request on any
+//   *.workers.dev host answers 301 to the same path and query on the domain
+//   (GET/HEAD; 308 for other methods, like the https redirect, so a form POST
+//   keeps its body). Preview and dev Workers never redirect.
+export function workersDevRedirect(request, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production") return null;
+  let url, site;
+  try {
+    url = new URL(request.url);
+    site = new URL(env.NEXT_PUBLIC_SITE_URL);
+  } catch { return null; }
+  if (site.protocol !== "https:" || site.port || site.pathname !== "/" || url.port || url.protocol !== "https:" ||
+      !site.hostname.includes(".") || /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(site.hostname)) return null;
+  const host = url.hostname.toLowerCase();
+  if (host !== "workers.dev" && !host.endsWith(".workers.dev")) return null;
+  url.hostname = site.hostname;
+  return url.href;
+}
+
 export function publicHostRedirect(request, env) {
   if (env.SHIPSITE_ENVIRONMENT !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
   const url = new URL(request.url);
@@ -202,6 +222,8 @@ export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const workersDev = workersDevRedirect(request, env);
+    if (workersDev) return Response.redirect(workersDev, httpsRedirectStatus(request.method));
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     const requestPathname = new URL(request.url).pathname;

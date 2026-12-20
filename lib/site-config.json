@@ -1034,6 +1034,7 @@
     }
   ],
   "footerNote": "AI Face Generator is an independent site run by its owner. Every face is synthetic and depicts no real person.",
+  "contactEmail": "hello@ai-face-generator.com",
   "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",

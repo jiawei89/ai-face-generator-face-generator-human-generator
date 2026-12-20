@@ -30,6 +30,11 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
         <Section id="contact-hero" level={1} title={content.h1} lead={content.heroText || undefined} />
         <Section id="write-to-us" title={ui.contactFormTitle}>
           <ContactForm />
+          {config.contactEmail ? (
+            <p>
+              Prefer email? Write to <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>.
+            </p>
+          ) : null}
         </Section>
         {sections.map((section) => (
           <ContactSection key={section.id} section={section} />
