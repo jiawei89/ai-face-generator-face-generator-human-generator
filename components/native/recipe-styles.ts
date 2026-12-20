@@ -93,7 +93,7 @@ select[data-flash]{animation:select-ring 1.2s ease-out;}
 .ss-placeholder-face{width:42%;max-width:200px;height:auto;color:#3a4148;}
 .ss-placeholder-face[data-visible]{display:block;}
 .ss-placeholder-face:not([data-visible]){display:none;}
-.ss-viewport-hint{position:absolute;left:16px;right:16px;bottom:14px;text-align:center;color:var(--secondary);font-size:13px;margin:0;}
+.ss-viewport-hint{position:absolute;left:16px;right:16px;bottom:14px;text-align:center;color:var(--secondary);font-size:13px;margin:0;z-index:1;}
 .ss-viewport-face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;}
 .ss-viewport-face[data-visible]{opacity:1;}
 [data-state="result"] .ss-viewport-face[data-visible]{animation:face-develop .7s ease-out both;}
@@ -132,6 +132,12 @@ code.seed{font-family:var(--font-mono);font-size:13px;color:var(--accent);backgr
 .ss-seed-row{display:flex;gap:8px;}
 .ss-seed-row input{flex:1;min-width:0;}
 .ss-seed-row button{flex:none;}
+
+/* comparison tables: the label column carries two-word terms, so it keeps a
+   width that fits them instead of wrapping word per line on narrow screens */
+.ss-scroll table th{text-align:left;}
+.ss-scroll table tbody th{min-inline-size:150px;}
+.ss-updated{margin:0 0 var(--space-m);color:var(--secondary);font-size:13px;text-align:center;}
 
 /* content rhythm */
 .ss-hero{background:var(--background);}

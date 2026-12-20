@@ -95,7 +95,7 @@
     },
     {
       "question": "Is the random face generator really free?",
-      "answer": "Yes. It runs in your own browser, so a random face costs nothing to make and there is no account to create. Paid plans exist for higher resolution and batch downloads, and they are optional."
+      "answer": "Yes. It runs in your own browser, so a random face costs nothing to make and there is no account to create. Each face downloads as a 512 × 512 px PNG — sized for profile pictures, avatars and mock-ups rather than print."
     },
     {
       "question": "How do I get a different face?",

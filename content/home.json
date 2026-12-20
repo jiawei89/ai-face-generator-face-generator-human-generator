@@ -1,5 +1,7 @@
 {
   "title": "AI Face Generator – Free, No Watermark, No Sign-Up",
+  "updated": "19 December 2026",
+  "updatedISO": "2026-12-19",
   "description": "Free AI face generator that runs in your browser. Pick age, sex, ethnicity, emotion, glasses and hair, then download a watermark-free photorealistic face. No sign-up.",
   "h1": "AI Face Generator",
   "heroText": "Create a photorealistic face that depicts no real person, right in your browser. Set the look you need — sex, age, ethnicity, emotion, glasses, hair — or tap for a random one, then download the result as a watermark-free PNG. Nothing is uploaded and there is no sign-up. Need a face with no settings at all? The [random face generator](/random-face-generator/) gives you one in a single tap.",
@@ -142,6 +144,7 @@
       {
         "@type": "SoftwareApplication",
         "name": "AI Face Generator",
+        "dateModified": "2026-12-19",
         "applicationCategory": "DesignApplication",
         "operatingSystem": "Web",
         "description": "Generates photorealistic synthetic faces of people who do not exist in the visitor's browser, from a random seed and visitor-set attributes, returning a downloadable watermark-free PNG.",

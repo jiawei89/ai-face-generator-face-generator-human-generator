@@ -515,6 +515,55 @@ async function handleContact(request, env) {
   return json({ ok: true });
 }
 
+// --- handler: site event record ---------------------------------------------
+
+// Server-side-only event names: only the Worker's own code writes these
+// (with an "evs_" id, straight into the table); a browser report of one is
+// refused with 400 and stores nothing (owner-accounts.md).
+const SERVER_ONLY_EVENTS = new Set([
+  "purchase",
+  "refund",
+  "paid_task",
+  "checkout_started",
+  "checkout_completed",
+  "checkout_expired",
+  "payment_failed",
+]);
+const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
+
+async function handleEvent(request, env) {
+  if (!env.DB) return respond(request, { error: "storage_unavailable" }, 500);
+  if (rateLimited(request, "event", 240, 60 * 60_000)) return respond(request, { error: "rate_limited" }, 429);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return respond(request, { error: "invalid_input" }, 400);
+  }
+  const name = String(body?.name ?? "");
+  if (!EVENT_NAME_RE.test(name) || SERVER_ONLY_EVENTS.has(name)) {
+    return respond(request, { error: "invalid_input" }, 400);
+  }
+  let path = String(body?.path ?? "").trim().slice(0, 256);
+  if (!path.startsWith("/") || path.startsWith("//")) {
+    try { path = new URL(request.url).pathname; } catch { path = "/"; }
+  }
+  const props = body?.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
+  const sid = String(body?.sid ?? "").trim().slice(0, 64);
+  // The event contract (owner-accounts.md): id "evt_" + 16 lowercase hex,
+  // occurred_at = an ISO timestamp. The kit's own probe marks ride in props.
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  const id = "evt_" + [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+  try {
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(id, name, path, JSON.stringify(props).slice(0, 1024), new Date().toISOString(), sid)
+      .run();
+  } catch {
+    return respond(request, { error: "storage_unavailable" }, 500);
+  }
+  return json({ ok: true }, 202);
+}
+
 // --- router -----------------------------------------------------------------
 
 function timingSafeEqual(a, b) {
@@ -555,8 +604,7 @@ export async function handleApiRequest(request, env) {
     case "POST /api/_site/events":
       // The measurement kit (and the site's own analytics helper) reports page
       // and tool events here; nothing must 404, whatever the kit posts.
-      try { await request.text(); } catch {}
-      return json({ ok: true }, 202);
+      return handleEvent(request, env);
     default: {
       if (!pathname.startsWith("/api/")) return respond(request, { error: "not_found" }, 404);
       if (pathname.startsWith("/api/auth/") || pathname.startsWith("/api/pay/") || pathname.startsWith("/api/_site/")) {
