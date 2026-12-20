@@ -1034,6 +1034,7 @@
     }
   ],
   "footerNote": "AI Face Generator is an independent site run by its owner. Every face is synthetic and depicts no real person.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1042,6 +1043,8 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-R522QCNHFY"
+    "ga4": "G-R522QCNHFY",
+    "clarity": "zvv5owcs7i",
+    "gtm": "GTM-NV5H37TR"
   }
 }
