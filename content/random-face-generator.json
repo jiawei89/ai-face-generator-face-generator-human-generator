@@ -19,19 +19,19 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "There is nothing to configure and nothing to learn. The whole run takes a few seconds, and every step happens on your device. Curious what happens between the tap and the portrait? [How AI face generators work](/how-ai-face-generation-works/) walks through the whole pipeline.",
+      "body": "One tap starts the whole run, and every step happens on your device. This page's route through the pipeline is the shortest one the site has: no panel, no prompt, no choices.",
       "steps": [
         {
-          "title": "Open the page",
-          "body": "The generator is already set up for random results, so there are no parameters to pick and no prompt to write."
+          "title": "A seed is drawn",
+          "body": "Behind the button sits a seed — a number picked at random on your device. That seed alone decides who the face will be."
         },
         {
-          "title": "Tap generate",
-          "body": "One tap produces a face from a random seed. Your browser does the work, so no photo or personal data is uploaded anywhere."
+          "title": "The seed is rendered in your browser",
+          "body": "Your browser's own processor and graphics chip render that seed into a portrait. Nothing is uploaded and nothing reaches a server, so the person who appears is drawn, not retrieved, and never existed before."
         },
         {
           "title": "Download the PNG",
-          "body": "Save the face you like as a photorealistic PNG with no watermark on it. Not quite right? Tap again for fresh face variations until one fits the project."
+          "body": "The finished portrait saves as a clean PNG with no watermark. Not the person you pictured? Tap again: a new seed produces a brand-new face in seconds."
         }
       ]
     },
@@ -84,28 +84,28 @@
       "body": "Scroll up and tap generate. Questions or a result that looks off? [Tell us through the contact page](/contact/)."
     }
   ],
-  "faq": [
-    {
-      "question": "Are the generated faces real people?",
-      "answer": "No. Every image is a synthetic face produced from a random seed, not a photograph of any existing person. That is the point of the tool: you get a believable portrait without borrowing anyone's likeness."
-    },
-    {
-      "question": "Can I use the downloaded images in my projects?",
-      "answer": "Yes. Downloads are watermark-free PNGs with no real person depicted, and the site's licensing section on the homepage explains how you may use them."
-    },
-    {
-      "question": "Is the random face generator really free?",
-      "answer": "Yes. It runs in your own browser, so a random face costs nothing to make and there is no account to create. Each face downloads as a 512 × 512 px PNG — sized for profile pictures, avatars and mock-ups rather than print."
-    },
-    {
-      "question": "How do I get a different face?",
-      "answer": "Tap generate again. Each tap draws a new random seed, so you get a fresh set of face variations to choose from until one matches what the project needs."
-    },
-    {
-      "question": "Do I need to install anything?",
-      "answer": "No. The generator works in a current desktop or mobile browser. There is no app, no extension and no sign-up between you and the download button."
-    }
-  ],
+  "faq":  [
+   {
+     "question": "Is the random face generator really free?",
+     "answer": "Yes. The one-tap generator runs the whole render on your own machine, so an extra face costs nothing and there is no account. Each download is a 512 × 512 px PNG sized for profile pictures, avatars and mock-ups rather than print."
+   },
+   {
+     "question": "Should I tap here or set parameters on the homepage?",
+     "answer": "Use this page when you just need a believable person right now and have no requirements: one tap draws a seed and renders whoever comes out. Use the homepage generator when you need to control age, sex, ethnicity or emotion. Neither version puts a watermark on the download."
+   },
+   {
+     "question": "Can I use the images in commercial projects?",
+     "answer": "Yes. Every result is drawn from a random seed and depicts no real person, so downloaded PNGs carry no likeness to clear — the licensing notes on the homepage cover commercial use in full."
+   },
+   {
+     "question": "Do I need to install anything to run it?",
+     "answer": "No. A tap draws a fresh random seed and your browser renders a new face in seconds, with nothing installed and nothing uploaded."
+   },
+   {
+     "question": "Can I get the same face twice?",
+     "answer": "No. A tap draws a fresh seed, so every face is new. The homepage generator can reuse a fixed seed to reproduce the same person, which is the one thing the one-tap mode deliberately does not do."
+   }
+ ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
