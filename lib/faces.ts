@@ -427,7 +427,7 @@ function drawToCanvas(data: Float32Array, dims: readonly number[], canvas: HTMLC
       lo = 0;
       hi = 1;
     }
-  } else if (max <= 256 && min >= -1) {
+  } else if (min >= 0 && max <= 256) {
     lo = 0;
     hi = 255;
   } else {
