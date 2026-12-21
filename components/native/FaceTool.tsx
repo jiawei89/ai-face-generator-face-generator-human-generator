@@ -11,6 +11,7 @@ import type { FormEvent, ReactNode } from "react";
 import { Field, Fields, PrimaryAction, ToolFrame } from "../Layout";
 import type { UiStrings } from "../../lib/ui-strings";
 import { FaceToolError, MODEL_TOTAL_MB, generateFace, type FaceAttrs, type FaceErrorCode } from "../../lib/faces";
+import { track } from "../../lib/shipsite-events";
 
 const ATTR_FIELDS = [
   { id: "sex", labelKey: "fieldSex", options: [["any", "optAny"], ["female", "optFemale"], ["male", "optMale"]] },
@@ -231,7 +232,7 @@ export function FaceTool({
             <code className="seed">{fill(ui.seedChip, { seed: result.seed })}</code>
             <span className="ss-viewport-dims">{ui.pngLabel}</span>
           </div>
-          <a className="ss-download" href={result.url} download={`ai-face-${result.seed}.png`} data-jtbd-action="download">
+          <a className="ss-download" href={result.url} download={`ai-face-${result.seed}.png`} data-jtbd-action="download" onClick={() => track("export", { format: "png" })}>
             {ui.download}
           </a>
           {/* machine-readable result data for the face shown (seed and the file it downloads as) */}
