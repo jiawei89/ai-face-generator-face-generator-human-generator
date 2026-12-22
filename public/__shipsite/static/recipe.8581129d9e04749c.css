@@ -112,6 +112,7 @@ code.seed{font-family:var(--font-mono);font-size:13px;color:var(--accent);backgr
 .ss-controls{display:flex;flex-direction:column;gap:var(--space-s);}
 .ss-actions{display:flex;flex-direction:column;gap:10px;}
 .ss-actions>*{width:100%;}
+.ss-actions .ss-primary{width:100%;}
 .ss-free-line{margin:0;color:var(--text-dim);font-size:14px;}
 .ss-download-note{margin:0;color:var(--secondary);font-size:13px;line-height:1.5;}
 .ss-json{margin-top:10px;}
