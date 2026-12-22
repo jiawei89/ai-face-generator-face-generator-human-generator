@@ -249,6 +249,17 @@
       "navLabel": "How It Works",
       "lastModified": "2026-12-19",
       "canonical": "/how-ai-face-generation-works/"
+    },
+    {
+      "path": "/ai-faces-for-mockups/",
+      "contentKey": "ai-faces-for-mockups",
+      "role": "landing_variant",
+      "title": "AI Generated Faces for Design – Mockups & Wireframes",
+      "description": "Generate photorealistic AI faces for design mockups, wireframes and pitches right in your browser. Free, no watermark, no sign-up — every face belongs to no real person.",
+      "index": true,
+      "navLabel": "AI Faces for Design",
+      "lastModified": "2026-12-22",
+      "canonical": "/ai-faces-for-mockups/"
     }
   ],
   "nav": [
@@ -267,6 +278,10 @@
     {
       "label": "How It Works",
       "href": "/how-ai-face-generation-works/"
+    },
+    {
+      "label": "AI Faces for Design",
+      "href": "/ai-faces-for-mockups/"
     }
   ],
   "navGroups": [],
