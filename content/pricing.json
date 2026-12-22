@@ -2,6 +2,8 @@
   "title": "AI Face Generator Pricing – Plans & Downloads",
   "description": "Free faces in your browser, or a plan for 2048 px resolution and batch downloads. Pro from $9.99/month, Studio from $19.99/month, or a one-time face pack. Cancel anytime.",
   "h1": "AI Face Generator pricing",
+  "updated": "19 December 2026",
+  "updatedISO": "2026-12-19",
   "heroText": "The free tool in your browser covers most jobs. These plans are for teams and creators who need higher resolution, batch downloads and more of them each month.",
   "ctas": [
     {
@@ -134,6 +136,7 @@
     "brand": {
       "@type": "Brand",
       "name": "AI Face Generator"
-    }
+    },
+    "dateModified": "2026-12-19"
   }
 }
