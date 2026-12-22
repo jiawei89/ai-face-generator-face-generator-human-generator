@@ -36,6 +36,10 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         ) : null}
         <Section id="plans" title={plans?.title} lead={plans?.body}>
           <p className="ss-plans-note">{ui.plansPending}</p>
+        {/* The paid plans' impression mark: the selling funnel (lib/shipsite-funnel.js)
+            reports paywall_shown once this block is on screen, so "saw the paid cards"
+            is counted. Measurement only: no card here carries a checkout control. */}
+        <div data-shipsite-paywall data-shipsite-moment="pricing">
           <Plans
             periods={{ month: ui.billingMonthly, year: ui.billingYearly, label: ui.billingPeriodsLabel }}
             defaultPeriod="month"
@@ -87,6 +91,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               features={["20 downloads", "Up to 2048 px"]}
             />
           </Plans>
+          </div>
         </Section>
         {comparison && table ? (
           <Section id="comparison" title={comparison.title} lead={comparison.body}>
