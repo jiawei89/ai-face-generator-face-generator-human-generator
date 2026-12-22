@@ -28,6 +28,11 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <Section id="contact-hero" level={1} title={content.h1} lead={content.heroText || undefined} />
+        {content.updated ? (
+          <p className="ss-updated">
+            <time dateTime={content.updatedISO}>{`Last updated ${content.updated}`}</time>
+          </p>
+        ) : null}
         <Section id="write-to-us" title={ui.contactFormTitle}>
           <ContactForm />
           {config.contactEmail ? (
