@@ -137,6 +137,13 @@
       "@type": "Brand",
       "name": "AI Face Generator"
     },
-    "dateModified": "2026-12-19"
+    "dateModified": "2026-12-19",
+    "offers": {
+      "@type": "AggregateOffer",
+      "lowPrice": "0",
+      "highPrice": "199",
+      "priceCurrency": "USD",
+      "offerCount": "6"
+    }
   }
 }
