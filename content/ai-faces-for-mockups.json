@@ -1,0 +1,100 @@
+{
+  "title": "AI Generated Faces for Design – Mockups & Wireframes",
+  "description": "Generate photorealistic AI faces for design mockups, wireframes and pitches right in your browser. Free, no watermark, no sign-up — every face belongs to no real person.",
+  "h1": "AI Generated Faces for Design",
+  "heroText": "Your design needs a believable human face, and the generator you came for is already on this page — not behind another article telling you to go find a tool. Scroll down, set the traits your persona needs, and download a photorealistic face for your wireframes, proposals and decks. No sign-up, no watermark, and no real person in the picture.",
+  "ctas": [
+    {
+      "label": "Generate a design face",
+      "href": "/ai-faces-for-mockups/#generator",
+      "primary": true
+    },
+    {
+      "label": "Open the random face generator",
+      "href": "/random-face-generator/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "generator",
+      "title": "The generator, preset for design work",
+      "body": "This is the same browser generator that runs on [the homepage](/), loaded with defaults chosen for design use: adult faces, neutral expressions, a random seed drawn the moment the tool opens so you see a face straight away instead of a blank frame. Nothing leaves your device — the model runs in your browser tab — and every face you download comes out clean, with no watermark stamped across it. Generate below, or keep reading to see where a face like this belongs in your work.",
+      "items": [
+        {
+          "title": "Set the traits your persona needs",
+          "body": "The controls match the decisions a designer actually makes when casting a persona: sex, age, ethnicity, emotion, glasses and hair. Start from the design defaults and adjust whichever trait doesn't fit the character in your mockup — each change redraws the face while you watch."
+        },
+        {
+          "title": "Where the free use ends and the paid tier begins",
+          "body": "Everything on this page is free: generate as many faces as you like and download them without watermarks, with no account anywhere in the flow. The paid plans add what production teams need at volume — batch downloads, higher resolution, seed recall and a commercial-use credential. [Pricing](/pricing/) spells out the tiers; nothing about them blocks the free use right here."
+        }
+      ]
+    },
+    {
+      "id": "use-cases",
+      "title": "Three places a generated face earns its spot",
+      "body": "A designer's need for a face usually falls into one of three jobs. Each one has the same underlying requirement — a portrait that reads as a real person — and each one is where stock photos or placeholder graphics traditionally fall short.",
+      "items": [
+        {
+          "title": "Wireframe and UI placeholder portraits",
+          "body": "Grey silhouette boxes and initials-in-a-circle avatars do a quiet kind of damage to a design review: stakeholders react to the placeholder instead of the interface, and the layout never gets judged the way it will look in production. A photorealistic portrait in the avatar slot changes that — the profile page, comment thread or contact list reads as a finished product, so the feedback you collect in testing is feedback about your design rather than about the missing content. It also matters for usability sessions: test participants take an interface with believable faces more seriously, which means they interact with it more the way they would on a real product. Generate a small cast of distinct faces — different ages, ethnicities and expressions — and your prototype's people look like a plausible user base instead of seven clones with different haircuts."
+        },
+        {
+          "title": "Client proposals and concept decks",
+          "body": "A pitch deck for a social app, a marketplace or a community product lives or dies on whether it feels real, and real products have real-looking users in their screens. Stock photos can supply that, but they bring two problems a concept stage shouldn't have to carry: cost, and licensing murkiness. Buying model shots for a deck that may never ship is expensive, and a stock-model face that appears in your pitch and then in a competitor's does nobody a favor — you inherit the question of where else that photo has been and who else holds rights to it. A generated face sidesteps the whole conversation: the person on slide four belongs to no agency's catalog and no real person's likeness. When the concept wins, the placeholder face has already done its job and costs nothing to replace."
+        },
+        {
+          "title": "Character concept exploration",
+          "body": "When you're designing a character — for a game, an illustration, a brand mascot with a human face — the work is iterative: you hold a vague persona in your head and search for the face that matches it. Traits are built for exactly that loop. Lock in the aspects you're sure of, change the one you're not, and regenerate; each pass gives you a new variant of the same idea rather than a stranger. A middle-aged skeptical look, then the same face with glasses; a younger version of the same character; the same person smiling. Within a few minutes of small adjustments you usually land somewhere you couldn't have specified in advance, which is the point — the tool is faster at showing you options than you are at describing them. Note the seed of the one you keep, and the face can be redrawn exactly."
+        }
+      ]
+    },
+    {
+      "id": "workflow",
+      "title": "From generate to placed in your design file",
+      "body": "The path from this page to a finished mockup is short — three steps, none of them involving an export wizard or a round trip through another app. Here is how a working designer typically runs it.",
+      "items": [
+        {
+          "title": "Generate until it fits the persona",
+          "body": "Open the generator above and let the random seed produce its first face. If it's not right for the character — wrong age, wrong mood, wrong glasses — don't settle: adjust a trait or tap for a new seed. Most faces land within a few tries once you've decided which two or three traits actually matter for the persona."
+        },
+        {
+          "title": "Tweak traits or the seed for controlled variation",
+          "body": "This is the step stock photos can't give you: control. Changing a single trait while keeping everything else steady produces a controlled variation of the face you already have, which is how you tune a persona rather than replacing it. And the process is reproducible — the same seed with the same settings redraws the exact same face, so the portrait in your mockup isn't a one-off you can never get back. Write the seed down and you can return to it."
+        },
+        {
+          "title": "Download the PNG and place it",
+          "body": "Download the face as a clean PNG and place it wherever the persona appears: the avatar slot in your Figma frame, the user photo in a Sketch mockup, the testimonial portrait in a deck slide. Because the file has no watermark and no cropping to fight, it drops straight into the frame at the size the layout needs. If you want to understand what's happening under the hood while you do this, the guide on [how AI face generation works](/how-ai-face-generation-works/) walks the whole seed-to-face pipeline in plain language."
+        }
+      ]
+    },
+    {
+      "id": "licensing",
+      "title": "Who you owe for the face: nobody",
+      "body": "The person in every face this page generates does not exist. That single fact clears the entire rights stack that normally surrounds a portrait: there is no model release to obtain, no stock license to buy or renew, and no personality-rights claim anyone could bring, because no real individual's likeness was borrowed, altered or imitated. The image is also generated on your own device — nothing is uploaded, so no photo of yours passes through anyone's servers on its way to becoming a face. The full license terms covering how you may use downloads from this site are on the [terms page](/terms/); the short version is that the face is yours to place in your work."
+    },
+    {
+      "id": "keep-generating",
+      "title": "Next: open the random face generator",
+      "body": "You've seen what a generated face does in a wireframe, a pitch and a character study — now generate. If you don't need to set any traits at all, the [random face generator](/random-face-generator/) gives you a one-tap face every time you press the button, with the same clean downloads and the same no-real-person guarantee as the preset tool on this page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can these faces go in commercial and client work?",
+      "answer": "Yes. The terms page lays out the license in full, but the practical reason it's safe is the one this page keeps returning to: no real person is depicted, so there is no release to chase and no rights holder to clear before the mockup ships to a client."
+    },
+    {
+      "question": "Are the faces real people?",
+      "answer": "No. Each face is synthesized from scratch in your browser by a neural network — it is not a photograph of anyone, and running one through a reverse image search will not find a person, because that person was never photographed. The guide on how the generator works explains exactly how that happens."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "No. Generation and download both happen on your device, so there is no account, no email field and no sign-up gate anywhere between opening this page and saving your PNG."
+    },
+    {
+      "question": "What resolution comes out?",
+      "answer": "Downloads are clean PNGs sized for screen work — avatar slots, UI frames and deck slides. If your project needs larger files, the paid plans add higher-resolution output alongside batch downloads; the tiers are detailed on the pricing page."
+    }
+  ]
+}

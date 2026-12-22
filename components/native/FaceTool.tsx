@@ -42,13 +42,20 @@ export function FaceTool({
   variant,
   id,
   capability,
+  designPreset,
+  autoRun = false,
 }: {
   ui: UiStrings;
   variant: "parametric" | "random";
   id: string;
   capability: string;
+  /** Trait defaults for a page preset (the route's copy decides them). */
+  designPreset?: Partial<FaceAttrs>;
+  /** Draw the first face the moment the tool opens instead of waiting in idle. */
+  autoRun?: boolean;
 }) {
-  const [attrs, setAttrs] = useState<FaceAttrs>(DEFAULT_ATTRS);
+  const initialAttrs: FaceAttrs = { ...DEFAULT_ATTRS, ...designPreset };
+  const [attrs, setAttrs] = useState<FaceAttrs>(initialAttrs);
   const [phase, setPhase] = useState<Phase>("idle");
   const [enginePhase, setEnginePhase] = useState<"download" | "engine" | "render">("download");
   const [pct, setPct] = useState(0);
@@ -61,6 +68,16 @@ export function FaceTool({
   const urlRef = useRef<string | null>(null);
   const busyRef = useRef(false);
   const flashTimer = useRef<number | null>(null);
+  const attrsRef = useRef(initialAttrs);
+  const resultRef = useRef<RunResult | null>(null);
+
+  useEffect(() => {
+    attrsRef.current = attrs;
+  }, [attrs]);
+
+  useEffect(() => {
+    resultRef.current = result;
+  }, [result]);
 
   const state = phase === "idle" ? "idle" : phase === "error" ? "error" : phase === "done" ? "result" : "working";
 
@@ -112,16 +129,31 @@ export function FaceTool({
   }, [attrs, run]);
 
   const randomFace = useCallback(() => {
-    setAttrs(DEFAULT_ATTRS);
-    void run(DEFAULT_ATTRS, randomSeed());
-  }, [run]);
+    setAttrs(initialAttrs);
+    attrsRef.current = initialAttrs;
+    void run(initialAttrs, randomSeed());
+  }, [initialAttrs, run]);
 
-  const onAttrChange = useCallback((id: AttrId, value: string) => {
-    setAttrs((prev) => ({ ...prev, [id]: value }));
-    setFlash(id);
-    if (flashTimer.current) window.clearTimeout(flashTimer.current);
-    flashTimer.current = window.setTimeout(() => setFlash(null), 1200);
-  }, []);
+  const onAttrChange = useCallback(
+    (id: AttrId, value: string) => {
+      const next: FaceAttrs = { ...attrsRef.current, [id]: value };
+      attrsRef.current = next;
+      setAttrs(next);
+      setFlash(id);
+      if (flashTimer.current) window.clearTimeout(flashTimer.current);
+      flashTimer.current = window.setTimeout(() => setFlash(null), 1200);
+      // Preset mode: with a face already drawn, a trait change redraws it
+      // straight away instead of waiting for another tap on generate.
+      if (autoRun && resultRef.current) void run(next, randomSeed());
+    },
+    [autoRun, run],
+  );
+
+  // Preset mode: the first face is drawn the moment the tool opens, so the
+  // visitor sees a face straight away instead of a blank silhouette.
+  useEffect(() => {
+    if (autoRun) void run(attrsRef.current, randomSeed());
+  }, [autoRun, run]);
 
   const submitSeed = useCallback(
     (event: { preventDefault(): void }) => {

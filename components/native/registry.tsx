@@ -11,6 +11,7 @@ import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import RandomFaceGeneratorPage from "./RandomFaceGeneratorPage";
 import HowAiFaceGenerationWorksPage from "./HowAiFaceGenerationWorksPage";
+import AiFacesForMockupsPage from "./AiFacesForMockupsPage";
 import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
 
@@ -32,6 +33,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": PrivacyPage,
   "/random-face-generator/": RandomFaceGeneratorPage,
   "/how-ai-face-generation-works/": HowAiFaceGenerationWorksPage,
+  "/ai-faces-for-mockups/": AiFacesForMockupsPage,
   "/refund/": RefundPage,
   "/terms/": TermsPage,
 };

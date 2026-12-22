@@ -13,7 +13,8 @@ const CLOSING_ID = "get-your-face";
 function renderSection(section: PageSection, cta: { label: string; href: string } | undefined) {
   if (section.id === CLOSING_ID) {
     return (
-      <Closing key={section.id} id={section.id} title={section.title} line={inline(section.body)}
+      <Closing key={section.id} id={section.id} title={section.title}
+        line={inline(section.body)}
         action={cta ? <a className="ss-primary ss-closing-link" href={cta.href}>{cta.label}</a> : undefined} />
     );
   }

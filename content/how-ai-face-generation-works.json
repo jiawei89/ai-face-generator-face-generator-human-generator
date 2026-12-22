@@ -75,7 +75,7 @@
     {
       "id": "try-it",
       "title": "See the pipeline for yourself",
-      "body": "The fastest way to understand a seed-to-face pipeline is to run it. [Open the random face generator](/random-face-generator/) for one-tap results, or use the [full generator on the homepage](/) to set attributes like age and emotion first. Either way, the face you get depicts no real person — and now you know exactly why."
+      "body": "The fastest way to understand a seed-to-face pipeline is to run it. [Open the random face generator](/random-face-generator/) for one-tap results, or use the [full generator on the homepage](/) to set attributes like age and emotion first. Either way, the face you get depicts no real person — and now you know exactly why. If the face you need is for a design persona rather than a quick test, the same engine runs preset for that on [AI generated faces for design](/ai-faces-for-mockups/)."
     }
   ],
   "faq": [
