@@ -29,6 +29,11 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <Section id="pricing-hero" level={1} title={content.h1} lead={content.heroText} />
+        {content.updated ? (
+          <p className="ss-updated">
+            <time dateTime={content.updatedISO}>{`Last updated ${content.updated}`}</time>
+          </p>
+        ) : null}
         <Section id="plans" title={plans?.title} lead={plans?.body}>
           <p className="ss-plans-note">{ui.plansPending}</p>
           <Plans

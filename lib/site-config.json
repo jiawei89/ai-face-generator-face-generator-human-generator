@@ -42,7 +42,7 @@
       "copyContractRef": "copy:af1e5e50f78cc4c356489ae981f88369b579952bd03664727f732e716bdaec66",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-19"
+      "lastModified": "2026-12-22"
     },
     {
       "path": "/random-face-generator/",
