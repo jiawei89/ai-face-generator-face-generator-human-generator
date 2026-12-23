@@ -31,6 +31,11 @@ export default function DocumentPage({ route, content, config }: NativeRouteProp
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <Section id="document" level={1} title={content.h1} lead={content.heroText || undefined} />
+        {content.updated ? (
+          <p className="ss-updated">
+            <time dateTime={content.updatedISO}>{`Last updated ${content.updated}`}</time>
+          </p>
+        ) : null}
         {sections.map((section) => (
           <DocSection key={section.id} section={section} />
         ))}

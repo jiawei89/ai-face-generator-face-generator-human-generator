@@ -10,6 +10,16 @@ import type { PageSection } from "../../lib/content";
 
 const CLOSING_ID = "try-it";
 
+// The hero promises four jumps (the pipeline, the training data, your
+// controls, running in your browser); each maps to the section that answers
+// it, rendered as an extra anchor beside the section's own id.
+const SECTION_ANCHORS: Record<string, string> = {
+  "seed-to-face": "pipeline",
+  "not-real-people": "training-data",
+  "browser-compute": "runs-in-your-browser",
+  "seed-journey": "your-controls",
+};
+
 function renderSection(section: PageSection, cta: { label: string; href: string } | undefined) {
   if (section.id === CLOSING_ID) {
     const action = section.cta ?? cta;
@@ -20,9 +30,11 @@ function renderSection(section: PageSection, cta: { label: string; href: string 
     );
   }
   const hasList = Boolean(section.items?.length);
+  const anchor = SECTION_ANCHORS[section.id];
   return (
     <Section key={section.id} id={section.id} title={section.title}
       lead={section.body && hasList ? section.body : undefined}>
+      {anchor ? <span id={anchor} aria-hidden="true" /> : null}
       {section.body && !hasList ? <p>{inline(section.body)}</p> : null}
       {section.table ? (
         <table>
