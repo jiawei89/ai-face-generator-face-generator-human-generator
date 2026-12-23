@@ -12,10 +12,11 @@ const CLOSING_ID = "try-it";
 
 function renderSection(section: PageSection, cta: { label: string; href: string } | undefined) {
   if (section.id === CLOSING_ID) {
+    const action = section.cta ?? cta;
     return (
       <Closing key={section.id} id={section.id} title={section.title}
         line={section.body ? inline(section.body) : undefined}
-        action={cta ? <a className="ss-primary ss-closing-link" href={cta.href}>{cta.label}</a> : undefined} />
+        action={action ? <a className="ss-primary ss-closing-link" href={action.href}>{action.label}</a> : undefined} />
     );
   }
   const hasList = Boolean(section.items?.length);
@@ -23,9 +24,28 @@ function renderSection(section: PageSection, cta: { label: string; href: string 
     <Section key={section.id} id={section.id} title={section.title}
       lead={section.body && hasList ? section.body : undefined}>
       {section.body && !hasList ? <p>{inline(section.body)}</p> : null}
+      {section.table ? (
+        <table>
+          {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+          <thead>
+            <tr>{section.table.columns.map((column, ci) => <th key={ci} scope="col">{column}</th>)}</tr>
+          </thead>
+          <tbody>
+            {section.table.rows.map((row, ri) => (
+              <tr key={ri}>
+                {row.cells.map((cell, ci) =>
+                  ci === 0
+                    ? <th key={ci} scope="row">{inline(cell)}</th>
+                    : <td key={ci}>{inline(cell)}</td>
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : null}
       {section.items?.length ? (
         <Points
-          ordered={section.id === "pipeline"}
+          ordered={section.id === "seed-to-face" || section.id === "seed-journey"}
           items={section.items.map((item) => ({ title: item.title, text: item.body }))}
         />
       ) : null}
