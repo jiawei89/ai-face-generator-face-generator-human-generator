@@ -24,40 +24,39 @@
   ],
   "sections": [
     {
-      "id": "plans",
-      "title": "Plans",
       "body": "Every paid plan keeps the same generator; what you buy is resolution and volume. Yearly billing saves 17% against paying monthly.",
+      "id": "plans",
       "items": [
         {
-          "title": "Free – $0",
-          "body": "The generator as you already know it: free, no sign-up, runs in your browser."
+          "body": "The generator as you already know it: free, no sign-up, runs in your browser.",
+          "title": "Free – $0"
         },
         {
-          "title": "Pro – $9.99/month",
-          "body": "First month $1 for new customers, then the regular monthly price, cancel anytime. 50 downloads a month at up to 2048 px."
+          "body": "First month $1 for new customers, then the regular monthly price, cancel anytime. 50 downloads a month at up to 2048 px.",
+          "title": "Pro – $9.99/month"
         },
         {
-          "title": "Pro yearly – $99/year",
-          "body": "Billed once a year. Everything in Pro monthly on one yearly bill."
+          "body": "Billed once a year. Everything in Pro monthly on one yearly bill.",
+          "title": "Pro yearly – $99/year"
         },
         {
-          "title": "Studio – $19.99/month",
-          "body": "For teams that ship faces daily: 200 downloads a month at up to 2048 px, cancel anytime."
+          "body": "For teams that ship faces daily: 200 downloads a month at up to 2048 px, cancel anytime.",
+          "title": "Studio – $19.99/month"
         },
         {
-          "title": "Studio yearly – $199/year",
-          "body": "A year at $199 works out to about $16.60 a month for the same monthly download allowance."
+          "body": "A year at $199 works out to about $16.60 a month for the same monthly download allowance.",
+          "title": "Studio yearly – $199/year"
         },
         {
-          "title": "Face Pack - 20",
-          "body": "$19 once: a one-time purchase, no subscription. 20 downloads at up to 2048 px."
+          "body": "$19 once: a one-time purchase, no subscription. 20 downloads at up to 2048 px.",
+          "title": "Face Pack - 20"
         }
-      ]
+      ],
+      "title": "Plans"
     },
     {
-      "id": "comparison",
-      "title": "What separates the plans",
       "body": "One glance, the differences only.",
+      "id": "comparison",
       "table": {
         "caption": "Plan comparison",
         "columns": [
@@ -72,38 +71,36 @@
               "Monthly downloads",
               "Every generation in your browser is downloadable",
               "50",
-              "200"
-            ],
-            "status": "working",
-            "recordKey": "cmp-downloads"
+              "200",
+              "20 downloads, once"
+            ]
           },
           {
             "cells": [
               "Highest resolution",
               "As generated in your browser",
               "2048 px",
+              "2048 px",
               "2048 px"
-            ],
-            "status": "working",
-            "recordKey": "cmp-resolution"
+            ]
           },
           {
             "cells": [
               "Billing",
               "Free",
               "Monthly or yearly",
-              "Monthly or yearly"
-            ],
-            "status": "working",
-            "recordKey": "cmp-billing"
+              "Monthly or yearly",
+              "One-time"
+            ]
           }
         ]
-      }
+      },
+      "title": "What separates the plans"
     },
     {
+      "body": "The five things buyers ask most, answered once here.",
       "id": "faq",
-      "title": "Billing questions",
-      "body": "The five things buyers ask most, answered once here."
+      "title": "Billing questions"
     }
   ],
   "faq": [
