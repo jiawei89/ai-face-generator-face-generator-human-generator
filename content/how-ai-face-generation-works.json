@@ -16,80 +16,137 @@
   ],
   "sections": [
     {
-      "id": "pipeline",
-      "title": "From seed to face: the pipeline",
-      "body": "Every AI face generator, this site's included, runs the same basic pipeline: a random number goes in and a photorealistic portrait comes out. Nothing is looked up, nothing is sent to a photo library — the image is built from scratch each time. The four stages below follow that journey from the moment you tap generate to the moment a face appears.",
+      "id": "seed-to-face",
+      "title": "From seed to face: what each of the four stages outputs",
+      "body": "Search “how do AI face generators work” and most answers stop at a neural network drawing a picture. The useful answer is a pipeline of four stages, and each stage hands one specific thing to the next: a number, a vector, a rendered image, a file. The table follows one generation from tap to download — read it top to bottom and you know what the machine is doing at every moment.",
+      "table": {
+        "caption": "What each of the four stages outputs — the same shape in GAN and diffusion face generation",
+        "columns": ["Stage", "What goes in", "What comes out"],
+        "rows": [
+          {
+            "cells": ["1 · Seed", "Your tap on generate", "A fresh random integer — this run's seed, say 583142"]
+          },
+          {
+            "cells": ["2 · Vector", "The seed", "A 512-number latent vector: a coordinate in the model's learned space of human faces"]
+          },
+          {
+            "cells": ["3 · Render", "The latent vector", "A portrait painted by a trained network — StyleGAN2 on this site, a diffusion model elsewhere"]
+          },
+          {
+            "cells": ["4 · Output", "The rendered image", "A finished, watermark-free PNG on your screen, ready to download — synthesized, never retrieved"]
+          }
+        ]
+      },
       "items": [
         {
-          "title": "It starts with a seed",
-          "body": "When you tap generate, the tool first draws a random seed. The seed is nothing visual — it is simply a number, drawn fresh on every tap. Its only job is to kick off the process: change the seed and you change everything that follows, which is why each tap gives you a completely new face rather than a variation of the last one."
+          "title": "Stage 3 in a GAN: generator versus discriminator",
+          "body": "In gan face generation, one network paints a candidate face from the vector while a second network, the discriminator, scores how believable it looks. Training pits the two against each other, so the generator learns to satisfy a critic instead of copying any photograph. Look up stylegan how it works and you find the best-known refinement of that idea: the StyleGAN2 model this site runs adds a mapping network that decouples the seed from fine image detail, which is why its portraits hold hair strands and skin texture."
         },
         {
-          "title": "The seed becomes an input vector",
-          "body": "The seed is expanded into a long list of numbers called an input vector. The easiest way to picture it is as a set of coordinates. Instead of marking a position on a map, the vector marks a position in a vast mathematical space the network has learned during training, where every point corresponds to one possible human face. Points that sit close together produce faces that look alike; distant points produce very different ones."
-        },
-        {
-          "title": "A trained neural network renders the face",
-          "body": "The vector is fed to a neural network that has been trained on faces. Two families of model do this work. Generative adversarial networks (GANs) pair a generator that paints faces with a discriminator that judges how believable each attempt is, pushing the generator to improve. Diffusion models take the opposite route: they learn to turn pure noise into a coherent image, one refinement step at a time. Either way, the network translates your vector into a plausible arrangement of eyes, nose, mouth, skin and lighting."
-        },
-        {
-          "title": "The result is synthesized, not retrieved",
-          "body": "What comes out is a render, not a lookup. The network does not search a database of photos and hand one back — no photograph of any real person is stored inside the model. It synthesizes the image pixel by pixel from everything it learned about how faces are built, the way a trained portrait artist could paint a face that has never sat for them. The result is a photorealistic synthetic face of someone who does not exist, ready to download. Tap again and a new seed restarts the whole pipeline."
+          "title": "Stage 3 in a diffusion model",
+          "body": "Diffusion face generation takes the opposite road: the model learns to turn pure noise into a coherent portrait one denoising step at a time. The stage's inputs and outputs are unchanged — numbers in, a rendered face out — only the route between them differs, which is why the table above holds for both model families."
         }
       ]
-    },
-    {
-      "id": "training-data",
-      "title": "Where the network's sense of faces comes from",
-      "body": "A neural network is not born knowing what a face looks like; it learns from training data. To train a face generator, researchers show the model very large collections of face photographs. The network is never taught to memorize those pictures — memorizing them would make it worse at its job. Instead, through millions of training rounds, it distills the statistical patterns that run through all of them: how eyes sit relative to noses, how light falls on skin, how age and expression reshape a face. What the model keeps is a compressed sense of the rules of human faces, not a filing cabinet of the source images. That is why the output is always a new combination rather than a stored photo: the generator recombines learned patterns into a face that was never in the training set. If you run a generated face through a reverse image search, you will not find the person it shows, because that person was never photographed."
     },
     {
       "id": "not-real-people",
       "title": "Why the faces are not real people",
-      "body": "Because the pipeline synthesizes each image from learned patterns, every face it produces depicts a person who does not exist. There is no model release to chase and no personality rights to clear, because there is no real individual behind the picture — no one's likeness has been borrowed, altered or imitated. That is what separates a synthetic face from a photo of a stranger: a stranger can recognize themselves and object; a generated face has no original owner to object. For you, this is the practical payoff. You can publish the image in a mockup, a campaign, an app demo or a test dataset without tracking down consent from anyone, and without implying that a real, identifiable person endorses or appears in your work. The privacy of real people stays untouched, because real people are simply not in the picture."
-    },
-    {
-      "id": "your-controls",
-      "title": "What you control",
-      "body": "The pipeline sounds abstract, but the controls on [this site's random face generator](/random-face-generator/) are deliberately simple. Each one maps onto a stage of the pipeline you just read.",
+      "body": "Two facts together explain why no generated face belongs to a living person: what the model was trained on, and what it was trained to do.",
       "items": [
         {
-          "title": "The seed",
-          "body": "Every tap draws a fresh random seed, which is the fastest way to explore the space of possible faces. Paid plans add seed reproducibility: you can return to an exact seed later and get the same face again, which matters once a project depends on a specific result."
+          "title": "Training stores patterns, not photographs",
+          "body": "Training shows the model very large collections of face photographs, but it is never rewarded for memorizing them — a model that copied its training pictures would be worse at drawing faces it has not seen. What survives training is a compressed statistical summary: how eyes sit relative to noses, how light falls on skin, how age reshapes a jawline. The model holds no filing cabinet of source images, so there is no photo for it to hand back."
         },
         {
-          "title": "Face attributes",
-          "body": "The [full generator on the homepage](/) lets you steer the vector instead of drawing it blind: you can set attributes like sex, age, emotion and glasses before generating, and adjust them until the face fits the brief."
+          "title": "The discriminator rewards believable, not familiar",
+          "body": "Because gan face generation trains the generator to fool a critic, its success condition is “looks like a face in general”, never “looks like that one person”. The pressure of training points away from individuals: a render that reproduced one training photo too closely would count as a failure of the model, not a hit."
         },
         {
-          "title": "Resolution and download",
-          "body": "Every face you generate can be downloaded as a clean, watermark-free PNG. Higher resolution is one of the things the paid plans add, alongside batch downloads."
+          "title": "The result is a new point in face space",
+          "body": "Rendering places a fresh coordinate in the learned space and interpolates between everything training taught. The face on your screen was never photographed, because no camera produced it — a reverse image search finds no match, and no real person can recognize their own likeness in it. That is the practical difference between a synthetic face and a stranger's photo: a stranger can recognize themselves and object; this face has no original to object."
         }
       ]
     },
     {
-      "id": "runs-in-your-browser",
-      "title": "How this site's generator runs in your browser",
-      "body": "On most sites, the pipeline above runs on a company's servers: your request travels out, a GPU farm renders the face and the image travels back. This site does it differently. The trained model runs on your own device, inside your browser tab, powered by onnxruntime-web — using WebGPU where your browser supports it and falling back to WebAssembly where it does not. Every stage of the pipeline, from the random seed to the rendered face, executes locally. That design is also why no account is needed: there is no server keeping track of you, no sign-up gate in front of the generate button, and no photo or personal data leaving your device, because there is nothing to upload. You open the page, tap generate and the whole neural network does its work right there on your machine."
+      "id": "browser-compute",
+      "title": "Running in your browser: device compute and resolution",
+      "body": "Every stage above executes on your own hardware, inside the browser tab, through onnxruntime-web — WebGPU where your browser supports it, WebAssembly where it does not. Nothing is uploaded, which is also why no account gates the generate button. Your device decides two things: how long a render takes, and how large an export you can step up to. The [paid plans on the pricing page](/pricing/) raise export resolution and add batch downloads — they buy bigger files and volume, not a different model.",
+      "items": [
+        {
+          "title": "More compute, shorter wait",
+          "body": "A recent laptop with WebGPU renders a face in seconds. A phone with less compute to give falls back to WebAssembly, and every render stretches accordingly; the very first face also carries a one-off cost while the model file moves into memory. None of this changes what is computed — only how long you watch for it."
+        },
+        {
+          "title": "Speed changes the journey, not the destination",
+          "body": "The same pipeline runs everywhere: a weaker device spends longer on identical steps, not different ones. What a faster machine buys you is patience saved, and the headroom to keep generating variations instead of rationing them."
+        }
+      ]
+    },
+    {
+      "id": "seed-journey",
+      "title": "The complete journey of one seed (a worked example)",
+      "body": "Here is the whole pipeline in miniature. On the homepage generator, type 583142 into the Reuse a seed field and press Make exact — or tap Random face until the counter lands there — and watch one number become one face:",
+      "items": [
+        {
+          "title": "The seed is drawn: 583142",
+          "body": "Six digits, nothing visual. It is the only input this run gets; any attribute settings you left in place ride along as fixed context."
+        },
+        {
+          "title": "The seed expands to a latent vector",
+          "body": "A fixed function stretches 583142 into a 512-number vector — a coordinate in the space of possible faces. Neighbouring coordinates would draw near-lookalikes; distant ones, completely different people."
+        },
+        {
+          "title": "StyleGAN2 renders the portrait",
+          "body": "The vector passes through the generator's mapping and synthesis networks, which translate the coordinate into eyes, nose, mouth, skin and lighting, pixel by pixel. Nothing is looked up along the way."
+        },
+        {
+          "title": "The face appears — with its seed attached",
+          "body": "The result panel shows the portrait and the number 583142 beside it. Because every stage was deterministic, pressing Make exact with the same seed and the same settings rebuilds this exact portrait next week as surely as today."
+        }
+      ]
+    },
+    {
+      "id": "common-failures",
+      "title": "Common failures: face collapse, artifacts and re-rolling the seed",
+      "body": "A generator is statistical, and some draws land badly. Three failure modes cover almost everything you will see — and all three share one first remedy.",
+      "table": {
+        "caption": "What you see, why it happens, and what to do",
+        "columns": ["What you see", "Why it happens", "What to do"],
+        "rows": [
+          {
+            "cells": ["A distorted or “melted” face — merged eyes, features out of place", "Face collapse: the sampled coordinate fell in a sparse region of the learned space, where the stored patterns do not compose into a coherent face", "Re-roll. A new tap draws a new coordinate, and coherent regions of the space are far more common than broken ones"]
+          },
+          {
+            "cells": ["Small oddities — asymmetric glasses, a waxy skin patch, an earring fading into an ear", "Artifacts: fine detail is where training coverage is thinnest, so the renderer extrapolates and occasionally guesses wrong", "Re-roll, or in the full generator nudge one attribute and keep the seed — a small vector change moves the render to a cleaner neighbourhood"]
+          },
+          {
+            "cells": ["A face that reads as uncanny rather than wrong — plausible at a glance, uneasy on a second look", "Sampling near a boundary between expression regions, or a rare feature combination the training data covered sparsely", "Re-roll. If a persona needs one trait kept, regenerate until that trait recurs in a steadier draw"]
+          }
+        ]
+      }
     },
     {
       "id": "try-it",
-      "title": "See the pipeline for yourself",
-      "body": "The fastest way to understand a seed-to-face pipeline is to run it. [Open the random face generator](/random-face-generator/) for one-tap results, or use the [full generator on the homepage](/) to set attributes like age and emotion first. Either way, the face you get depicts no real person — and now you know exactly why. If the face you need is for a design persona rather than a quick test, the same engine runs preset for that on [AI generated faces for design](/ai-faces-for-mockups/)."
+      "title": "Run a seed live",
+      "body": "Reading about the pipeline only goes so far; one tap shows it. [Open the homepage generator](/), press Random face, then type the seed shown under the result into Reuse a seed and watch the identical face come back. Everything runs on your device — and now you know what each of the four stages is doing while it does it. If you are generating faces for design work rather than curiosity, the [AI faces for mockups](/ai-faces-for-mockups/) guide covers that use end to end.",
+      "cta": {
+        "label": "Run a seed on the homepage generator",
+        "href": "/"
+      }
     }
   ],
   "faq": [
     {
-      "question": "Are generated faces copyrighted?",
-      "answer": "There is no photographer's copyright to clear, because no photographer exists: the image is synthesized by a model, not shot by a person, and it depicts no real individual. How you may use downloads on this site is laid out in the licensing section on the homepage."
+      "question": "Which model does this site's generator run, and why a GAN?",
+      "answer": "A StyleGAN2 network, packed as an ONNX file and run entirely in your browser through onnxruntime-web. It earns its place on three practical counts: portrait quality that holds up at export size, a footprint a browser tab can carry, and no server GPU needed — which is what keeps the tool free and fully on-device. Diffusion face generation models of comparable portrait quality are far heavier to run client-side, so this site chose the GAN route; the stage table above works for both families."
     },
     {
-      "question": "Can I use a generated face as an avatar?",
-      "answer": "Yes. An avatar is one of the most natural uses for a synthetic face: it gives you a believable portrait that stands in for you without being you, and without being anyone else either."
+      "question": "Is the pipeline the same on the random face generator and the full generator?",
+      "answer": "Yes — same four stages, same StyleGAN2 model, same on-device execution. The random page draws a seed for you and renders a portrait straight away; the full generator on the homepage lets you fix traits first and, if you want, enter a seed of your own. Everything else that differs between the two pages is speed and convenience, not the pipeline itself."
     },
     {
       "question": "Why do some generated faces look uncanny?",
-      "answer": "Two honest reasons. First, sampling: the network translates a point in its learned space into an image, and some points land in regions where the learned patterns blend awkwardly — an eye line or a smile that reads as slightly off. Second, training limits: the model's sense of faces is only as complete as its training data, and rare combinations of features are where it is least steady. Regenerating draws a new seed and usually a steadier result."
+      "answer": "Some coordinates land near boundaries in the learned space, or in regions where training coverage was thin, and the render blends its stored patterns slightly off — an eye line or a smile that reads as uneasy. These draws are a minority. Regenerating draws a new coordinate and usually a steadier face; the common-failures table above lists the remedy for each kind of oddity."
     }
   ]
 }
