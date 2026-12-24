@@ -23,7 +23,15 @@ const ATTR_FIELDS = [
   { id: "hair", labelKey: "fieldHair", options: [["any", "optAny"], ["short", "optShort"], ["long", "optLong"], ["bald", "optBald"]] },
 ] as const;
 
-type AttrId = (typeof ATTR_FIELDS)[number]["id"];
+type AttrField = (typeof ATTR_FIELDS)[number];
+type AttrId = AttrField["id"];
+
+// The traits most visitors set stay beside the tool; glasses and hair are the
+// rarer ones and fold behind "More options" with the seed form, so the first
+// screen asks for six decisions, not eight.
+const FOLDED_IDS: readonly AttrId[] = ["glasses", "hair"];
+const PRIMARY_FIELDS: readonly AttrField[] = ATTR_FIELDS.filter((field) => !FOLDED_IDS.includes(field.id));
+const FOLDED_FIELDS: readonly AttrField[] = ATTR_FIELDS.filter((field) => FOLDED_IDS.includes(field.id));
 
 const DEFAULT_ATTRS: FaceAttrs = { sex: "any", age: "any", ethnicity: "any", emotion: "any", glasses: "any", hair: "any" };
 
@@ -210,9 +218,9 @@ export function FaceTool({
 
   const label = (key: string) => (ui as unknown as Record<string, string>)[key] ?? key;
 
-  const selects = (withContract: boolean): ReactNode => (
+  const selects = (withContract: boolean, fields: readonly AttrField[] = ATTR_FIELDS): ReactNode => (
     <Fields columns={2} className="ss-attr-fields">
-      {ATTR_FIELDS.map((field) => (
+      {fields.map((field) => (
         <Field key={field.id} label={label(field.labelKey)} htmlFor={`${id}-${field.id}`}>
           <select
             id={`${id}-${field.id}`}
@@ -336,6 +344,7 @@ export function FaceTool({
   const options = (
     <>
       {variant === "random" ? selects(false) : null}
+      {variant === "parametric" ? selects(false, FOLDED_FIELDS) : null}
       <form className="ss-seed-form" onSubmit={submitSeed}>
         <label htmlFor={`${id}-seed`}>{ui.seedLabel}</label>
         <div className="ss-seed-row">
@@ -393,7 +402,7 @@ export function FaceTool({
         label={variant === "parametric" ? ui.toolLabel : ui.randomToolLabel}
         input={
           <>
-            {variant === "parametric" ? selects(true) : null}
+            {variant === "parametric" ? selects(true, PRIMARY_FIELDS) : null}
             {actions}
           </>
         }
