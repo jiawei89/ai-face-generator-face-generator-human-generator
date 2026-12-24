@@ -64,12 +64,14 @@ export default function AiFacesForMockupsPage({ route, content, config }: Native
           />
         </HeroTool>
         {before.map((section) => renderSection(section, undefined))}
+        {/* The questions come late: every content section, the "keep generating"
+            hand-off included, sits before them, so the FAQ closes the reading. */}
+        {closing ? renderSection(closing, closingCta) : null}
         {content.faq?.length ? (
           <Section id="faq" title={ui.faqTitle}>
             <Faq items={content.faq.map((item) => ({ question: item.question, answer: item.answer }))} />
           </Section>
         ) : null}
-        {closing ? renderSection(closing, closingCta) : null}
       </main>
       <SiteFooter config={config} />
     </>
