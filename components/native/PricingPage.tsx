@@ -52,9 +52,9 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             />
             <PlanCard
               name="Pro"
-              price="$9.99"
+              price={<><span>$1</span> <s className="ss-plan-period">$9.99</s></>}
               period="per month"
-              terms="First month $1 for new customers, then the regular monthly price, cancel anytime."
+              terms="then $9.99/mo — first month $1 for new customers, cancel anytime."
               features={["50 downloads a month", "Up to 2048 px"]}
               billing="month"
               action={
