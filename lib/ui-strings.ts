@@ -76,12 +76,10 @@ const en = {
   exportOfferWorkaround:
     "The download you just used stays free and watermark-free — Pro only adds resolution and batch tools.",
 
-  // pricing page (checkout is not connected at launch)
+  // pricing page
   billingMonthly: "Monthly",
   billingYearly: "Yearly",
   billingPeriodsLabel: "Billing period",
-  plansPending:
-    "Paid checkout is not connected yet, so paid plans cannot be bought at the moment. The generator itself stays free.",
 
   // contact form
   contactFormTitle: "Send a message",

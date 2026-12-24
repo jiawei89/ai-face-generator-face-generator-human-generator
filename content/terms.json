@@ -2,6 +2,8 @@
   "title": "Terms of Service – AI Face Generator",
   "description": "The terms for using AI Face Generator: what the service provides, how generated faces may be used, acceptable use, and billing terms for paid plans.",
   "h1": "Terms of service",
+  "updated": "19 December 2026",
+  "updatedISO": "2026-12-19",
   "heroText": "Plain-language terms for using this site and its paid plans. By using the site you accept them.",
   "ctas": [],
   "sections": [
@@ -18,7 +20,7 @@
     {
       "id": "billing-terms",
       "title": "Billing terms",
-      "body": "Subscriptions renew automatically until cancelled, and cancelling stops the next charge while keeping access until the period you paid for ends. One-time face packs are charged once. Refunds follow the [refund policy](/refund/); billing questions go through the [contact form](/contact/) or to [hello@ai-face-generator.com](mailto:hello@ai-face-generator.com)."
+      "body": "Subscriptions renew automatically until cancelled, and cancelling stops the next charge while keeping access until the period you paid for ends; you cancel from your billing portal, reached with the 'Manage or cancel your subscription' control on the pricing page (it signs you in first if needed). One-time face packs are charged once. Refunds follow the [refund policy](/refund/); billing questions go through the [contact form](/contact/) or to [hello@ai-face-generator.com](mailto:hello@ai-face-generator.com)."
     }
   ],
   "schema": {

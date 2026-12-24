@@ -3,6 +3,7 @@
 // order, FAQ last when the document carries one. The footer lists the sibling
 // documents; the body adds no card map of the site.
 import { Faq, Points, Section, inline } from "../Layout";
+import SectionTable from "./SectionTable";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -13,6 +14,7 @@ function DocSection({ section }: { section: PageSection }) {
   return (
     <Section id={section.id} title={section.title} lead={section.body && hasList ? section.body : undefined}>
       {section.body && !hasList ? <p>{inline(section.body)}</p> : null}
+      {section.table ? <SectionTable table={section.table} /> : null}
       {section.items?.length ? (
         <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
       ) : null}

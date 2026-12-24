@@ -914,9 +914,9 @@
       "Generate a random synthetic face that depicts no real person in one tap, with no parameters set, in the visitor's browser, returning a downloadable watermark-free photorealistic PNG."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1051,12 +1051,6 @@
   "footerNote": "AI Face Generator is an independent site run by its owner. Every face is synthetic and depicts no real person.",
   "contactEmail": "hello@ai-face-generator.com",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-R522QCNHFY",
     "clarity": "zvv5owcs7i",

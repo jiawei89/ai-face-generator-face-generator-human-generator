@@ -1,10 +1,12 @@
 "use client";
 // The site's shared chrome: the header and footer every page renders. The
 // brand carries the way home; the nav is the visitor's jobs; the footer
-// lists every page of the site in columns. This site is free-first: no
-// accounts, no upgrades, no paid actions anywhere in the chrome.
+// lists every page of the site in columns. The header's right end carries the
+// visitor's account: the Sign in with Google control when signed out, the
+// account menu when signed in.
 import { usePathname } from "next/navigation";
 import { Brand, Footer, Header } from "../Layout";
+import { AccountArea } from "../AccountArea";
 import { uiStringsFor } from "../../lib/ui-strings";
 
 export function SiteHeader({
@@ -49,6 +51,7 @@ export function SiteHeader({
           </a>
         ))}
         menuLabel={ui.menuOpen}
+        actions={<AccountArea />}
       />
     </>
   );
