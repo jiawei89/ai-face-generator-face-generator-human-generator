@@ -80,7 +80,7 @@
         "columns": ["What you get", "Free tool", "Paid plans"],
         "rows": [
           { "cells": ["Output", "Watermark-free PNG, standard size", "Exports up to 2048 px, batch downloads"] },
-          { "cells": ["How many", "Unlimited — no counter, no trial clock", "A monthly allowance per plan"] },
+          { "cells": ["How many", "As many as you need — the free tool has no download counter or trial clock", "A monthly allowance per plan"] },
           { "cells": ["Rights", "Commercial use included", "Commercial use included"] },
           { "cells": ["Price", "$0", "Pro from $9.99/month · $19 one-time Face Pack"] }
         ]
