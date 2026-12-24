@@ -177,3 +177,27 @@
 @container (min-width: 36rem) and (max-width: 55.9375rem) {
   .ss-points[data-columns="3"] > li:last-child { grid-column: 1 / -1; }
 }
+
+/* ── Reading rhythm: one prose measure, balanced leads, one section gap ──────
+   The kit's 80ch measure token also sizes the reading track and the tool's
+   lines, so it stays as it is; English prose on this site's type steps fills
+   it with about 100 characters a line — a "0" is wider than the average
+   letter — and the eye loses the next line's start past ~90. Reading text
+   (section bodies, lists, leads, the hero intro) sits one step inside the
+   token; containers, tables and controls keep the kit's own widths, so every
+   paragraph's right edge meets its section's other text at the same line. */
+.ss-flow > :where(p, ul, ol, dl, blockquote),
+.ss-hero-intro > *,
+.ss-head > :where(p) { max-inline-size: 68ch; }
+
+/* A lead breaks between phrases instead of stranding a few words on a last
+   line; titles already do in the kit. */
+.ss-lead { text-wrap: balance; }
+
+/* One section token of room between the page's blocks. Two adjacent sections
+   already share one token in the kit, but the "last updated" caption and the
+   hero's own bottom padding sat between sections and re-added a second full
+   token (192–213px gaps): the section after the caption starts flush on the
+   hero's token instead. */
+main > :is(.ss-hero, .ss-section) + .ss-updated + .ss-section:not(.ss-band) { padding-block-start: 0; }
+main > .ss-hero:not(.ss-band) + .ss-section:not(.ss-band) { padding-block-start: 0; }
