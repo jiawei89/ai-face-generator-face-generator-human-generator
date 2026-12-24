@@ -19,7 +19,12 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
-import { handleApiRequest } from "./backend/api.mjs";
+import { handleApiRequest, fulfillStripeEvent } from "./backend/api.mjs";
+// Platform bridge modules (owner-accounts.md). Both are rewritten by the
+// build — never edited here; they are mounted first in fetch, before any
+// site handler or static fallback.
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -226,6 +231,15 @@ export default {
     if (workersDev) return Response.redirect(workersDev, httpsRedirectStatus(request.method));
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    // Platform bridge mounts (owner-accounts.md): unified sign-in first, then
+    // the payment relay (verified Stripe events from the platform gateway).
+    // Each returns null for paths it does not own, so /api/auth/me,
+    // /api/auth/logout and /api/pay/webhook still fall through to the site's
+    // own handlers below.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
     const requestPathname = new URL(request.url).pathname;
     const response = requestPathname === "/api" || requestPathname.startsWith("/api/")
       ? await handleApiRequest(request, env, ctx)
