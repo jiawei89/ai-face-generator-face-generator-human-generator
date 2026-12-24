@@ -49,6 +49,7 @@ const en = {
     "Loading the face model from this site · {pct}% · about {mb} MB, first time only",
   progressEngine: "Preparing the render engine…",
   progressRender: "Rendering your face…",
+  working: "Working…",
   errorDownload:
     "The face model could not be downloaded. Check your connection and try again.",
   errorEngine:
