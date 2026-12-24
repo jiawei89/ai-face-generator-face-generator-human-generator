@@ -87,15 +87,15 @@
       },
       "items": [
         {
-          "body": "Use downloaded faces in designs, mockups, avatar systems, test data and marketing material, for personal or commercial projects alike. The full terms live in our [Terms of Service](/terms/).",
+          "body": "Use downloaded faces in designs, mockups, avatar systems, test data and marketing — personal or commercial. The full terms live in our [Terms of Service](/terms/).",
           "title": "What you may do"
         },
         {
-          "body": "Other generators gate the clean output behind a subscription or stamp trial images with a watermark: Generated Photos, for example, puts a watermark on everything its 3-day trial produces (its [Face Generator page](https://generated.photos/face-generator/new), read 19 Dec 2026). Here the download you get on the first click is the clean file.",
+          "body": "Generated Photos stamps a watermark on everything its 3-day trial produces (its [Face Generator page](https://generated.photos/face-generator/new), read 19 Dec 2026). Here the first click gives you the clean file.",
           "title": "How this differs from paid trials elsewhere"
         },
         {
-          "body": "If a project needs dozens of faces at once or exports above the standard output, the Pro plans on our [pricing page](/pricing/) add batch downloads and higher-resolution exports.",
+          "body": "Need dozens of faces at once or exports above the standard output? The [pricing page](/pricing/) lists the plans with batch downloads and 2048 px exports.",
           "title": "When to step up to a paid plan"
         }
       ],
@@ -104,51 +104,32 @@
     {
       "body": "A synthetic portrait solves the same problem in many jobs: you need a believable human face, fast, without hiring a model or licensing a photo.",
       "id": "who-uses-it",
-      "items": [
-        {
-          "body": "Draft campaign layouts with representative faces before anyone books a photoshoot.",
-          "title": "Marketing visuals"
-        },
-        {
-          "body": "Fill an app or community with distinct, realistic-looking profiles that belong to nobody.",
-          "title": "Avatars and profile pictures"
-        },
-        {
-          "body": "Drop believable portraits into wireframes and client presentations instead of stock photos of real people.",
-          "title": "Placeholder faces for design"
-        },
-        {
-          "body": "Populate a database or a form's avatar field with varied faces when you are building or QA-ing software.",
-          "title": "Test data"
-        },
-        {
-          "body": "Sketch casting and character sheets with faces that match a written brief before commissioning art.",
-          "title": "Game and story characters"
-        },
-        {
-          "body": "Illustrate material about identity, privacy or machine learning with images that carry no personal data.",
-          "title": "Teaching and research material"
-        }
-      ],
+      "table": {
+        "caption": "Where a generated face goes, and what it replaces",
+        "columns": ["Where it goes", "What you drop in", "What it replaces"],
+        "rows": [
+          { "cells": ["Marketing visuals", "A representative face in draft campaign layouts", "Booked photoshoots and licensed photos"] },
+          { "cells": ["Avatars and profile pictures", "Distinct, realistic-looking profiles that belong to nobody", "Placeholder initials and repeated clip art"] },
+          { "cells": ["Placeholder faces for design", "Believable portraits in wireframes and client presentations", "Stock photos of real people"] },
+          { "cells": ["Test data", "Varied faces in a database or a form's avatar field", "Hand-made dummy entries while building or QA-ing software"] },
+          { "cells": ["Game and story characters", "Casting and character sheets that match a written brief", "Commissioned art sketched too early"] },
+          { "cells": ["Teaching and research material", "Illustrations for identity, privacy or machine learning", "Images that carry someone's personal data"] }
+        ]
+      },
       "title": "What teams use it for"
     },
     {
       "body": "Three honest limits, stated plainly.",
       "id": "honest-limits",
-      "items": [
-        {
-          "body": "Because the model runs locally, generation takes longer on an older phone than on a recent laptop, and the first face waits for the model to load. After that, each face is quick.",
-          "title": "Speed depends on your device"
-        },
-        {
-          "body": "The age setting steers between young, middle-aged and older adults. The generator does not draw children or infant faces — the youngest face it produces looks like an adult in their early twenties. If you need a baby or child portrait, this tool is not the right fit.",
-          "title": "Ages: adults only"
-        },
-        {
-          "body": "If a face comes out with a flaw the settings cannot fix, regenerate with a new seed. If a trait you need is missing, tell us through the form on the [contact page](/contact/) — requests from visitors shape what gets built next.",
-          "title": "Something looks off?"
-        }
-      ],
+      "table": {
+        "caption": "What to expect, and what to do about it",
+        "columns": ["Limit", "What it means", "What to do"],
+        "rows": [
+          { "cells": ["Speed depends on your device", "The model runs locally: an older phone renders slower than a recent laptop, and the first face waits for the model to load", "Nothing — after the first face, each one is quick"] },
+          { "cells": ["Ages: adults only", "Age steers between young, middle-aged and older adults; the youngest face looks like an adult in their early twenties — no children or infants", "Use another tool if you need a baby or child portrait"] },
+          { "cells": ["Something looks off?", "A flaw the settings cannot fix, or a trait that is missing", "Regenerate with a new seed, or tell us on the [contact page](/contact/) — requests shape what gets built next"] }
+        ]
+      },
       "title": "What to expect"
     },
     {
