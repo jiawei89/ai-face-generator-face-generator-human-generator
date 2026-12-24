@@ -65,6 +65,17 @@ const en = {
   pngLabel: "512px PNG",
   jsonSummary: "Result data (JSON)",
 
+  // export-moment offer card (result view, beside the download; never blocks it)
+  exportOfferTitle: "Want HD faces and batch downloads?",
+  exportOfferBullets: [
+    "HD 2048px export — four times the free resolution",
+    "Batch downloads: export a whole set of faces in one go",
+  ],
+  exportOfferButton: "Get Pro — $1 first month",
+  exportOfferTerms: "then $9.99/month",
+  exportOfferWorkaround:
+    "The download you just used stays free and watermark-free — Pro only adds resolution and batch tools.",
+
   // pricing page (checkout is not connected at launch)
   billingMonthly: "Monthly",
   billingYearly: "Yearly",

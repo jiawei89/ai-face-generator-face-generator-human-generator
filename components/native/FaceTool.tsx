@@ -12,6 +12,7 @@ import { Field, Fields, PrimaryAction, ToolFrame } from "../Layout";
 import type { UiStrings } from "../../lib/ui-strings";
 import { FaceToolError, MODEL_TOTAL_MB, generateFace, type FaceAttrs, type FaceErrorCode } from "../../lib/faces";
 import { track } from "../../lib/shipsite-events";
+import { OfferCard, PaywallMoments } from "../Paywall";
 
 const ATTR_FIELDS = [
   { id: "sex", labelKey: "fieldSex", options: [["any", "optAny"], ["female", "optFemale"], ["male", "optMale"]] },
@@ -357,6 +358,28 @@ export function FaceTool({
     </>
   );
 
+  // The export-moment paywall (design.moments moment="export"): offered beside
+  // the free download, never instead of it.
+  const exportOffer = (
+    <div className="ss-export-offer">
+      <PaywallMoments>
+        <OfferCard
+          moment="export"
+          offer={{
+            id: "pro-intro",
+            tierId: "pro",
+            button: ui.exportOfferButton,
+            terms: ui.exportOfferTerms,
+            href: "/api/pay/checkout?plan=pro",
+          }}
+          title={ui.exportOfferTitle}
+          bullets={ui.exportOfferBullets}
+          workaround={ui.exportOfferWorkaround}
+        />
+      </PaywallMoments>
+    </div>
+  );
+
   return (
     <div
       className="ss-face-tool-root"
@@ -369,7 +392,12 @@ export function FaceTool({
         id={id}
         label={variant === "parametric" ? ui.toolLabel : ui.randomToolLabel}
         input={actions}
-        result={viewport}
+        result={
+          <div className="ss-result-rail">
+            {viewport}
+            {state === "result" && result ? exportOffer : null}
+          </div>
+        }
         options={options}
         optionsLabel={ui.moreOptions}
         state={state}

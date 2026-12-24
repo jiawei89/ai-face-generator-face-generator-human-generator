@@ -79,6 +79,9 @@ select[data-flash]{animation:select-ring 1.2s ease-out;}
 .ss-tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--space-m);}
 .ss-tool-part{min-width:0;}
 .ss-face-tool .ss-tool-body{gap:var(--space-m);}
+/* the result slot: the viewport, and under it the export-moment offer (never covering the face or the free download) */
+.ss-result-rail{display:grid;gap:var(--space-s);}
+.ss-result-rail>.ss-export-offer{min-width:0;}
 @media (min-width:900px){
   .ss-face-tool .ss-tool-body[data-split]{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start;}
   .ss-face-tool .ss-tool-body[data-split]>.ss-tool-part:first-child{order:2;}
