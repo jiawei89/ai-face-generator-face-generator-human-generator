@@ -391,7 +391,12 @@ export function FaceTool({
       <ToolFrame
         id={id}
         label={variant === "parametric" ? ui.toolLabel : ui.randomToolLabel}
-        input={actions}
+        input={
+          <>
+            {variant === "parametric" ? selects(true) : null}
+            {actions}
+          </>
+        }
         result={
           <div className="ss-result-rail">
             {viewport}

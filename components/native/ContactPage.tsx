@@ -10,10 +10,31 @@ import type { PageSection } from "../../lib/content";
 
 function ContactSection({ section }: { section: PageSection }) {
   const hasList = Boolean(section.items?.length || section.steps?.length);
+  const asTable = section.id === "what-to-write" && Boolean(section.items?.length);
   return (
-    <Section id={section.id} title={section.title} lead={section.body && hasList ? section.body : undefined}>
-      {section.body && !hasList ? <p>{inline(section.body)}</p> : null}
-      {section.items?.length ? (
+    <Section id={section.id} title={section.title} lead={section.body && (hasList || asTable) ? section.body : undefined}>
+      {section.body && !hasList && !asTable ? <p>{inline(section.body)}</p> : null}
+      {asTable ? (
+        // A screen's worth of prose reads as a scan problem: the same facts,
+        // one row per kind of message, aligned where the eye can land on them.
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">What you are writing about</th>
+              <th scope="col">What makes it answerable</th>
+            </tr>
+          </thead>
+          <tbody>
+            {section.items?.map((item) => (
+              <tr key={item.title}>
+                <th scope="row">{item.title}</th>
+                <td>{inline(item.body)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : null}
+      {!asTable && section.items?.length ? (
         <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
       ) : null}
     </Section>

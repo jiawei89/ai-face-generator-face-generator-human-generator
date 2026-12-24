@@ -3,10 +3,9 @@
 // (adult faces, neutral expressions, the first face drawn on open). Same
 // chrome, type, palette and section system as the other pages — pure content
 // plus the embedded FaceTool. No new tool, no sign-in, no checkout.
-import { Closing, Faq, Points, Section, inline } from "../Layout";
+import { Closing, Faq, HeroTool, Points, Section, inline } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
-import type { UiStrings } from "../../lib/ui-strings";
 import { FaceTool } from "./FaceTool";
 import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "../../lib/content";
@@ -14,7 +13,7 @@ import type { PageSection } from "../../lib/content";
 const GENERATOR_ID = "generator";
 const CLOSING_ID = "keep-generating";
 
-function renderSection(section: PageSection, cta: { label: string; href: string } | undefined, ui: UiStrings) {
+function renderSection(section: PageSection, cta: { label: string; href: string } | undefined) {
   if (section.id === CLOSING_ID) {
     return (
       <Closing key={section.id} id={section.id} title={section.title}
@@ -24,19 +23,10 @@ function renderSection(section: PageSection, cta: { label: string; href: string 
   }
   const hasList = Boolean(section.items?.length);
   return (
-    <Section key={section.id} id={section.id} title={section.title}
+    // P4: the tool itself lives in the hero; the preset note stays below as reading.
+    <Section key={section.id} id={section.id === GENERATOR_ID ? `${section.id}-notes` : section.id} title={section.title}
       lead={section.body && hasList ? section.body : undefined}>
       {section.body && !hasList ? <p>{inline(section.body)}</p> : null}
-      {section.id === GENERATOR_ID ? (
-        <FaceTool
-          ui={ui}
-          variant="parametric"
-          id="ai-design-face-tool"
-          capability="design-face"
-          designPreset={{ age: "middle", emotion: "neutral" }}
-          autoRun
-        />
-      ) : null}
       {section.items?.length ? (
         <Points
           ordered={section.id === "workflow"}
@@ -52,33 +42,34 @@ export default function AiFacesForMockupsPage({ route, content, config }: Native
   const sections = content.sections ?? [];
   const closing = sections.find((section) => section.id === CLOSING_ID);
   const ctas = content.ctas ?? [];
-  const primaryCta = ctas.find((cta) => cta.primary) ?? ctas[0];
   // The page hands the visitor on to the random-face route, so the closing
   // action is that route's own call to action, not the hero's.
-  const closingCta = ctas.find((cta) => cta.href.startsWith("/random-face-generator/")) ?? primaryCta;
-  const secondaryCta = ctas.find((cta) => !cta.primary && cta !== primaryCta && cta !== closingCta);
+  const closingCta = ctas.find((cta) => cta.href.startsWith("/random-face-generator/")) ?? ctas[0];
   const before = sections.filter((section) => section.id !== CLOSING_ID);
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
-        <Section id="ai-faces-for-design-hero" level={1} title={content.h1} lead={content.heroText || undefined}>
-          <div className="ss-closing-action">
-            {primaryCta ? (
-              <a className="ss-primary ss-closing-link" href={primaryCta.href}>{primaryCta.label}</a>
-            ) : null}
-            {secondaryCta ? (
-              <a className="ss-secondary" href={secondaryCta.href}>{secondaryCta.label}</a>
-            ) : null}
-          </div>
-        </Section>
-        {before.map((section) => renderSection(section, undefined, ui))}
+        {/* P4/P2: the tool owns the first screen — the H1 and the generator,
+            nothing else above it; the lede sits under it (HeroTool's intro),
+            the preset explanation and licences below the fold. */}
+        <HeroTool id={GENERATOR_ID} title={content.h1} intro={content.heroText || undefined}>
+          <FaceTool
+            ui={ui}
+            variant="parametric"
+            id="ai-design-face-tool"
+            capability="design-face"
+            designPreset={{ age: "middle", emotion: "neutral" }}
+            autoRun
+          />
+        </HeroTool>
+        {before.map((section) => renderSection(section, undefined))}
         {content.faq?.length ? (
           <Section id="faq" title={ui.faqTitle}>
             <Faq items={content.faq.map((item) => ({ question: item.question, answer: item.answer }))} />
           </Section>
         ) : null}
-        {closing ? renderSection(closing, closingCta, ui) : null}
+        {closing ? renderSection(closing, closingCta) : null}
       </main>
       <SiteFooter config={config} />
     </>
