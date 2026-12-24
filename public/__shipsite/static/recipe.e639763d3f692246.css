@@ -1,5 +1,6 @@
 
 :root{
+  --ss-measure:62ch;
   --background:#14161a;
   --surface:#1e2126;
   --surface-alt:#262a30;
@@ -150,12 +151,13 @@ code.seed{font-family:var(--font-mono);font-size:13px;color:var(--accent);backgr
    width that fits them instead of wrapping word per line on narrow screens */
 .ss-scroll table th{text-align:left;}
 .ss-scroll table tbody th{min-inline-size:150px;}
-.ss-updated{margin:0 0 var(--space-m);color:var(--secondary);font-size:13px;text-align:center;}
+.ss-updated{margin:0;color:var(--secondary);font-size:13px;text-align:center;}
+.ss-updated + .ss-section{padding-block-start:calc(var(--ss-section) / 2);}
 
 /* content rhythm */
 .ss-hero{background:var(--background);}
 .ss-band{background:var(--surface);}
-.ss-lead{color:var(--text-dim);}
+.ss-lead{color:var(--text-dim);text-wrap:balance;}
 .ss-points strong{color:var(--text);}
 .ss-points li::marker{color:var(--accent);}
 .ss-faq summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:10px;color:var(--text);}
