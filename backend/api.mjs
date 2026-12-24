@@ -312,7 +312,7 @@ async function handleLogout(request, env) {
   if (rateLimited(request, "logout", 30, 60_000)) return respond(request, { error: "rate_limited" }, 429);
   const sid = parseCookies(request)[SESSION_COOKIE];
   if (sid && env.DB) {
-    await env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(sid).catch(() => {});
+    await env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(sid).run().catch(() => {});
   }
   const response = json({ signed_in: false });
   response.headers.set("set-cookie", `${SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Secure; Max-Age=0`);
@@ -387,6 +387,7 @@ async function handleCheckout(request, env) {
       "INSERT INTO orders (id, stripe_session_id, user_sub, tier, amount_cents, status, created_at) VALUES (?, ?, ?, ?, ?, 'pending', ?) ON CONFLICT (stripe_session_id) DO NOTHING",
     )
       .bind(crypto.randomUUID(), created.data.id, session.google_sub, tier, created.data.amount_total ?? 0, Date.now())
+      .run()
       .catch(() => {});
   }
   return wantsHtml(request) ? redirect(created.data.url, 303) : json({ url: created.data.url });
