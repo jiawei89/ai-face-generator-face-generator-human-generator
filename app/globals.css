@@ -120,10 +120,11 @@
 .ss-plans-wrap > .ss-plans {
   grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
 }
-.ss-plans-note {
-  margin: 0 0 var(--ss-group, 1rem);
-  color: var(--text-muted, inherit);
-  font-size: var(--step--1, 0.875rem);
+/* A wide comparison table squeezed to the container on a narrow screen wraps
+   one column's words five lines tall; there the scrollable table sizes to its
+   own content, so .ss-scroll scrolls it instead of squeezing it. */
+@media (max-width: 48rem) {
+  .ss-scroll > table { min-inline-size: max-content; }
 }
 
 /* ── Face tool: whole-job progress and the finished face ────────────────────

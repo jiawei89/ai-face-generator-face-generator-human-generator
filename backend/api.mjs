@@ -217,7 +217,7 @@ async function grantPlan(env, { stripeSessionId, userSub, tier, amountCents }) {
   const now = Date.now();
   await env.DB.batch([
     env.DB.prepare(
-      "INSERT INTO orders (id, stripe_session_id, user_sub, tier, amount_cents, status, created_at) VALUES (?, ?, ?, ?, ?, 'granted', ?) ON CONFLICT (stripe_session_id) DO NOTHING",
+      "INSERT INTO orders (id, stripe_session_id, user_sub, tier, amount_cents, status, created_at) VALUES (?, ?, ?, ?, ?, 'granted', ?) ON CONFLICT (stripe_session_id) DO UPDATE SET status = 'granted', user_sub = excluded.user_sub",
     ).bind(crypto.randomUUID(), stripeSessionId, userSub, tier, amountCents, now),
     env.DB.prepare(
       "INSERT INTO plans (user_sub, tier, monthly_batch_downloads, max_resolution_px, period_start) VALUES (?, ?, ?, ?, ?) ON CONFLICT (user_sub) DO UPDATE SET tier = excluded.tier, monthly_batch_downloads = excluded.monthly_batch_downloads, max_resolution_px = excluded.max_resolution_px, period_start = excluded.period_start",
@@ -321,6 +321,16 @@ async function handleLogout(request, env) {
 
 // --- handlers: payments -----------------------------------------------------
 
+// Finds this project's active Stripe price for a tier by its metadata tags
+// (created by the site's own setup against the pricing contract). Runs in the
+// mode of the key it is given: test on the preview, live on production.
+async function searchPrice(key, env, tier) {
+  const query = `metadata['shipsite_project_id']:'${env.SHIPSITE_PROJECT_ID}' AND metadata['shipsite_tier_id']:'${tier}' AND active:'true'`;
+  const search = await stripeRequest(key, `prices/search?query=${encodeURIComponent(query)}&limit=10`);
+  if (!search.ok) return null;
+  return (search.data?.data ?? []).find((entry) => entry.active !== false && (!entry.currency || entry.currency === "usd")) ?? null;
+}
+
 async function handleCheckout(request, env) {
   if (!sellingOn(env)) {
     return wantsHtml(request) ? redirect("/pricing/", 302) : respond(request, { error: "stripe_not_connected" }, 503);
@@ -335,10 +345,8 @@ async function handleCheckout(request, env) {
   const tier = new URL(request.url).searchParams.get("plan");
   if (!tier || !TIER_LIMITS[tier] || tier === "free") return respond(request, { error: "unknown_plan" }, 400);
 
-  const query = `metadata['shipsite_project_id']:'${env.SHIPSITE_PROJECT_ID}' AND metadata['shipsite_tier_id']:'${tier}'`;
-  const search = await stripeRequest(key, `prices/search?query=${encodeURIComponent(query)}&active=true&limit=10`);
-  const price = (search.data?.data ?? []).find((entry) => !entry.currency || entry.currency === "usd");
-  if (!search.ok || !price) return respond(request, { error: "stripe_not_connected" }, 503);
+  const price = await searchPrice(key, env, tier);
+  if (!price) return respond(request, { error: "stripe_not_connected" }, 503);
 
   const url = new URL(request.url);
   const params = {
@@ -357,6 +365,19 @@ async function handleCheckout(request, env) {
     params["subscription_data[metadata][shipsite_project_id]"] = String(env.SHIPSITE_PROJECT_ID ?? "");
     params["subscription_data[metadata][user_sub]"] = session.google_sub;
     params["subscription_data[metadata][shipsite_tier_id]"] = tier;
+  }
+  // Intro offer: the $1 first month on Pro is a first-period coupon applied at
+  // checkout only when this customer has never paid — a returning or cancelled
+  // subscriber always pays the full price from their first invoice on.
+  if (tier === "pro" && price.type === "recurring" && price.recurring?.interval === "month" && env.PAYMENT_INTRO_COUPON) {
+    const existing = await stripeRequest(key, `customers/search?query=${encodeURIComponent(`email:'${session.email}'`)}&limit=1`);
+    const customer = existing.data?.data?.[0];
+    let everPaid = false;
+    if (customer) {
+      const invoices = await stripeRequest(key, `invoices?customer=${encodeURIComponent(customer.id)}&limit=20`);
+      everPaid = (invoices.data?.data ?? []).some((invoice) => invoice.status === "paid" && invoice.amount_paid > 0);
+    }
+    if (!everPaid) params["discounts[0][coupon]"] = String(env.PAYMENT_INTRO_COUPON);
   }
   const created = await stripeRequest(key, "checkout/sessions", params);
   if (!created.ok || !created.data?.id || !created.data?.url) return respond(request, { error: "stripe_error" }, 502);
@@ -468,12 +489,21 @@ async function handlePortal(request, env) {
 
 async function handleStatus(request, env) {
   const stripe = stripeKeyFor(env);
+  const tiers = Object.keys(TIER_LIMITS).filter((tier) => tier !== "free");
+  // products: the ids checkout actually charges with, looked up live in this
+  // Worker's mode; the tier ids are the fallback while nothing is found yet.
+  let products = tiers;
+  if (stripe) {
+    const found = await Promise.all(tiers.map((tier) => searchPrice(stripe.key, env, tier)));
+    const ids = found.filter(Boolean).map((price) => price.id);
+    if (ids.length) products = ids;
+  }
   return json({
     keysBound: Boolean(stripe),
     mode: stripe ? stripe.mode : "setup",
     selling: sellingOn(env),
     project: String(env.SHIPSITE_PROJECT_ID ?? "") || null,
-    products: [],
+    products,
   });
 }
 
