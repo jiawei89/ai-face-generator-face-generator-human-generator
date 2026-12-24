@@ -32,7 +32,18 @@
     {
       "id": "face-pack",
       "title": "Face Pack",
-      "body": "The Face Pack is a one-time purchase of 20 downloads at 2048 px, watermark-free, for $19. If it is not what you expected, write to us within 14 days of buying it and we refund it in full."
+      "body": "The Face Pack is a one-time purchase of 20 downloads at 2048 px, watermark-free, for $19. If it is not what you expected, write to us within 14 days of buying it and we refund it in full.",
+      "table": {
+        "caption": "The Face Pack at a glance",
+        "columns": ["", "Face Pack"],
+        "rows": [
+          { "cells": ["Price", "$19 once — no subscription"] },
+          { "cells": ["Downloads", "20, at up to 2048 px"] },
+          { "cells": ["Watermark", "None"] },
+          { "cells": ["Refund window", "14 days from purchase, refunded in full"] },
+          { "cells": ["What a refund takes back", "The payment only — images you already downloaded stay yours"] }
+        ]
+      }
     },
     {
       "id": "images-you-keep",

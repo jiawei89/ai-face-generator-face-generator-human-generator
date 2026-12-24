@@ -16,6 +16,18 @@
     {
       "body": "An AI face generator creates photorealistic portraits of people who do not exist, right in your browser. This page's generator is a StyleGAN2 model running entirely on your own device: set the traits you want, press one button, and download a watermark-free PNG. No account, no upload, no watermark.",
       "id": "what-is-an-ai-face-generator",
+      "table": {
+        "caption": "The six traits the generator on this page can set",
+        "columns": ["Trait", "Options"],
+        "rows": [
+          { "cells": ["Sex", "Any · Female · Male"] },
+          { "cells": ["Age", "Any · Young · Middle-aged · Old"] },
+          { "cells": ["Ethnicity (skin tone)", "Any · Light · Medium · Dark"] },
+          { "cells": ["Emotion", "Any · Neutral · Smiling · Sad · Angry"] },
+          { "cells": ["Glasses", "Any · No glasses · Glasses"] },
+          { "cells": ["Hair", "Any · Short · Long · Bald"] }
+        ]
+      },
       "title": "What is an AI face generator?"
     },
     {
@@ -49,11 +61,30 @@
     {
       "body": "Every result shows its seed — the number that drove the render. Generation is deterministic: seed 2026 with the same settings draws the exact same face today, tomorrow and on any device, because the same seed always produces the same latent input for the model. Keep the seed and you can rebuild that face forever, or hand it to a colleague so they can reproduce your result on their machine. Changing any trait re-renders the same person with that one difference; changing the seed gives you a different person entirely.",
       "id": "reproducible-seeds",
+      "table": {
+        "caption": "What each change does to the result",
+        "columns": ["Your change", "Same seed", "New seed"],
+        "rows": [
+          { "cells": ["Leave every trait unset", "The same face every time", "A different random face"] },
+          { "cells": ["Set one trait (e.g. Sex → Female)", "Same person, with that one difference", "A different female face"] },
+          { "cells": ["Keep the seed, rebuild later", "The identical face re-renders", "A different person entirely"] }
+        ]
+      },
       "title": "Same seed, same face — reproducible results"
     },
     {
       "body": "Every face you download from the free tool is yours to use, including commercial use in ads, products, websites and client work. The portraits depict people who do not exist, so there is no model release to chase and no personality rights to clear — that is the point of a synthetic face.",
       "id": "licensing",
+      "table": {
+        "caption": "What you get free, and what the paid plans add",
+        "columns": ["What you get", "Free tool", "Paid plans"],
+        "rows": [
+          { "cells": ["Output", "Watermark-free PNG, standard size", "Exports up to 2048 px, batch downloads"] },
+          { "cells": ["How many", "Unlimited — no counter, no trial clock", "A monthly allowance per plan"] },
+          { "cells": ["Rights", "Commercial use included", "Commercial use included"] },
+          { "cells": ["Price", "$0", "Pro from $9.99/month · $19 one-time Face Pack"] }
+        ]
+      },
       "items": [
         {
           "body": "Use downloaded faces in designs, mockups, avatar systems, test data and marketing material, for personal or commercial projects alike. The full terms live in our [Terms of Service](/terms/).",

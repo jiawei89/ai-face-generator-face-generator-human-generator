@@ -117,6 +117,14 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           </Plans>
           </div>
         </Section>
+        {/* The way to manage or cancel a subscription — the billing portal.
+            With no session the Worker's /api/pay/portal first asks for sign-in,
+            then opens the payment platform's portal for this buyer. */}
+        <Section id="manage" title="Manage your subscription" lead="Already on a paid plan? The billing portal is where you change your payment method or cancel your plan — you keep access until the period you paid for ends.">
+          <a className="ss-primary" href="/api/pay/portal" data-shipsite-billing-portal="true">
+            Manage or cancel your subscription
+          </a>
+        </Section>
         {comparison && table ? (
           <Section id="comparison" title={comparison.title} lead={comparison.body}>
             <div className="ss-scroll">

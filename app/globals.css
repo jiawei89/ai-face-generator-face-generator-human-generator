@@ -170,3 +170,10 @@
   .ss-progress-bar { transition: none; }
   .ss-viewport[data-result-flash] .ss-viewport-face { animation: none; }
 }
+
+/* A three-item points list sits on the reading track (.ss-set ≈ 80ch), under
+   the kit's 56rem three-column threshold, so its third item strands alone
+   below two columns. The kit's own odd-item remedy, applied there. */
+@container (min-width: 36rem) and (max-width: 55.9375rem) {
+  .ss-points[data-columns="3"] > li:last-child { grid-column: 1 / -1; }
+}

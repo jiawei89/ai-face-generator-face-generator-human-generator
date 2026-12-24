@@ -2,6 +2,7 @@
 // it), then the page's sections in the approved order, the FAQ, and the one
 // closing action back to the tool.
 import { Closing, Faq, HeroTool, Points, Section, inline } from "../Layout";
+import SectionTable from "./SectionTable";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { FaceTool } from "./FaceTool";
@@ -20,6 +21,7 @@ function renderSection(section: PageSection, cta: { label: string; href: string 
   return (
     <Section key={section.id} id={section.id} title={section.title} lead={section.body ? undefined : undefined}>
       {section.body ? <p>{inline(section.body)}</p> : null}
+      {section.table ? <SectionTable table={section.table} /> : null}
       {section.steps?.length ? (
         <Points
           ordered
