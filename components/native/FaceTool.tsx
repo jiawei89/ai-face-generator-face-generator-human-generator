@@ -36,6 +36,19 @@ function fill(template: string, vars: Record<string, string | number>): string {
 
 type RunResult = { seed: string; bytes: number; elapsedMs: number; device: string; url: string };
 type Phase = "idle" | "loading" | "working" | "done" | "error";
+type EnginePhase = "download" | "engine" | "render";
+
+// One honest whole-job scale for the visitor: the model download (real byte
+// progress) fills 0–70%, starting the render engine 70–85%, the render itself
+// 85–96%; only the finished face reaches 100. The engine and render stages
+// emit no byte events, so the bar keeps creeping toward the current stage's
+// ceiling instead of freezing.
+const PHASE_CEILING: Record<EnginePhase, number> = { download: 70, engine: 85, render: 96 };
+function displayProgress(phase: EnginePhase, pct: number): number {
+  if (phase === "download") return Math.min(70, Math.max(2, Math.round(pct * 0.7)));
+  if (phase === "engine") return 72;
+  return 86;
+}
 
 export function FaceTool({
   ui,
@@ -57,17 +70,20 @@ export function FaceTool({
   const initialAttrs: FaceAttrs = { ...DEFAULT_ATTRS, ...designPreset };
   const [attrs, setAttrs] = useState<FaceAttrs>(initialAttrs);
   const [phase, setPhase] = useState<Phase>("idle");
-  const [enginePhase, setEnginePhase] = useState<"download" | "engine" | "render">("download");
-  const [pct, setPct] = useState(0);
+  const [enginePhase, setEnginePhase] = useState<EnginePhase>("download");
+  const [displayPct, setDisplayPct] = useState(0);
   const [mb, setMb] = useState<{ loaded: number; total: number }>({ loaded: 0, total: MODEL_TOTAL_MB });
   const [result, setResult] = useState<RunResult | null>(null);
   const [error, setError] = useState<FaceErrorCode | null>(null);
+  const [resultFlash, setResultFlash] = useState(false);
   const [flash, setFlash] = useState<AttrId | null>(null);
   const [seedText, setSeedText] = useState("");
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const urlRef = useRef<string | null>(null);
   const busyRef = useRef(false);
   const flashTimer = useRef<number | null>(null);
+  const highlightTimer = useRef<number | null>(null);
+  const enginePhaseRef = useRef<EnginePhase>("download");
   const attrsRef = useRef(initialAttrs);
   const resultRef = useRef<RunResult | null>(null);
 
@@ -81,10 +97,27 @@ export function FaceTool({
 
   const state = phase === "idle" ? "idle" : phase === "error" ? "error" : phase === "done" ? "result" : "working";
 
+  // No byte events arrive while the engine starts or the face renders — the
+  // two long, silent stretches a visitor read as a frozen wait. While the job
+  // runs, the bar creeps toward the current stage's ceiling on its own, so it
+  // never sits still and never reaches 100 before the face is actually done.
+  useEffect(() => {
+    if (state !== "working") return;
+    const timer = window.setInterval(() => {
+      setDisplayPct((v) => {
+        const ceiling = PHASE_CEILING[enginePhaseRef.current];
+        if (v >= ceiling) return v;
+        return Math.min(ceiling, v + Math.max(0.4, (ceiling - v) * 0.02));
+      });
+    }, 300);
+    return () => window.clearInterval(timer);
+  }, [state]);
+
   useEffect(() => {
     return () => {
       if (urlRef.current) URL.revokeObjectURL(urlRef.current);
       if (flashTimer.current) window.clearTimeout(flashTimer.current);
+      if (highlightTimer.current) window.clearTimeout(highlightTimer.current);
     };
   }, []);
 
@@ -95,7 +128,9 @@ export function FaceTool({
       setError(null);
       setResult(null);
       setSeedText("");
-      setPct(0);
+      setDisplayPct(0);
+      enginePhaseRef.current = "download";
+      setResultFlash(false);
       setMb({ loaded: 0, total: MODEL_TOTAL_MB });
       setEnginePhase("download");
       setPhase("working");
@@ -105,15 +140,22 @@ export function FaceTool({
           seed: nextSeed,
           canvas: canvasRef.current,
           onProgress: (p) => {
+            enginePhaseRef.current = p.phase;
             setEnginePhase(p.phase);
-            setPct(Math.round(p.pct));
+            setDisplayPct((v) => Math.max(v, displayProgress(p.phase, p.pct)));
             setMb({ loaded: p.loadedMb, total: p.totalMb });
           },
         });
         if (urlRef.current) URL.revokeObjectURL(urlRef.current);
         urlRef.current = out.url;
         setResult({ seed: out.seed, bytes: out.bytes, elapsedMs: out.elapsedMs, device: out.device, url: out.url });
+        setDisplayPct(100);
         setPhase("done");
+        // The finished face announces itself: one short ring, so a visitor
+        // who glanced away or double-tapped still sees what came back.
+        if (highlightTimer.current) window.clearTimeout(highlightTimer.current);
+        setResultFlash(true);
+        highlightTimer.current = window.setTimeout(() => setResultFlash(false), 1800);
       } catch (err) {
         setError(err instanceof FaceToolError ? err.code : "render_failed");
         setPhase("error");
@@ -194,13 +236,13 @@ export function FaceTool({
 
   const progressLabel =
     enginePhase === "download"
-      ? fill(ui.progressModel, { pct, mb: Math.max(1, Math.round(mb.total)) })
+      ? fill(ui.progressModel, { pct: Math.round(displayPct), mb: Math.max(1, Math.round(mb.total)) })
       : enginePhase === "engine"
         ? ui.progressEngine
         : ui.progressRender;
 
   const viewport = (
-    <div className="ss-viewport" data-tool-output="" data-shown={state === "result" ? "face" : state}>
+    <div className="ss-viewport" data-tool-output="" data-shown={state === "result" ? "face" : state} data-result-flash={resultFlash ? "" : undefined}>
       <svg className="ss-placeholder-face" viewBox="0 0 120 140" aria-hidden="true" data-visible={state === "idle" ? "" : undefined}>
         <path
           d="M60 18 C40 18 30 34 30 52 C30 66 34 74 34 84 C34 104 46 118 60 118 C74 118 86 104 86 84 C86 74 90 66 90 52 C90 34 80 18 60 18 Z"
@@ -224,10 +266,10 @@ export function FaceTool({
             className="ss-progress-track"
             role="progressbar"
             aria-valuemin={0}
-            aria-valuenow={enginePhase === "download" ? pct : undefined}
+            aria-valuenow={Math.round(displayPct)}
             aria-valuemax={100}
           >
-            <div className="ss-progress-bar" style={{ width: `${pct}%` }} />
+            <div className="ss-progress-bar" style={{ width: `${displayPct}%` }} />
           </div>
         </div>
       ) : null}
@@ -277,8 +319,8 @@ export function FaceTool({
   const actions = (
     <div className="ss-controls">
       <div className="ss-actions capability-actions">
-        <PrimaryAction type="button" onClick={variant === "parametric" ? generate : randomFace} disabled={state === "working"} data-jtbd-action="generate">
-          {variant === "parametric" ? ui.generate : ui.generateRandom}
+        <PrimaryAction type="button" onClick={variant === "parametric" ? generate : randomFace} disabled={state === "working"} data-busy={state === "working" ? "" : undefined} data-jtbd-action="generate">
+          {state === "working" ? ui.working : variant === "parametric" ? ui.generate : ui.generateRandom}
         </PrimaryAction>
         {variant === "parametric" ? (
           <button type="button" className="ss-secondary" onClick={randomFace} disabled={state === "working"} data-jtbd-action="random">

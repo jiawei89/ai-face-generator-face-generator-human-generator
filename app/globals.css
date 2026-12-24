@@ -125,3 +125,47 @@
   color: var(--text-muted, inherit);
   font-size: var(--step--1, 0.875rem);
 }
+
+/* ── Face tool: whole-job progress and the finished face ────────────────────
+   Generating a face takes tens of seconds on a first visit. The stage label
+   and one bar keep the visitor oriented the whole time; the bar's width is
+   the tool's whole-job scale (the tool component maps its stages onto it). */
+.ss-progress {
+  display: grid;
+  gap: var(--space-3xs, 0.25rem);
+  inline-size: min(100%, 22rem);
+  margin-inline: auto;
+}
+.ss-progress-label {
+  margin: 0;
+  font-size: var(--step--1, 0.875rem);
+  color: var(--text-muted, inherit);
+  text-align: center;
+}
+.ss-progress-track {
+  block-size: 10px;
+  border-radius: 999px;
+  background: var(--surface-alt, rgba(127, 127, 127, 0.2));
+  border: 1px solid var(--line, rgba(127, 127, 127, 0.3));
+  overflow: hidden;
+}
+.ss-progress-bar {
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--accent, currentColor);
+  transition: inline-size 0.3s linear;
+}
+
+/* The finished face announces itself with one short ring, so a visitor who
+   glanced away or tapped twice while waiting still sees what came back. */
+.ss-viewport[data-result-flash] .ss-viewport-face {
+  animation: ss-result-flash 1.6s ease-out 1;
+}
+@keyframes ss-result-flash {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent, currentColor) 65%, transparent); }
+  100% { box-shadow: 0 0 0 18px transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ss-progress-bar { transition: none; }
+  .ss-viewport[data-result-flash] .ss-viewport-face { animation: none; }
+}
