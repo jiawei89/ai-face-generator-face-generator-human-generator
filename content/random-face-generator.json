@@ -78,7 +78,7 @@
     {
       "id": "how-it-compares",
       "title": "Random or by parameters?",
-      "body": "This page is the one-tap route. For a face you steer, the full face generator on the [homepage](/) takes attributes like sex, age, emotion and glasses, the way [Generated Photos' parameter-based Face Generator](https://generated.photos/face-generator/new) does (as of 19 Dec 2026). The generator here runs entirely in your browser, so it stays free: nothing is sent to a server, and there is no per-image cost to pass on. If you need higher resolution or batch downloads, the [paid plans](/pricing/) sell those."
+      "body": "This page is the one-tap route. For a face you steer, the full face generator on the [homepage](/) takes attributes like sex, age, emotion and glasses, the way [Generated Photos' parameter-based Face Generator](https://generated.photos/face-generator/new) does (as of 19 Dec 2026). The generator here runs entirely in your browser, so it stays free: nothing is sent to a server, and there is no per-image cost to pass on. If you need higher resolution or batch downloads, the [paid plans](/pricing/) sell those. For the same engine driven by its full parameter set, the [AI image to human generator](/ai-image-to-human-generator/) guide explains what each control does to the resulting face."
     },
     {
       "id": "get-your-face",
