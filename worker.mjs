@@ -163,6 +163,16 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// Pages whose HTML is served cross-origin isolated (see the header set in
+// fetch): the face generator's onnxruntime build is threaded and needs
+// SharedArrayBuffer, which a document only gets under COOP + COEP.
+export const ISOLATED_TOOL_ROUTES = new Set([
+  "/",
+  "/ai-image-to-human-generator/",
+  "/random-face-generator/",
+  "/ai-faces-for-mockups/",
+]);
+
 // - Production's workers.dev address is not the site's home: once the site
 //   serves its own domain (NEXT_PUBLIC_SITE_URL), every request on any
 //   *.workers.dev host answers 301 to the same path and query on the domain
@@ -259,6 +269,21 @@ export default {
     headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");
+    // The face-tool pages (ISOLATED_TOOL_ROUTES) are served cross-origin
+    // isolated: onnxruntime's threaded wasm needs SharedArrayBuffer, and
+    // without it the cold first render stays single-threaded and misses the
+    // tool's readiness window (qa B1, run_4ebb711d). same-origin-allow-popups
+    // keeps popup openers working; credentialless only constrains
+    // subresources and is ignored by browsers that lack it (they fall back to
+    // single-threaded). Only these pages carry the pair, so measurement
+    // scripts without Cross-Origin-Resource-Policy keep loading elsewhere.
+    if (
+      ISOLATED_TOOL_ROUTES.has(new URL(request.url).pathname) &&
+      (headers.get("Content-Type") ?? "").includes("text/html")
+    ) {
+      headers.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
+      headers.set("Cross-Origin-Embedder-Policy", "credentialless");
+    }
     if (!preview) headers.set("X-Frame-Options", "DENY");
     else headers.delete("X-Frame-Options");
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
