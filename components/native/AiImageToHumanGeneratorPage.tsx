@@ -72,14 +72,15 @@ export default function AiImageToHumanGeneratorPage({ route, content, config }: 
           />
         </HeroTool>
         {before.map((section) => renderSection(section, ctas[0]))}
-        {/* The questions come late: every content section, the "generate now"
-            hand-off included, sits before them, so the FAQ closes the reading. */}
-        {closing ? renderSection(closing, closingCta) : null}
         {content.faq?.length ? (
           <Section id="faq" title={ui.faqTitle}>
             <Faq items={content.faq.map((item) => ({ question: item.question, answer: item.answer }))} />
           </Section>
         ) : null}
+        {/* The page ends with its own closing section: one line and one action
+            (the tool's verb) linking back to the generator above, so a visitor
+            convinced by the reading starts from where they are. */}
+        {closing ? renderSection(closing, closingCta) : null}
       </main>
       <SiteFooter config={config} />
     </>
