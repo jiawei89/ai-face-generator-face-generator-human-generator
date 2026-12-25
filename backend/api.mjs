@@ -761,6 +761,9 @@ const SERVER_ONLY_EVENTS = new Set([
   "purchase",
   "refund",
   "paid_task",
+  // Settled only by backend/trial-task.mjs from reliable server evidence; a
+  // browser report is refused below and stores nothing.
+  "trial_task",
   "checkout_started",
   "checkout_completed",
   "checkout_expired",
