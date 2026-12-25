@@ -41,7 +41,7 @@ export type FaceResult = {
   elapsedMs: number;
 };
 
-export type FaceErrorCode = "download_failed" | "engine_failed" | "render_failed";
+export type FaceErrorCode = "download_failed" | "engine_failed" | "render_failed" | "cancelled";
 
 export class FaceToolError extends Error {
   code: FaceErrorCode;
@@ -165,8 +165,14 @@ async function fetchParts(
   loadedRef: { bytes: number },
   totalBytes: number,
 ): Promise<Uint8Array> {
-  const chunks: Uint8Array[] = [];
-  for (const part of parts) {
+  // Parts download a few at a time and each is hashed as it lands, so the
+  // checksum work overlaps the remaining network time instead of stacking
+  // after it (the cold first visit previously fetched and hashed one part
+  // after another — qa B1, run_4ebb711d).
+  const chunks: Uint8Array[] = new Array(parts.length);
+  let nextPart = 0;
+  const readPart = async (index: number): Promise<void> => {
+    const part = parts[index];
     let res: Response;
     try {
       res = await fetch(base + part.file);
@@ -196,8 +202,22 @@ async function fetchParts(
       hex = part.sha256; // no crypto.subtle (insecure context): skip verification
     }
     if (hex !== part.sha256) throw new FaceToolError("download_failed");
-    chunks.push(buf);
+    chunks[index] = buf;
+  };
+  const pool = Math.min(4, parts.length);
+  const workers: Array<Promise<void>> = [];
+  for (let w = 0; w < pool; w++) {
+    workers.push(
+      (async () => {
+        for (;;) {
+          const index = nextPart++;
+          if (index >= parts.length) return;
+          await readPart(index);
+        }
+      })(),
+    );
   }
+  await Promise.all(workers);
   let total = 0;
   for (const c of chunks) total += c.byteLength;
   const out = new Uint8Array(total);
@@ -304,6 +324,10 @@ async function createSession(
 }
 
 async function doLoad(): Promise<void> {
+  // Warm the jsep wasm reassembly alongside the model download (ORT needs it
+  // for session creation and previously fetched it only after the models had
+  // landed).
+  void jsepBytes().catch(() => {});
   const manifestRes = await fetch("/models/models-manifest.json");
   if (!manifestRes.ok) throw new FaceToolError("download_failed");
   const manifest = (await manifestRes.json()) as {
@@ -314,8 +338,10 @@ async function doLoad(): Promise<void> {
     manifest.mapping.parts.reduce((sum, p) => sum + p.bytes, 0) +
     manifest.synthesis.parts.reduce((sum, p) => sum + p.bytes, 0);
   const loadedRef = { bytes: 0 };
-  const mappingBytes = await fetchParts(manifest.mapping.parts, "/models/", loadedRef, totalBytes);
-  const synthBytes = await fetchParts(manifest.synthesis.parts, "/models/", loadedRef, totalBytes);
+  const [mappingBytes, synthBytes] = await Promise.all([
+    fetchParts(manifest.mapping.parts, "/models/", loadedRef, totalBytes),
+    fetchParts(manifest.synthesis.parts, "/models/", loadedRef, totalBytes),
+  ]);
 
   const dirsRes = await fetch("/models/directions.json");
   if (!dirsRes.ok) throw new FaceToolError("download_failed");
@@ -343,19 +369,26 @@ async function doLoad(): Promise<void> {
       /* webpackIgnore: true */ /* turbopackIgnore: true */ spec
     )) as unknown as Loaded["ort"];
     ort.env.wasm.wasmPaths = "/ort/";
+    // Threaded wasm (SharedArrayBuffer workers) cuts the render from ~5s to
+    // ~1.5s and session creation roughly in half; it needs the cross-origin
+    // isolation the Worker puts on the face-tool pages (worker.mjs
+    // ISOLATED_TOOL_ROUTES). Without it ORT stays single-threaded.
+    if (typeof self !== "undefined" && self.crossOriginIsolated) {
+      ort.env.wasm.numThreads = Math.max(2, Math.min(8, navigator.hardwareConcurrency || 4));
+    }
     installJsepPatch();
     ortMod = ort;
   }
   const ort = ortMod;
   try {
-    const synth = await createSession(ort, synthBytes);
+    // Both sessions compile in parallel; single-threaded compilation of the
+    // two graphs was a large part of the cold first-run time.
+    const [synth, mapping] = await Promise.all([
+      createSession(ort, synthBytes),
+      createSession(ort, mappingBytes),
+    ]);
     synthSession = synth.session;
     device = synth.device;
-  } catch {
-    throw new FaceToolError("engine_failed");
-  }
-  try {
-    const mapping = await createSession(ort, mappingBytes);
     mappingSession = mapping.session;
   } catch {
     throw new FaceToolError("engine_failed");
@@ -464,6 +497,7 @@ export async function generateFace(opts: {
   seed: string;
   canvas: HTMLCanvasElement | null;
   onProgress?: (p: FaceProgress) => void;
+  shouldAbort?: () => boolean;
 }): Promise<FaceResult> {
   const t0 = performance.now();
   progressSink = opts.onProgress ?? null;
@@ -471,6 +505,9 @@ export async function generateFace(opts: {
   await ensureLoaded();
   const ort = ortMod;
   if (!ort || !mappingSession || !synthSession || !dirData || !wAvg) throw new FaceToolError("engine_failed");
+  // A newer request (a press during the load) supersedes this one before its
+  // render starts, so the press does not wait behind a face nobody asked for.
+  if (opts.shouldAbort?.()) throw new FaceToolError("cancelled");
   const onP = opts.onProgress;
   onP?.({ phase: "render", pct: 100, loadedMb: MODEL_TOTAL_MB, totalMb: MODEL_TOTAL_MB });
 
@@ -506,6 +543,7 @@ export async function generateFace(opts: {
     }
   }
 
+  if (opts.shouldAbort?.()) throw new FaceToolError("cancelled");
   const wtOut = new ort.Tensor("float32", wd, wDims.slice() as Array<number>);
   const feeds: Record<string, import("onnxruntime-web").Tensor> = {};
   feeds[synthSession.inputNames[0]] = wtOut;

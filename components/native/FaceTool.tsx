@@ -95,6 +95,8 @@ export function FaceTool({
   const enginePhaseRef = useRef<EnginePhase>("download");
   const attrsRef = useRef(initialAttrs);
   const resultRef = useRef<RunResult | null>(null);
+  const pendingRef = useRef<{ attrs: FaceAttrs; seed: string } | null>(null);
+  const runTokenRef = useRef<{ aborted: boolean }>({ aborted: false });
 
   useEffect(() => {
     attrsRef.current = attrs;
@@ -132,8 +134,20 @@ export function FaceTool({
 
   const run = useCallback(
     async (nextAttrs: FaceAttrs, nextSeed: string) => {
-      if (busyRef.current) return;
+      if (busyRef.current) {
+        // One job at a time: a tap while one runs queues the newest request
+        // instead of being dropped. When the running job is still working
+        // toward the render (download or engine start), it is cancelled so
+        // the queued request starts the moment the current attempt yields;
+        // if it is already rendering the face, it finishes and the queued
+        // one follows.
+        pendingRef.current = { attrs: nextAttrs, seed: nextSeed };
+        if (enginePhaseRef.current !== "render") runTokenRef.current.aborted = true;
+        return;
+      }
       busyRef.current = true;
+      const token = { aborted: false };
+      runTokenRef.current = token;
       setError(null);
       setResult(null);
       setSeedText("");
@@ -148,7 +162,9 @@ export function FaceTool({
           attrs: nextAttrs,
           seed: nextSeed,
           canvas: canvasRef.current,
+          shouldAbort: () => token.aborted,
           onProgress: (p) => {
+            if (token.aborted && p.phase !== "render") return;
             enginePhaseRef.current = p.phase;
             setEnginePhase(p.phase);
             setDisplayPct((v) => Math.max(v, displayProgress(p.phase, p.pct)));
@@ -166,10 +182,17 @@ export function FaceTool({
         setResultFlash(true);
         highlightTimer.current = window.setTimeout(() => setResultFlash(false), 1800);
       } catch (err) {
-        setError(err instanceof FaceToolError ? err.code : "render_failed");
-        setPhase("error");
+        if (err instanceof FaceToolError && err.code === "cancelled") {
+          // A newer request took over; it runs right after this unwinds.
+        } else {
+          setError(err instanceof FaceToolError ? err.code : "render_failed");
+          setPhase("error");
+        }
       } finally {
         busyRef.current = false;
+        const queued = pendingRef.current;
+        pendingRef.current = null;
+        if (queued) void run(queued.attrs, queued.seed);
       }
     },
     [],

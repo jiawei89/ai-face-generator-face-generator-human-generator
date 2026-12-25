@@ -25,6 +25,13 @@ export default function Analytics() {
     if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
     const tags = siteConfig.analyticsTags;
     if (!tags) return;
+    // Pages served cross-origin isolated (the face-tool pages, worker.mjs
+    // ISOLATED_TOOL_ROUTES) cannot load a subresource from a host that does
+    // not send Cross-Origin-Resource-Policy: googletagmanager.com,
+    // static.cloudflareinsights.com and the Plausible host all send
+    // CORP: cross-origin; clarity.ms does not, so its tag is skipped there
+    // instead of logging blocked requests. Non-isolated pages load every tag.
+    const isolated = typeof self !== "undefined" && self.crossOriginIsolated;
     const append = (src: string, attrs: Record<string, string> = {}) => {
       const script = document.createElement("script");
       script.src = src;
@@ -45,7 +52,7 @@ export default function Analytics() {
     }
 
     // Microsoft Clarity.
-    if (tags.clarity) {
+    if (tags.clarity && !isolated) {
       window.clarity = window.clarity || function clarity(...args: unknown[]) {
         (window.clarity.q = window.clarity.q || []).push(args);
       };

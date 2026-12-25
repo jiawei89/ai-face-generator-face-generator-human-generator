@@ -260,6 +260,17 @@
       "navLabel": "AI Faces for Design",
       "lastModified": "2026-12-22",
       "canonical": "/ai-faces-for-mockups/"
+    },
+    {
+      "path": "/ai-image-to-human-generator/",
+      "contentKey": "ai-image-to-human-generator",
+      "role": "tool_adjacent",
+      "title": "AI Image to Human Generator – Free, Realistic Human Faces",
+      "description": "A free browser-based generator that renders realistic human faces instantly — how it differs from photo-to-human tools, with controls for gender, age and expression.",
+      "index": true,
+      "navLabel": "Image to Human",
+      "lastModified": "2026-12-25",
+      "canonical": "/ai-image-to-human-generator/"
     }
   ],
   "nav": [
@@ -274,6 +285,10 @@
     {
       "label": "Random Face",
       "href": "/random-face-generator/"
+    },
+    {
+      "label": "Image to Human",
+      "href": "/ai-image-to-human-generator/"
     },
     {
       "label": "How It Works",
@@ -1006,6 +1021,10 @@
         {
           "label": "Random Face Generator",
           "href": "/random-face-generator/"
+        },
+        {
+          "label": "Image to Human",
+          "href": "/ai-image-to-human-generator/"
         },
         {
           "label": "How It Works",
