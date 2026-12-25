@@ -21,7 +21,7 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "One tap starts the whole run, and every step happens on your device. This page's route through the pipeline is the shortest one the site has: no panel, no prompt, no choices.",
+      "body": "One tap starts the whole run, and every step happens on your device. This page's route through the pipeline is the shortest one the site has: no panel, no prompt, no choices. For what sits behind that tap in full, this guide to [how ai face generators work](/how-ai-face-generation-works/) walks through each stage.",
       "steps": [
         {
           "title": "A seed is drawn",
