@@ -18,7 +18,7 @@ function renderSection(section: PageSection, cta: { label: string; href: string 
     return (
       <Closing key={section.id} id={section.id} title={section.title}
         line={section.body ? inline(section.body) : undefined}
-        action={cta ? <a className="ss-primary ss-closing-link" href={cta.href}>{cta.label}</a> : undefined} />
+        action={cta ? <a className="ss-primary ss-closing-link" href={cta.href.endsWith(`#${GENERATOR_ID}`) ? `#${GENERATOR_ID}` : cta.href}>{cta.label}</a> : undefined} />
     );
   }
   const hasList = Boolean(section.items?.length);
@@ -42,9 +42,10 @@ export default function AiFacesForMockupsPage({ route, content, config }: Native
   const sections = content.sections ?? [];
   const closing = sections.find((section) => section.id === CLOSING_ID);
   const ctas = content.ctas ?? [];
-  // The page hands the visitor on to the random-face route, so the closing
-  // action is that route's own call to action, not the hero's.
-  const closingCta = ctas.find((cta) => cta.href.startsWith("/random-face-generator/")) ?? ctas[0];
+  // The closing action is this page's own call to action — back to the tool
+  // embedded here — not another route's. The random-face route stays linked
+  // from the closing line itself.
+  const closingCta = ctas.find((cta) => cta.href.endsWith(`#${GENERATOR_ID}`)) ?? ctas.find((cta) => cta.primary) ?? ctas[0];
   const before = sections.filter((section) => section.id !== CLOSING_ID);
   return (
     <>
@@ -64,14 +65,15 @@ export default function AiFacesForMockupsPage({ route, content, config }: Native
           />
         </HeroTool>
         {before.map((section) => renderSection(section, undefined))}
-        {/* The questions come late: every content section, the "keep generating"
-            hand-off included, sits before them, so the FAQ closes the reading. */}
-        {closing ? renderSection(closing, closingCta) : null}
         {content.faq?.length ? (
           <Section id="faq" title={ui.faqTitle}>
             <Faq items={content.faq.map((item) => ({ question: item.question, answer: item.answer }))} />
           </Section>
         ) : null}
+        {/* The page ends with its own closing section: one line and one action
+            (the tool's verb) linking back to the tool embedded above. The
+            random-face route stays linked from the closing line itself. */}
+        {closing ? renderSection(closing, closingCta) : null}
       </main>
       <SiteFooter config={config} />
     </>

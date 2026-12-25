@@ -277,7 +277,10 @@ async function handleGoogleStart(request, env) {
   if (!googleReady(env)) return notConfigured(request);
   if (rateLimited(request, "auth-start", 30, 60_000)) return respond(request, { error: "rate_limited" }, 429);
   const url = new URL(request.url);
-  const returnTo = url.searchParams.get("return_to")?.startsWith("/") ? url.searchParams.get("return_to") : "/";
+  // The kit's sign-in anchor names the parameter returnTo; both spellings are
+  // accepted so a signed-in visitor always lands back where they started.
+  const requested = url.searchParams.get("return_to") ?? url.searchParams.get("returnTo");
+  const returnTo = requested?.startsWith("/") ? requested : "/";
   const state = await signState(env, returnTo);
   const authUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   authUrl.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
@@ -346,7 +349,8 @@ async function handleAuthMe(request, env) {
   if (!session) return respond(request, { signedIn: false }, 401);
   let tier = null;
   try {
-    const plan = await env.DB.prepare("SELECT tier FROM plans WHERE user_sub = ?").bind(session.userSub).first();
+    const plan = await env.DB.prepare("SELECT tier FROM plans WHERE user_sub = ? OR user_sub = ?")
+      .bind(session.userSub, String(session.email ?? "").toLowerCase()).first();
     if (plan?.tier && TIER_LIMITS[plan.tier] && plan.tier !== "free") tier = plan.tier;
   } catch { /* no plan row: free */ }
   return respond(request, {
@@ -405,12 +409,13 @@ async function handleCheckout(request, env) {
   }
   if (rateLimited(request, "checkout", 20, 60_000)) return respond(request, { error: "rate_limited" }, 429);
   const { key } = stripeKeyFor(env);
+  // Guest checkout keeps the sale: a visitor without a session buys straight
+  // on Stripe's hosted page (which collects the receipt email); the paid
+  // email is matched to the account server-side on return, in the webhook or
+  // by a later sign-in with the same address. Nobody must sign in to buy.
   const session = await unifiedSession(env, request);
-  if (!session) {
-    if (googleReady(env)) return redirect(`/api/auth/google/start?return_to=${encodeURIComponent(new URL(request.url).pathname + new URL(request.url).search)}`, 302);
-    return notConfigured(request);
-  }
-  const tier = new URL(request.url).searchParams.get("plan");
+  const url = new URL(request.url);
+  const tier = url.searchParams.get("plan");
   if (!tier || !TIER_LIMITS[tier] || tier === "free") return respond(request, { error: "unknown_plan" }, 400);
 
   const price = await searchPrice(key, env, tier);
@@ -422,40 +427,44 @@ async function handleCheckout(request, env) {
   const actualPeriod = price.type === "recurring" ? price.recurring?.interval ?? "none" : "none";
   if (expectedPeriod !== actualPeriod) return respond(request, { error: "plan_period_mismatch" }, 409);
 
-  const url = new URL(request.url);
-  // The order id exists before checkout so every metadata surface — session,
-  // subscription and payment intent — carries the same binding.
   const orderId = crypto.randomUUID();
+  // The order binds to the buyer before the redirect: the account sub when
+  // signed in, else an opaque guest session the browser keeps in a cookie.
+  const guestId = session ? null : (parseCookies(request).shipsite_guest || crypto.randomUUID());
+  const buyer = session?.userSub ?? guestId;
   const projectMeta = String(env.SHIPSITE_PROJECT_ID ?? "");
   const params = {
     mode: price.type === "recurring" ? "subscription" : "payment",
     success_url: `${url.origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${url.origin}/pricing/`,
-    client_reference_id: session.userSub,
     "line_items[0][price]": price.id,
     "line_items[0][quantity]": "1",
     "metadata[shipsite_project_id]": projectMeta,
     "metadata[shipsite_tier_id]": tier,
-    "metadata[user_sub]": session.userSub,
+    ...(session
+      ? { client_reference_id: session.userSub, "metadata[user_sub]": session.userSub }
+      : {}),
     "metadata[order_id]": orderId,
     "custom_text[submit][message]": price.type === "recurring" ? "Cancel anytime." : "One-time purchase; the pack never expires.",
   };
   if (price.type === "recurring") {
     params["subscription_data[metadata][shipsite_project_id]"] = projectMeta;
-    params["subscription_data[metadata][user_sub]"] = session.userSub;
     params["subscription_data[metadata][shipsite_tier_id]"] = tier;
     params["subscription_data[metadata][order_id]"] = orderId;
+    if (session) params["subscription_data[metadata][user_sub]"] = session.userSub;
   } else {
     // One-time purchases carry the same binding on the payment intent.
     params["payment_intent_data[metadata][shipsite_project_id]"] = projectMeta;
-    params["payment_intent_data[metadata][user_sub]"] = session.userSub;
     params["payment_intent_data[metadata][shipsite_tier_id]"] = tier;
     params["payment_intent_data[metadata][order_id]"] = orderId;
+    if (session) params["payment_intent_data[metadata][user_sub]"] = session.userSub;
   }
   // Intro offer: the $1 first month on Pro is a first-period coupon applied at
   // checkout only when this customer has never paid — a returning or cancelled
-  // subscriber always pays the full price from their first invoice on.
-  if (tier === "pro" && price.type === "recurring" && price.recurring?.interval === "month" && env.PAYMENT_INTRO_COUPON) {
+  // subscriber always pays the full price from their first invoice on. A guest
+  // has no account to check yet, so their intro discount is decided by the
+  // first-time rule on the invoice, never granted blindly here.
+  if (session && tier === "pro" && price.type === "recurring" && price.recurring?.interval === "month" && env.PAYMENT_INTRO_COUPON) {
     const existing = await stripeRequest(key, `customers/search?query=${encodeURIComponent(`email:'${session.email}'`)}&limit=1`);
     const customer = existing.data?.data?.[0];
     let everPaid = false;
@@ -472,11 +481,15 @@ async function handleCheckout(request, env) {
     await env.DB.prepare(
       "INSERT INTO orders (id, stripe_session_id, user_sub, tier, amount_cents, status, created_at) VALUES (?, ?, ?, ?, ?, 'pending', ?) ON CONFLICT (stripe_session_id) DO NOTHING",
     )
-      .bind(orderId, created.data.id, session.userSub, tier, created.data.amount_total ?? 0, Date.now())
+      .bind(orderId, created.data.id, buyer, tier, created.data.amount_total ?? 0, Date.now())
       .run()
       .catch(() => {});
   }
-  return wantsHtml(request) ? redirect(created.data.url, 303) : json({ url: created.data.url });
+  const response = wantsHtml(request) ? redirect(created.data.url, 303) : json({ url: created.data.url });
+  // The guest keeps the opaque session the order is bound to, so a later
+  // sign-in with the receipt email can still claim the purchase.
+  if (guestId) response.headers.set("set-cookie", `shipsite_guest=${guestId}; Path=/; HttpOnly; SameSite=Lax; Secure; Max-Age=31536000`);
+  return response;
 }
 
 async function handlePayReturn(request, env) {
@@ -494,7 +507,13 @@ async function handlePayReturn(request, env) {
   if (paid) {
     const granted = await grantPlan(env, {
       stripeSessionId: retrieved.data.id,
-      userSub: retrieved.data.client_reference_id ?? retrieved.data.metadata?.user_sub ?? null,
+      // Verified server-side retrieval decides the buyer: the account sub when
+      // one was bound at checkout, else the receipt email Stripe collected —
+      // never a grant inferred from the return URL alone.
+      userSub:
+        retrieved.data.client_reference_id ??
+        retrieved.data.metadata?.user_sub ??
+        (String(retrieved.data.customer_details?.email ?? "").toLowerCase() || null),
       tier: retrieved.data.metadata?.shipsite_tier_id ?? null,
       amountCents: retrieved.data.amount_total ?? 0,
     });
@@ -562,13 +581,33 @@ export async function fulfillStripeEvent(event, env) {
       const object = event.data?.object ?? {};
       await grantPlan(env, {
         stripeSessionId: object.id,
-        userSub: object.client_reference_id ?? object.metadata?.user_sub ?? null,
+        // The signed webhook decides the buyer: the bound account sub, else
+        // the receipt email Stripe collected — never an inferred identity.
+        userSub:
+          object.client_reference_id ??
+          object.metadata?.user_sub ??
+          (String(object.customer_details?.email ?? "").toLowerCase() || null),
         tier: object.metadata?.shipsite_tier_id ?? null,
         amountCents: object.amount_total ?? 0,
       });
     } else if (type === "customer.subscription.deleted") {
-      const userSub = event.data?.object?.metadata?.user_sub;
-      if (userSub) await env.DB.prepare("DELETE FROM plans WHERE user_sub = ?").bind(userSub).run();
+      // A cancelled subscription ends the plan, for the account sub when it
+      // was bound at checkout and else for the paid email on the customer.
+      const object = event.data?.object ?? {};
+      let owner = object.metadata?.user_sub ?? null;
+      let ownerEmail = null;
+      const { key } = stripeKeyFor(env);
+      if (key && object.customer && typeof object.customer === "string") {
+        const customer = await stripeRequest(key, `customers/${encodeURIComponent(object.customer)}`);
+        ownerEmail = customer.ok ? String(customer.data?.email ?? "").toLowerCase() || null : null;
+      }
+      if (!owner) owner = ownerEmail;
+      if (owner || ownerEmail) {
+        await env.DB.prepare("DELETE FROM plans WHERE user_sub = ? OR user_sub = ?")
+          .bind(owner ?? ownerEmail, ownerEmail ?? owner)
+          .run()
+          .catch(() => {});
+      }
     }
     if (eventId) {
       await env.DB.prepare("INSERT INTO shipsite_fulfilled_events (event_id, fulfilled_at_ms) VALUES (?, ?)")
@@ -585,7 +624,7 @@ export async function fulfillStripeEvent(event, env) {
 async function handlePlan(request, env) {
   const session = await unifiedSession(env, request);
   const tier = session && env.DB
-    ? (await env.DB.prepare("SELECT tier, monthly_batch_downloads, max_resolution_px FROM plans WHERE user_sub = ?").bind(session.userSub).first().catch(() => null))
+    ? (await env.DB.prepare("SELECT tier, monthly_batch_downloads, max_resolution_px FROM plans WHERE user_sub = ? OR user_sub = ?").bind(session.userSub, String(session.email ?? "").toLowerCase()).first().catch(() => null))
     : null;
   const limits = tier && TIER_LIMITS[tier.tier] ? tier : { tier: "free", ...TIER_LIMITS.free };
   return json({
@@ -612,6 +651,47 @@ async function handlePortal(request, env) {
   const portal = await stripeRequest(key, "billing_portal/sessions", { customer: customer.id, return_url: `${origin}/pricing/` });
   if (!portal.ok || !portal.data?.url) return respond(request, { error: "stripe_error" }, 502);
   return wantsHtml(request) ? redirect(portal.data.url, 303) : json({ url: portal.data.url });
+}
+
+// A guest buys with the receipt email; once they sign in with that same
+// address this looks the newest granted order up server-side and moves the
+// plan onto the session's own sub. The order row — not a return URL — is the
+// only thing that grants here.
+async function restorePlanFor(env, session) {
+  const email = String(session.email ?? "").toLowerCase();
+  const existing = await env.DB.prepare("SELECT tier FROM plans WHERE user_sub = ? OR user_sub = ?")
+    .bind(session.userSub, email).first().catch(() => null);
+  if (existing?.tier && existing.tier !== "free") return true;
+  const order = await env.DB.prepare(
+    "SELECT tier FROM orders WHERE status = 'granted' AND (user_sub = ? OR user_sub = ?) ORDER BY created_at DESC LIMIT 1",
+  ).bind(session.userSub, email).first().catch(() => null);
+  if (!order?.tier || !TIER_LIMITS[order.tier] || order.tier === "free") return false;
+  const limits = TIER_LIMITS[order.tier];
+  await env.DB.prepare(
+    "INSERT INTO plans (user_sub, tier, monthly_batch_downloads, max_resolution_px, period_start) VALUES (?, ?, ?, ?, ?) " +
+      "ON CONFLICT (user_sub) DO UPDATE SET tier = excluded.tier, monthly_batch_downloads = excluded.monthly_batch_downloads, " +
+      "max_resolution_px = excluded.max_resolution_px, period_start = excluded.period_start",
+  ).bind(session.userSub, order.tier, limits.monthly_batch_downloads, limits.max_resolution_px, Date.now()).run();
+  return true;
+}
+
+async function handleRestore(request, env) {
+  if (!sellingOn(env)) {
+    return wantsHtml(request) ? redirect("/pricing/", 302) : respond(request, { error: "stripe_not_connected" }, 503);
+  }
+  const session = await unifiedSession(env, request);
+  if (!session) {
+    if (googleReady(env)) return redirect("/api/auth/google/start?return_to=%2Fapi%2Fpay%2Frestore", 302);
+    return notConfigured(request);
+  }
+  if (!env.DB) return respond(request, { error: "storage_unavailable" }, 500);
+  let restored = false;
+  try {
+    restored = await restorePlanFor(env, session);
+  } catch {
+    restored = false;
+  }
+  return wantsHtml(request) ? redirect(`/pricing/?restore=${restored ? "granted" : "none"}`, 302) : json({ restored });
 }
 
 async function handleStatus(request, env) {
@@ -754,6 +834,8 @@ export async function handleApiRequest(request, env) {
       return handlePlan(request, env);
     case "GET /api/pay/portal":
       return handlePortal(request, env);
+    case "GET /api/pay/restore":
+      return handleRestore(request, env);
     case "GET /api/pay/status":
       return handleStatus(request, env);
     case "POST /api/_site/contact":

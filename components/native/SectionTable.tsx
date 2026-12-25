@@ -1,6 +1,7 @@
 // A content section's data table, rendered inside the layout kit's scroller
 // so wide tables stay inside the reading track on narrow screens.
 import type { PageTable } from "../../lib/content";
+import { inline } from "../Layout";
 
 export default function SectionTable({ table }: { table: PageTable }) {
   return (
@@ -20,9 +21,9 @@ export default function SectionTable({ table }: { table: PageTable }) {
         <tbody>
           {table.rows.map((row, index) => (
             <tr key={row.cells[0] ?? index}>
-              <th scope="row">{row.cells[0]}</th>
+              <th scope="row">{inline(row.cells[0] ?? "")}</th>
               {table.columns.slice(1).map((_, cellIndex) => (
-                <td key={cellIndex}>{row.cells[cellIndex + 1] ?? "—"}</td>
+                <td key={cellIndex}>{row.cells[cellIndex + 1] ? inline(row.cells[cellIndex + 1]) : "—"}</td>
               ))}
             </tr>
           ))}
