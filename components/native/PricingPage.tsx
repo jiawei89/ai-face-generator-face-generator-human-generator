@@ -55,65 +55,75 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               price={<><span>$1</span> <s className="ss-plan-period">$9.99</s></>}
               period="per month"
               terms="then $9.99/mo — first month $1 for new customers, cancel anytime."
-              features={["50 downloads a month", "Up to 2048 px"]}
+              features={["Sharp 2048 px exports of any face you generate", "Batch ZIP downloads — a whole set in one go", "Reproduce any face later from its seed", "Commercial-use proof with every image"]}
               billing="month"
               action={
                 <a className="ss-primary" href="/api/pay/checkout?plan=pro" data-shipsite-checkout="true" data-product="pro">
                   Get Pro — $1 first month
                 </a>
               }
-            />
+            >
+              <p className="ss-small" style={{ color: "var(--text-muted, inherit)", margin: "8px 0 0" }}>50 downloads a month · up to 2048 px</p>
+            </PlanCard>
             <PlanCard
               name="Pro"
               price="$99"
               period="per year"
               terms="Billed once a year. Everything in Pro monthly on one yearly bill."
-              features={["Up to 2048 px", "One yearly bill"]}
+              features={["All of Pro — the sharp 2048 px exports, the batch ZIPs, the reproducible faces", "One bill a year, nothing to renew every month"]}
               billing="year"
               action={
                 <a className="ss-primary" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout="true" data-product="pro-annual">
                   Get Pro yearly
                 </a>
               }
-            />
+            >
+              <p className="ss-small" style={{ color: "var(--text-muted, inherit)", margin: "8px 0 0" }}>50 downloads a month · up to 2048 px</p>
+            </PlanCard>
             <PlanCard
               name="Studio"
               price="$19.99"
               period="per month"
               terms="For teams that ship faces daily, cancel anytime."
-              features={["200 downloads a month", "Up to 2048 px"]}
+              features={["Everything in Pro — the 2048 px exports, the batch ZIPs, the commercial-use proof", "Four times the downloads: build a face library for each project", "Favorites and team sharing keep every set organized"]}
               billing="month"
               action={
                 <a className="ss-primary" href="/api/pay/checkout?plan=studio" data-shipsite-checkout="true" data-product="studio">
                   Get Studio
                 </a>
               }
-            />
+            >
+              <p className="ss-small" style={{ color: "var(--text-muted, inherit)", margin: "8px 0 0" }}>200 downloads a month · up to 2048 px</p>
+            </PlanCard>
             <PlanCard
               name="Studio"
               price="$199"
               period="per year"
               terms="A year at $199 works out to about $16.60 a month for the same monthly download allowance."
-              features={["Up to 2048 px", "Billed once a year"]}
+              features={["All of Studio — the 4× volume, the favorites, the team sharing", "One bill a year — no monthly renewals to track"]}
               billing="year"
               action={
                 <a className="ss-primary" href="/api/pay/checkout?plan=studio-annual" data-shipsite-checkout="true" data-product="studio-annual">
                   Get Studio yearly
                 </a>
               }
-            />
+            >
+              <p className="ss-small" style={{ color: "var(--text-muted, inherit)", margin: "8px 0 0" }}>200 downloads a month · up to 2048 px</p>
+            </PlanCard>
             <PlanCard
               name="Face Pack - 20"
               price="$19"
               period="once"
               terms="A one-time purchase, no subscription. Good for a single project."
-              features={["20 downloads", "Up to 2048 px"]}
+              features={["20 sharp 2048 px downloads for one project", "Pay once, never expires — use them whenever the project needs them"]}
               action={
                 <a className="ss-primary" href="/api/pay/checkout?plan=face-pack" data-shipsite-checkout="true" data-product="face-pack">
                   Buy Face Pack — $19
                 </a>
               }
-            />
+            >
+              <p className="ss-small" style={{ color: "var(--text-muted, inherit)", margin: "8px 0 0" }}>20 downloads · up to 2048 px</p>
+            </PlanCard>
           </Plans>
           </div>
         </Section>

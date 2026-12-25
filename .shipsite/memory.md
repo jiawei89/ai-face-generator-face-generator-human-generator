@@ -17,7 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
-_(none yet)_
+- 2026-12-25 · trial_task settlement: backend/trial-task.mjs exports settleTrialTask but no Worker route or handler calls it — face generation runs fully on-device, so there is no reliable server settlement point for logical jobs; no t — why: Repair run prj_de051e6d-f13: the measurement module passes mocks (free/paid/failure/replay) and its id scheme is evs_+16 hex of SHA-256(["trial_task",projectId,stableJobId]); a future server-side job pipeline can call settleTrialTask(env, job) at its own settl (from run_d3566399-246)
 
 ## Lessons
 - 2026-12-24 · D1 语句链上直接 .catch 会 1101：env.DB.prepare(...).bind(...) 不是 Promise，必须 .run().catch(...)（.first() 返回 Promise 可直接 .catch）；checkout/logout 曾因此全量 500，wrangler tail 抓到 TypeError 才定位。 — why: 修复 /api/pay/checkout 三档 500（error 1101）时，tail 显示 env.DB.prepare(...).bind(...).catch is not a function。 (from run_515d2134-019)
