@@ -87,10 +87,12 @@ export function FaceTool({
   const [resultFlash, setResultFlash] = useState(false);
   const [flash, setFlash] = useState<AttrId | null>(null);
   const [seedText, setSeedText] = useState("");
+  const [downloadNotice, setDownloadNotice] = useState<string | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const urlRef = useRef<string | null>(null);
   const busyRef = useRef(false);
   const flashTimer = useRef<number | null>(null);
+  const noticeTimer = useRef<number | null>(null);
   const highlightTimer = useRef<number | null>(null);
   const enginePhaseRef = useRef<EnginePhase>("download");
   const attrsRef = useRef(initialAttrs);
@@ -107,6 +109,13 @@ export function FaceTool({
   }, [result]);
 
   const state = phase === "idle" ? "idle" : phase === "error" ? "error" : phase === "done" ? "result" : "working";
+
+  // The download handler reads the very latest state, so a ref stays in sync
+  // here and the callback below never acts on a stale closure.
+  const stateRef = useRef(state);
+  useEffect(() => {
+    stateRef.current = state;
+  }, [state]);
 
   // No byte events arrive while the engine starts or the face renders — the
   // two long, silent stretches a visitor read as a frozen wait. While the job
@@ -129,8 +138,50 @@ export function FaceTool({
       if (urlRef.current) URL.revokeObjectURL(urlRef.current);
       if (flashTimer.current) window.clearTimeout(flashTimer.current);
       if (highlightTimer.current) window.clearTimeout(highlightTimer.current);
+      if (noticeTimer.current) window.clearTimeout(noticeTimer.current);
     };
   }, []);
+
+  // Transient inline notice for the download button: set on any failure or
+  // not-ready tap, cleared on its own ~2.5s later so the viewport returns to
+  // its clean state without a permanent message.
+  const showDownloadNotice = useCallback((message: string) => {
+    if (noticeTimer.current) window.clearTimeout(noticeTimer.current);
+    setDownloadNotice(message);
+    noticeTimer.current = window.setTimeout(() => setDownloadNotice(null), 2500);
+  }, []);
+
+  // The download never reuses result.url (its object URL can be revoked): a
+  // fresh PNG blob is encoded from the live canvas on every click, clicked
+  // through a temporary anchor, and its object URL revoked afterwards.
+  const downloadFace = useCallback(() => {
+    const current = resultRef.current;
+    const canvas = canvasRef.current;
+    if (stateRef.current !== "result" || !current || !canvas) {
+      showDownloadNotice(ui.downloadNotReady);
+      return;
+    }
+    track("export", { format: "png" });
+    new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob((blob) => {
+        if (blob) resolve(blob);
+        else reject(new Error("toBlob returned no blob"));
+      }, "image/png");
+    })
+      .then((blob) => {
+        const href = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = href;
+        link.download = `ai-face-${current.seed}.png`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(href), 5000);
+        if (noticeTimer.current) window.clearTimeout(noticeTimer.current);
+        noticeTimer.current = window.setTimeout(() => setDownloadNotice(null), 2500);
+      })
+      .catch(() => showDownloadNotice(ui.downloadFailed));
+  }, [showDownloadNotice, ui]);
 
   const run = useCallback(
     async (nextAttrs: FaceAttrs, nextSeed: string) => {
@@ -338,12 +389,18 @@ export function FaceTool({
             <code className="seed">{fill(ui.seedChip, { seed: result.seed })}</code>
             <span className="ss-viewport-dims">{ui.pngLabel}</span>
           </div>
-          <a className="ss-download" href={result.url} download={`ai-face-${result.seed}.png`} data-jtbd-action="download" onClick={() => track("export", { format: "png" })}>
+          <button type="button" className="ss-download" data-jtbd-action="download" onClick={downloadFace}>
             {ui.download}
-          </a>
+          </button>
           {/* machine-readable result data for the face shown (seed and the file it downloads as) */}
           <code className="ss-result-json">{`{"seed": ${result.seed}, "image": "ai-face-${result.seed}.png"}`}</code>
         </>
+      ) : null}
+
+      {downloadNotice ? (
+        <p className="ss-viewport-note" role="status">
+          {downloadNotice}
+        </p>
       ) : null}
     </div>
   );
