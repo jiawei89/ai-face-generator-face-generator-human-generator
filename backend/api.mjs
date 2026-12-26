@@ -85,6 +85,8 @@ function respond(request, data, status = 200) {
       storage_unavailable: "The message couldn't be stored just now. Please try again in a moment.",
       no_customer: "There's no billing account to open yet.",
       not_found: "Nothing lives at this address.",
+      intro_unverified: "The first-month discount couldn't be confirmed just now, so checkout was stopped instead of charging the full price. Please try again in a moment.",
+      intro_discount_missing: "The first-month discount couldn't be applied just now, so checkout was stopped instead of charging the full price. Please try again in a moment.",
     };
     const key = String(data?.error ?? "");
     return humanPage(titles[status] ?? titles[400] ?? "Request failed", messages[key] ?? "That request didn't check out. Head back to the site and try again.", status);
@@ -463,19 +465,44 @@ async function handleCheckout(request, env) {
   // checkout only when this customer has never paid — a returning or cancelled
   // subscriber always pays the full price from their first invoice on. A guest
   // has no account to check yet, so their intro discount is decided by the
-  // first-time rule on the invoice, never granted blindly here.
-  if (session && tier === "pro" && price.type === "recurring" && price.recurring?.interval === "month" && env.PAYMENT_INTRO_COUPON) {
+  // first-time rule on the invoice, never granted blindly here. When the
+  // coupon itself, the customer's payment history or the session creation
+  // cannot be verified, checkout stops with an error instead of silently
+  // charging the regular price on an unverified intro. A verified returning
+  // buyer (everPaid), a renewal, and annual or one-time plans keep the
+  // original full-price session and terms unchanged.
+  const introCandidate = Boolean(session) && tier === "pro" && price.type === "recurring" && price.recurring?.interval === "month" && Boolean(env.PAYMENT_INTRO_COUPON);
+  let introDiscountPending = false;
+  if (introCandidate) {
+    const coupon = await stripeRequest(key, `coupons/${encodeURIComponent(String(env.PAYMENT_INTRO_COUPON))}`);
+    // The coupon must be real and currently usable; a missing or unreadable
+    // coupon never falls through to a full-price session.
+    if (!coupon.ok || !coupon.data?.id || coupon.data?.valid === false) return respond(request, { error: "intro_unverified" }, 502);
     const existing = await stripeRequest(key, `customers/search?query=${encodeURIComponent(`email:'${session.email}'`)}&limit=1`);
+    // A provider refusal on the customer lookup leaves the first-time status
+    // unknown — refuse the intro path rather than guess in either direction.
+    if (!existing.ok) return respond(request, { error: "intro_unverified" }, 502);
     const customer = existing.data?.data?.[0];
     let everPaid = false;
     if (customer) {
       const invoices = await stripeRequest(key, `invoices?customer=${encodeURIComponent(customer.id)}&limit=20`);
+      if (!invoices.ok) return respond(request, { error: "intro_unverified" }, 502);
       everPaid = (invoices.data?.data ?? []).some((invoice) => invoice.status === "paid" && invoice.amount_paid > 0);
     }
-    if (!everPaid) params["discounts[0][coupon]"] = String(env.PAYMENT_INTRO_COUPON);
+    if (!everPaid) {
+      params["discounts[0][coupon]"] = String(env.PAYMENT_INTRO_COUPON);
+      introDiscountPending = true;
+    }
   }
   const created = await stripeRequest(key, "checkout/sessions", params);
   if (!created.ok || !created.data?.id || !created.data?.url) return respond(request, { error: "stripe_error" }, 502);
+  // The session must actually carry the intro discount: if the provider
+  // refused or dropped the coupon, this link would charge the full intro
+  // price — refuse the session instead of handing the buyer a full-price
+  // link, and never retry without the discount.
+  if (introDiscountPending && !(Number(created.data.total_details?.amount_discount) > 0)) {
+    return respond(request, { error: "intro_discount_missing" }, 502);
+  }
 
   if (env.DB) {
     await env.DB.prepare(
@@ -579,17 +606,24 @@ export async function fulfillStripeEvent(event, env) {
   try {
     if (type === "checkout.session.completed") {
       const object = event.data?.object ?? {};
-      await grantPlan(env, {
-        stripeSessionId: object.id,
-        // The signed webhook decides the buyer: the bound account sub, else
-        // the receipt email Stripe collected — never an inferred identity.
-        userSub:
-          object.client_reference_id ??
-          object.metadata?.user_sub ??
-          (String(object.customer_details?.email ?? "").toLowerCase() || null),
-        tier: object.metadata?.shipsite_tier_id ?? null,
-        amountCents: object.amount_total ?? 0,
-      });
+      // Project ownership: a shared payment account can deliver another
+      // site's checkout event. One tagged with a different project id is
+      // acknowledged (recorded so it is not retried) without any grant here.
+      const metaProject = object.metadata?.shipsite_project_id;
+      const otherProject = Boolean(metaProject) && metaProject !== String(env.SHIPSITE_PROJECT_ID ?? "");
+      if (!otherProject) {
+        await grantPlan(env, {
+          stripeSessionId: object.id,
+          // The signed webhook decides the buyer: the bound account sub, else
+          // the receipt email Stripe collected — never an inferred identity.
+          userSub:
+            object.client_reference_id ??
+            object.metadata?.user_sub ??
+            (String(object.customer_details?.email ?? "").toLowerCase() || null),
+          tier: object.metadata?.shipsite_tier_id ?? null,
+          amountCents: object.amount_total ?? 0,
+        });
+      }
     } else if (type === "customer.subscription.deleted") {
       // A cancelled subscription ends the plan, for the account sub when it
       // was bound at checkout and else for the paid email on the customer.

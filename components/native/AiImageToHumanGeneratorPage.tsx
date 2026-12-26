@@ -71,6 +71,11 @@ export default function AiImageToHumanGeneratorPage({ route, content, config }: 
             autoRun
           />
         </HeroTool>
+        {content.updated ? (
+          <p className="ss-updated">
+            <time dateTime={content.updatedISO}>{`Last updated ${content.updated}`}</time>
+          </p>
+        ) : null}
         {before.map((section) => renderSection(section, ctas[0]))}
         {content.faq?.length ? (
           <Section id="faq" title={ui.faqTitle}>
