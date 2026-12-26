@@ -55,7 +55,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               price={<><span>$1</span> <s className="ss-plan-period">$9.99</s></>}
               period="per month"
               terms="then $9.99/mo — first month $1 for new customers, cancel anytime."
-              features={["Sharp 2048 px exports of any face you generate", "Batch ZIP downloads — a whole set in one go", "Reproduce any face later from its seed", "Commercial-use proof with every image"]}
+              features={["Sharper, print-ready exports of any face you generate", "Batch ZIP downloads — a whole set in one go", "Reproduce any face later from its seed", "Commercial-use proof with every image"]}
               billing="month"
               action={
                 <a className="ss-primary" href="/api/pay/checkout?plan=pro" data-shipsite-checkout="true" data-product="pro">
@@ -70,7 +70,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               price="$99"
               period="per year"
               terms="Billed once a year. Everything in Pro monthly on one yearly bill."
-              features={["All of Pro — the sharp 2048 px exports, the batch ZIPs, the reproducible faces", "One bill a year, nothing to renew every month"]}
+              features={["A full year of Pro — every export sharper, every set in one batch", "One bill a year, nothing to renew every month"]}
               billing="year"
               action={
                 <a className="ss-primary" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout="true" data-product="pro-annual">
@@ -78,14 +78,14 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 </a>
               }
             >
-              <p className="ss-small" style={{ color: "var(--text-muted, inherit)", margin: "8px 0 0" }}>50 downloads a month · up to 2048 px</p>
+              <p className="ss-small" style={{ color: "var(--text-muted, inherit)", margin: "8px 0 0" }}>About $8.25 a month — two months free against paying monthly</p>
             </PlanCard>
             <PlanCard
               name="Studio"
               price="$19.99"
               period="per month"
               terms="For teams that ship faces daily, cancel anytime."
-              features={["Everything in Pro — the 2048 px exports, the batch ZIPs, the commercial-use proof", "Four times the downloads: build a face library for each project", "Favorites and team sharing keep every set organized"]}
+              features={["Build a face library for every project — four times the downloads", "Favorites and team sharing keep every set organized", "Everything in Pro included: 2048 px exports, batch ZIPs, commercial-use proof"]}
               billing="month"
               action={
                 <a className="ss-primary" href="/api/pay/checkout?plan=studio" data-shipsite-checkout="true" data-product="studio">
@@ -100,7 +100,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               price="$199"
               period="per year"
               terms="A year at $199 works out to about $16.60 a month for the same monthly download allowance."
-              features={["All of Studio — the 4× volume, the favorites, the team sharing", "One bill a year — no monthly renewals to track"]}
+              features={["A year of face libraries for every project, shared with your team", "One bill a year — no monthly renewals to track"]}
               billing="year"
               action={
                 <a className="ss-primary" href="/api/pay/checkout?plan=studio-annual" data-shipsite-checkout="true" data-product="studio-annual">
@@ -108,7 +108,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 </a>
               }
             >
-              <p className="ss-small" style={{ color: "var(--text-muted, inherit)", margin: "8px 0 0" }}>200 downloads a month · up to 2048 px</p>
+              <p className="ss-small" style={{ color: "var(--text-muted, inherit)", margin: "8px 0 0" }}>Two months free against paying monthly</p>
             </PlanCard>
             <PlanCard
               name="Face Pack - 20"
