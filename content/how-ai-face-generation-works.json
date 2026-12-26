@@ -130,7 +130,7 @@
     {
       "id": "try-it",
       "title": "Run a seed live",
-      "body": "Reading about the pipeline only goes so far; one tap shows it. [Open the homepage generator](/), press Random face, then type the seed shown under the result into Reuse a seed and watch the identical face come back. Everything runs on your device — and now you know what each of the four stages is doing while it does it. If you are generating faces for design work rather than curiosity, the [AI faces for mockups](/ai-faces-for-mockups/) guide covers that use end to end.",
+      "body": "Reading about the pipeline only goes so far; one tap shows it. [Open the homepage generator](/), press Random face, then type the seed shown under the result into Reuse a seed and watch the identical face come back. Everything runs on your device — and now you know what each of the four stages is doing while it does it. If you are generating faces for design work rather than curiosity, the [AI faces for mockups](/ai-faces-for-mockups/) guide covers that use end to end. If the faces are bound for a test suite instead, the [face images for test data](/faces-for-test-data/) guide is the one written for that job.",
       "cta": {
         "label": "Run a seed on the homepage generator",
         "href": "/"

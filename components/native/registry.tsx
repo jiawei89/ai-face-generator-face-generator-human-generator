@@ -13,6 +13,7 @@ import RandomFaceGeneratorPage from "./RandomFaceGeneratorPage";
 import HowAiFaceGenerationWorksPage from "./HowAiFaceGenerationWorksPage";
 import AiFacesForMockupsPage from "./AiFacesForMockupsPage";
 import AiImageToHumanGeneratorPage from "./AiImageToHumanGeneratorPage";
+import FacesForTestDataPage from "./FacesForTestDataPage";
 import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
 
@@ -36,6 +37,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/how-ai-face-generation-works/": HowAiFaceGenerationWorksPage,
   "/ai-faces-for-mockups/": AiFacesForMockupsPage,
   "/ai-image-to-human-generator/": AiImageToHumanGeneratorPage,
+  "/faces-for-test-data/": FacesForTestDataPage,
   "/refund/": RefundPage,
   "/terms/": TermsPage,
 };
