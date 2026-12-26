@@ -300,7 +300,7 @@ export function FaceTool({
             id={`${id}-${field.id}`}
             value={attrs[field.id]}
             onChange={(event) => onAttrChange(field.id, event.target.value)}
-            data-tool-input={withContract ? field.id : undefined}
+            data-tool-input={field.id}
             data-flash={flash === field.id ? "" : undefined}
           >
             {field.options.map((pair: readonly [string, string]) => {
