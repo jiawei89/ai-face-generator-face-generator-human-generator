@@ -42,6 +42,8 @@ const en = {
   again: "Another face",
   randomTrait: "Random face",
   download: "Download PNG",
+  downloadNotReady: "The image is not ready yet — generate a face first.",
+  downloadFailed: "The PNG could not be created from the canvas. Try the download again.",
   seedChip: "seed {seed}",
   silhouetteAlt: "Preview area — no face generated yet",
   canvasAlt: "Generated synthetic portrait",
