@@ -265,11 +265,11 @@
       "path": "/ai-image-to-human-generator/",
       "contentKey": "ai-image-to-human-generator",
       "role": "tool_adjacent",
-      "title": "AI Image to Human Generator – Free, Realistic Human Faces",
-      "description": "A free browser-based generator that renders realistic human faces instantly — how it differs from photo-to-human tools, with controls for gender, age and expression.",
+      "title": "AI Human Generator – Free AI Image to Human Generator for Realistic Faces",
+      "description": "Free AI human generator in your browser: photorealistic faces no camera ever captured — the hard part of full-person design. AI image to human generator with gender, age and expression controls.",
       "index": true,
       "navLabel": "Image to Human",
-      "lastModified": "2026-12-25",
+      "lastModified": "2026-12-26",
       "canonical": "/ai-image-to-human-generator/"
     }
   ],
