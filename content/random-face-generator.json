@@ -71,7 +71,7 @@
         },
         {
           "title": "Test and demo data",
-          "body": "Populate staging environments, sample galleries and UI demos with faces that belong to no one."
+          "body": "Populate staging environments, sample galleries and UI demos with faces that belong to no one. When the tests themselves must redraw the same face on every run, the [face images for test data](/faces-for-test-data/) guide turns the seed behavior into a fixture workflow."
         }
       ]
     },

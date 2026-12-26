@@ -271,6 +271,17 @@
       "navLabel": "Image to Human",
       "lastModified": "2026-12-26",
       "canonical": "/ai-image-to-human-generator/"
+    },
+    {
+      "path": "/faces-for-test-data/",
+      "contentKey": "faces-for-test-data",
+      "role": "guide",
+      "title": "Face Images for Test Data – Synthetic & Reproducible",
+      "description": "Generate synthetic face images for test data in your browser: reproducible seeds, watermark-free PNG downloads, no sign-up and no real people involved.",
+      "index": true,
+      "navLabel": "Faces for Test Data",
+      "lastModified": "2026-12-26",
+      "canonical": "/faces-for-test-data/"
     }
   ],
   "nav": [
@@ -1029,6 +1040,10 @@
         {
           "label": "How It Works",
           "href": "/how-ai-face-generation-works/"
+        },
+        {
+          "label": "Faces for Test Data",
+          "href": "/faces-for-test-data/"
         },
         {
           "label": "Pricing",

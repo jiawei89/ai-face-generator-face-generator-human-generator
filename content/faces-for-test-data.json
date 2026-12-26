@@ -1,0 +1,142 @@
+{
+  "title": "Face Images for Test Data – Synthetic & Reproducible",
+  "description": "Generate synthetic face images for test data in your browser: reproducible seeds, watermark-free PNG downloads, no sign-up and no real people involved.",
+  "h1": "Face Images for Test Data – Synthetic, Reproducible, Free",
+  "heroText": "Good face test data makes three demands: no real person behind any image, fixtures you can reproduce exactly on every run, and terms that let you ship. This guide shows how to meet all three with the generator — pick traits, render in your browser, download a watermark-free PNG with no sign-up, and reuse a seed to draw the identical face again whenever a test needs it. The generator page keeps the tool above its answers, so open it alongside this guide and try each step as you read.",
+  "ctas": [
+    {
+      "label": "Open the generator",
+      "href": "/random-face-generator/",
+      "primary": true
+    },
+    {
+      "label": "See how the faces are made",
+      "href": "/how-ai-face-generation-works/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-test-data-needs",
+      "title": "What face test data actually needs",
+      "body": "Whether you search for synthetic faces for testing, placeholder face images, or fake faces for test data, the job behind the words is the same: fill avatar and profile slots in a test environment with images that will never come back to bite you. Three properties decide whether a source of face images is fit for that job.",
+      "items": [
+        {
+          "title": "No real person behind the image",
+          "body": "A test set built from scraped or stock photos carries personality-rights exposure: every portrait depicts someone who could recognize themselves, object, or demand removal. Face test data should depict people who do not exist — no one to consent, no one to infringe, nothing to redact when the dataset moves between environments."
+        },
+        {
+          "title": "Deterministic, repeatable fixtures",
+          "body": "A regression test is only as good as its fixtures. If the face in a profile card changes between runs, you cannot tell a rendering bug from a fresh random image. Synthetic generation can be made deterministic: the same input draws the same face every time, which is exactly what repeatable fixtures require. This site does it with seeds — the third section below shows how."
+        },
+        {
+          "title": "A clear commercial-use license",
+          "body": "Test data has a way of escaping into screenshots, demos and production, so the images you seed it with need terms that permit commercial use without per-seat accounting. Every face this generator produces may be used commercially under the site's [terms of use](/terms/), which state plainly what you may do with downloaded files."
+        }
+      ]
+    },
+    {
+      "id": "three-steps",
+      "title": "Three steps to one test face — a worked example",
+      "body": "The whole workflow is three steps, and it runs entirely in your browser on [the generator page](/random-face-generator/) — nothing is uploaded and no account is created. Follow along with this example and swap the values for your own scenario. Say your test environment needs a customer-avatar fixture: an adult woman, neutral expression, wearing glasses.",
+      "items": [
+        {
+          "title": "Step 1 · Pick traits — or leave them unset for random",
+          "body": "The trait controls cover sex, age, ethnicity, emotion, glasses and hair. For the example: set sex to female, age to an adult range, emotion to neutral, glasses on, and leave ethnicity unset so it draws freely. Any trait you leave unset stays random — useful when a fixture only needs \"a plausible face\" and pinning every attribute would over-fit it."
+        },
+        {
+          "title": "Step 2 · Render in the browser, on your device",
+          "body": "Press generate and the portrait is synthesized locally, inside the tab, on your machine. There is no server round-trip — which is why no sign-up gates the button, and why fixture images never transit anyone else's infrastructure. A quiet bonus when your test-environment policy forbids uploading sample data to outside services."
+        },
+        {
+          "title": "Step 3 · Download a watermark-free PNG",
+          "body": "The result arrives as a clean PNG with no watermark and no registration step — the file drops straight into your fixtures folder and into the repository alongside the rest of the test assets. If the face is plausible but not quite right, adjust a trait and render again rather than settling; generation costs you nothing but a click."
+        }
+      ]
+    },
+    {
+      "id": "seed-reuse",
+      "title": "Reuse a seed to reproduce the same face",
+      "body": "This is the property that turns a pretty picture into a test fixture: every result shows its seed, and generation is deterministic. Seed plus the same trait settings draws the identical face today, next week and on every CI runner — so the fixture in your test suite is the fixture you approved.",
+      "items": [
+        {
+          "title": "Check the seed display on the live tool",
+          "body": "Generate any face on [the generator page](/random-face-generator/) and look beside the result: the seed for that run is displayed with the portrait. Note it down — that number plus the trait settings you used is the complete, portable recipe for the face."
+        },
+        {
+          "title": "Replay it with the seed field",
+          "body": "Enter the seed in the Reuse a seed field and press Make exact: the identical portrait is rebuilt from that number and your current trait settings. Verify it once by replaying immediately — same number, same settings, same face — and you have confirmed the behavior your fixtures depend on."
+        },
+        {
+          "title": "The same input, the same face, always",
+          "body": "Determinism is what separates this from re-rolling a random generator and screenshotting whatever appears. Store the seed in your fixture definition — for instance, a comment in the test data file reading seed 583142, female, adult, neutral, glasses — and any environment that reruns the generator reproduces the exact face, with no image file to version or download at setup time."
+        }
+      ]
+    },
+    {
+      "id": "varying-traits",
+      "title": "Building a face test set: which traits to vary",
+      "body": "A set of face test data is rarely one image. Two strategies cover the common cases, and both fall out of the same seed behavior.",
+      "items": [
+        {
+          "title": "Controlled variations: one trait, same seed",
+          "body": "To test how a UI handles a specific attribute — say, glasses on versus off in an avatar cropper — keep the seed fixed and change exactly one trait. Every render differs from its sibling by that trait alone, which makes the comparisons in your assertions and screenshots clean: you are testing the glasses, not a new person."
+        },
+        {
+          "title": "Independent records: a fresh seed per record",
+          "body": "To populate a list, a table or a database seed with distinct test avatar images, take a fresh seed for each record — tap Random face and note each seed as it lands, or generate a batch and record the seeds it displays. Each seed is an independent draw, so your records look like unrelated people rather than near-twins."
+        },
+        {
+          "title": "Why determinism matters for regression tests",
+          "body": "When a visual regression test compares this week's render against last week's, any pixel difference should mean a code change, never a changed fixture. Because the same seed and settings always draw the same face, a diff means your UI changed — which is the signal the test exists to catch."
+        }
+      ]
+    },
+    {
+      "id": "why-not-real-photos",
+      "title": "Why not real photos or stock portraits",
+      "body": "The alternatives to generated faces each carry a cost that shows up exactly where test data lives: in repositories, screenshots and shared demos.",
+      "items": [
+        {
+          "title": "Real faces carry personality rights",
+          "body": "Any photograph of a real person — pulled from social media, a dataset or a colleague's camera roll — depicts someone with personality rights and a reasonable expectation of consent. Using their face in test environments that get shared, screenshotted or leaked is an exposure no test fixture justifies."
+        },
+        {
+          "title": "Stock portraits cost per seat and still depict real people",
+          "body": "Stock portrait libraries solve the licensing paperwork but not the person: the model in the photo exists, and seat-based pricing makes it expensive to sprinkle faces across a large test set. You pay to manage risk that generated faces remove outright."
+        },
+        {
+          "title": "A generated face has no original",
+          "body": "Every face this generator produces depicts a person who does not exist — never photographed, unrecognizable by anyone, with usage governed by the site's [terms of use](/terms/). If you need faces in polished marketing contexts rather than test fixtures, the same generator serves [AI faces for mockups](/ai-faces-for-mockups/) too."
+        }
+      ]
+    },
+    {
+      "id": "free-versus-paid",
+      "title": "What the free tier covers, and where paid starts",
+      "body": "Everything in this guide runs on the free tier: generation happens in your browser, downloads are watermark-free PNGs, and there is no registration anywhere in the flow — nothing above asks for an account or a payment. What the paid plans on the [pricing page](/pricing/) add is aimed at volume and output size: batch downloads for building whole test sets at once, and higher-resolution exports. The exact plans, prices and allowances are on that page and change there, not here."
+    },
+    {
+      "id": "start-generating",
+      "title": "Start producing your test faces",
+      "body": "You now have the whole method: pick the traits a fixture needs or leave the rest to chance, generate in the browser, note the seed beside the result, and store that seed in your fixture definitions so any future run reproduces the face exactly. The rest of this page's answers sit below the fold of the tool on the generator page — head back to [the random face generator](/random-face-generator/), make your first test face, and check the seed display for yourself. If you want to understand what happens between the seed number and the portrait, [the guide to how AI face generation works](/how-ai-face-generation-works/) walks the pipeline step by step."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are these real people?",
+      "answer": "No. Each portrait is synthesized from a seed and depicts a person who was never photographed — there is no original photo and no individual to recognize or object."
+    },
+    {
+      "question": "Can I use downloaded faces in commercial test data?",
+      "answer": "Yes. Downloaded faces may be used commercially under the site's terms of use, which govern what you may do with the files."
+    },
+    {
+      "question": "How do I get the same face again?",
+      "answer": "Note the seed shown beside your result, then enter it in the Reuse a seed field and press Make exact — the same seed with the same trait settings rebuilds the identical face."
+    },
+    {
+      "question": "What resolution do I get?",
+      "answer": "Free downloads are watermark-free PNGs at the generator's standard export size; higher-resolution exports are part of the paid plans listed on the pricing page."
+    }
+  ]
+}
