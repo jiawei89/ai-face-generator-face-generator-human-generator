@@ -1,7 +1,7 @@
 {
-  "title": "AI Image to Human Generator – Free, Realistic Human Faces",
-  "description": "A free browser-based generator that renders realistic human faces instantly — how it differs from photo-to-human tools, with controls for gender, age and expression.",
-  "h1": "AI Image to Human Generator – Free, Realistic Human Faces",
+  "title": "AI Human Generator – Free AI Image to Human Generator for Realistic Faces",
+  "description": "Free AI human generator in your browser: photorealistic faces no camera ever captured — the hard part of full-person design. AI image to human generator with gender, age and expression controls.",
+  "h1": "AI Human Generator – Free, Realistic Human Faces",
   "heroText": "You want a realistic human face you can use right away, without copyright worries or likeness risk — and you want it from the browser, free, with no account. That is exactly what the generator on this page produces. One thing to know before you scroll: it does not convert your photo into a face. It synthesizes a photorealistic face from scratch, from a random seed and the parameters you choose. Set the gender, age and expression below, generate, and download a watermark-free PNG.",
   "ctas": [
     {
@@ -10,6 +10,11 @@
     }
   ],
   "sections": [
+    {
+      "id": "whole-person",
+      "title": "AI human generator: from a face to a whole person",
+      "body": "Many searches for an AI human generator are really about whole-person design: a character for a mockup, an avatar for an app, a figure in a pitch deck. Here is the honest division of that work. The hard part of the person is the face — no camera ever captured it, no stock photo clears it for commercial use, and it is the first thing a viewer judges. This browser tool generates exactly that face, free, from a seed and the parameters you set. It does not draw full bodies, and this page will not claim otherwise. Use the generated face as the anchor of your full-person design: place it on a body illustration, a character sheet or a mockup figure in your own design tool, and the rest of the person is yours to compose."
+    },
     {
       "id": "what-it-does",
       "title": "What an AI image to human generator does, and who it is for",
