@@ -18,6 +18,25 @@
       "body": "Many searches for an AI human generator are really about whole-person design: a character for a mockup, an avatar for an app, a figure in a pitch deck. Here is the honest division of that work. The hard part of the person is the face — no camera ever captured it, no stock photo clears it for commercial use, and it is the first thing a viewer judges. This browser tool generates exactly that face, free, from a seed and the parameters you set. It does not draw full bodies, and this page will not claim otherwise. Use the generated face as the anchor of your full-person design: place it on a body illustration, a character sheet or a mockup figure in your own design tool, and the rest of the person is yours to compose."
     },
     {
+      "id": "does-and-does-not",
+      "title": "What this AI human generator does (and does not)",
+      "body": "A short ledger, so you know in one screen what this AI human generator gives you — and what it leaves to you:",
+      "items": [
+        {
+          "title": "It generates faces",
+          "body": "Photorealistic portraits of people who do not exist, from a random seed and the parameters you set — gender, age, expression and more — rendered entirely in your browser, free."
+        },
+        {
+          "title": "The face is the anchor of your design",
+          "body": "The face is the hard part of a whole-person design: it is what a viewer judges first, and the part no stock photo clears for commercial use. Take the generated face onto a body illustration, a character sheet or a mockup figure in your own design tool, and the rest of the person is yours to compose."
+        },
+        {
+          "title": "It does not draw bodies",
+          "body": "No full bodies, no limbs, no clothing — the model was built for faces, and this page will not claim otherwise. It also takes no photo input: nothing of yours is uploaded, and no real person's likeness goes in or comes out."
+        }
+      ]
+    },
+    {
       "id": "what-it-does",
       "title": "What an AI image to human generator does, and who it is for",
       "body": "An AI image to human generator produces images of human faces that no camera ever captured. The model was trained on the statistical patterns of human faces — how eyes sit relative to noses, how age reshapes a jawline — and renders a new portrait from that learned space. The person on the screen does not exist, which is the entire point: nobody owns the likeness, so nobody can object to your use of it. Three groups reach for this kind of tool again and again: designers filling mockups and campaigns, developers building interfaces that need an avatar, and test-data engineers populating datasets with plausible portrait images. All three share the same need — a realistic face that points to no real person, available on demand."
@@ -83,6 +102,14 @@
     }
   ],
   "faq": [
+    {
+      "question": "Is this a free AI human generator?",
+      "answer": "Yes. Generating faces is free and unlimited in your browser, with no sign-up and no account, and every download on this page is a watermark-free 512px PNG at no cost. Paid plans exist for heavier use: they add higher resolution, batch downloads and monthly download allowances — the [pricing page](/pricing/) has the details."
+    },
+    {
+      "question": "Are the faces watermark-free?",
+      "answer": "Yes. Free downloads are watermark-free PNGs — no logo, no corner stamp, nothing overlaid on the portrait. What you save is exactly the face you generated, ready to drop into a design, app or dataset."
+    },
     {
       "question": "Can I use the downloaded faces commercially?",
       "answer": "Yes. The free download is a watermark-free PNG of a face that corresponds to no real person, so there is no likeness to license and no owner to clear. The tool exists precisely for commercial work — designs, apps and datasets that need a face without copyright or likeness risk."
