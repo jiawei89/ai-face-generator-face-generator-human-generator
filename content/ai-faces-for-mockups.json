@@ -20,8 +20,12 @@
     {
       "id": "generator",
       "title": "The generator, preset for design work",
-      "body": "This is the same browser generator that runs on [the homepage](/), loaded with defaults chosen for design use: adult faces, neutral expressions, a random seed drawn the moment the tool opens so you see a face straight away instead of a blank frame. Nothing leaves your device — the model runs in your browser tab — and every face you download comes out clean, with no watermark stamped across it. Generate above, or keep reading to see where a face like this belongs in your work.",
+      "body": "This is the same browser generator that runs on [the homepage](/), preset for design use: adult faces, neutral expressions, and a random seed drawn the moment the tool opens — so you see a face straight away instead of a blank frame. Generate above, or keep reading to see where a face like this belongs in your work.",
       "items": [
+        {
+          "title": "Private by design, clean by default",
+          "body": "Nothing leaves your device — the model runs in your browser tab — and every face you download comes out clean, with no watermark stamped across it."
+        },
         {
           "title": "Set the traits your persona needs",
           "body": "The controls match the decisions a designer actually makes when casting a persona: sex, age, ethnicity, emotion, glasses and hair. Start from the design defaults and adjust whichever trait doesn't fit the character in your mockup — each change redraws the face while you watch."

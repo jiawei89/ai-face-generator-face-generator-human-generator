@@ -1,6 +1,8 @@
 {
   "title": "Face Images for Test Data – Synthetic & Reproducible",
   "description": "Generate synthetic face images for test data in your browser: reproducible seeds, watermark-free PNG downloads, no sign-up and no real people involved.",
+  "updated": "26 December 2026",
+  "updatedISO": "2026-12-26",
   "h1": "Face Images for Test Data – Synthetic, Reproducible, Free",
   "heroText": "Good face test data makes three demands: no real person behind any image, fixtures you can reproduce exactly on every run, and terms that let you ship. This guide shows how to meet all three with the generator — pick traits, render in your browser, download a watermark-free PNG with no sign-up, and reuse a seed to draw the identical face again whenever a test needs it. The generator page keeps the tool above its answers, so open it alongside this guide and try each step as you read.",
   "ctas": [

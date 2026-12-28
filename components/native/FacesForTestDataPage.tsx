@@ -55,6 +55,11 @@ export default function FacesForTestDataPage({ route, content, config }: NativeR
             ) : null}
           </div>
         </Section>
+        {content.updated ? (
+          <p className="ss-updated">
+            <time dateTime={content.updatedISO}>{`Last updated ${content.updated}`}</time>
+          </p>
+        ) : null}
         {before.map((section) => renderSection(section, undefined))}
         {content.faq?.length ? (
           <Section id="faq" title={ui.faqTitle}>
