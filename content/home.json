@@ -152,7 +152,7 @@
       "question": "Can I reproduce the same face later?"
     },
     {
-      "answer": "Yes. The tool on this page runs in your browser at no charge and asks for no account. You can generate and download watermark-free faces as many times as you like. Paid plans exist only for batch downloads and higher-resolution exports.",
+      "answer": "Yes. Generating faces is free in your browser, with no sign-up and no account, and every download on this page is a watermark-free 512px PNG at no cost. Paid plans exist for heavier use: they add higher resolution, up to 2048 px, and batch downloads.",
       "question": "Is the AI face generator really free?"
     },
     {
@@ -200,7 +200,7 @@
             "name": "Is the AI face generator really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The tool on this page runs in your browser at no charge and asks for no account. You can generate and download watermark-free faces as many times as you like. Paid plans exist only for batch downloads and higher-resolution exports."
+              "text": "Yes. Generating faces is free in your browser, with no sign-up and no account, and every download on this page is a watermark-free 512px PNG at no cost. Paid plans exist for heavier use: they add higher resolution, up to 2048 px, and batch downloads."
             }
           },
           {
