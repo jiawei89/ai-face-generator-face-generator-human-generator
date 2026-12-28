@@ -36,6 +36,11 @@
       "title": "Create the face you need"
     },
     {
+      "body": "Here, a random face is one tap. Leave every trait unset — or press the Random face button — and the generator draws a person who does not exist: a watermark-free 512px PNG, made in your browser, with no sign-up. The dedicated [random face generator](/random-face-generator/) page is the one-tap route to the same faces.",
+      "id": "random-face-generator-section",
+      "title": "Random face generator"
+    },
+    {
       "body": "The whole generation runs on your device. Nothing is uploaded and nothing reaches a server, and the face you download exists only where you made it.",
       "id": "how-it-works",
       "steps": [
@@ -148,6 +153,10 @@
       "question": "What ages can the generator draw?"
     },
     {
+      "answer": "Yes. Leaving every trait unset — on this page or on the dedicated [random face generator](/random-face-generator/) page — gives you a random face in one tap. Fix any one trait (say, Sex → Female) and the generator re-renders a variation of the same person instead of a completely random face.",
+      "question": "Is there a random face generator on this site?"
+    },
+    {
       "answer": "Yes. Every face is driven by a seed — a number shown with your result. Enter the same seed again with the same settings and the tool draws that exact face again, byte-identical in layout terms. Save your seed and the face is reproducible forever.",
       "question": "Can I reproduce the same face later?"
     },
@@ -201,6 +210,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes. Generating faces is free in your browser, with no sign-up and no account, and every download on this page is a watermark-free 512px PNG at no cost. Paid plans exist for heavier use: they add higher resolution, up to 2048 px, and batch downloads."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a random face generator on this site?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Leaving every trait unset — on this page or on the dedicated random face generator page at /random-face-generator/ — gives you a random face in one tap. Fix any one trait (say, Sex → Female) and the generator re-renders a variation of the same person instead of a completely random face."
             }
           },
           {
