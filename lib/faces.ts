@@ -52,7 +52,12 @@ export class FaceToolError extends Error {
 }
 
 export const OUTPUT_PX = 512;
-const TRUNC_PSI = 0.7;
+// Truncation psi 0.62 (was 0.7): stronger truncation keeps samples closer to
+// the FFHQ face prior, which empirically reduces two-face crops; the steering
+// steps below are scaled ~+15% to keep selected traits as visible as before.
+// Truncation/steering balance tuned after the owner report of double-face
+// outputs and weak attribute adherence (orq_r1t112xc4a).
+const TRUNC_PSI = 0.62;
 
 // Approximate download size (MB) shown before the first run; refined by the
 // manifest on load. Synthesis 121.6 MB + mapping 8.4 MB + directions.
@@ -61,19 +66,21 @@ export const MODEL_TOTAL_MB = 130;
 // Attribute steering: signed steps along PCA components of the FFHQ W space,
 // in units of that component's sigma (directions.json). Each attribute moves
 // the latent toward the requested trait; "any" adds nothing. Calibrated by
-// rendering probe sheets through this exact pipeline (same seed, +/- steps).
+// rendering probe sheets through this exact pipeline (same seed, +/- steps),
+// then scaled ~+15% to compensate for truncation psi tightened 0.7 -> 0.62,
+// so selected traits stay as visible as before (orq_r1t112xc4a).
 const STEER: Record<string, Record<string, Array<[number, number]>>> = {
-  sex: { female: [[0, 0.55], [3, 0.3]], male: [[0, -0.55], [3, -0.3]] },
-  age: { young: [[1, -0.55]], middle: [], old: [[1, 0.7]] },
-  ethnicity: { light: [[2, -0.5]], medium: [], dark: [[2, 0.6]] },
+  sex: { female: [[0, 0.63], [3, 0.35]], male: [[0, -0.63], [3, -0.35]] },
+  age: { young: [[1, -0.63]], middle: [], old: [[1, 0.8]] },
+  ethnicity: { light: [[2, -0.5]], medium: [], dark: [[2, 0.69]] },
   emotion: {
     neutral: [],
-    smiling: [[4, 0.65]],
-    sad: [[4, -0.45], [5, -0.25]],
-    angry: [[5, 0.65], [4, -0.25]],
+    smiling: [[4, 0.75]],
+    sad: [[4, -0.52], [5, -0.29]],
+    angry: [[5, 0.75], [4, -0.29]],
   },
-  glasses: { none: [[6, -0.4]], glasses: [[6, 0.75]] },
-  hair: { short: [], long: [[7, 0.7]], bald: [[7, -0.9], [2, -0.25]] },
+  glasses: { none: [[6, -0.4]], glasses: [[6, 0.86]] },
+  hair: { short: [], long: [[7, 0.8]], bald: [[7, -1.03], [2, -0.25]] },
 };
 
 // ── deterministic randomness ────────────────────────────────────────────────
