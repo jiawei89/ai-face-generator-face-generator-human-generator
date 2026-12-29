@@ -74,7 +74,7 @@
     {
       "id": "not-for",
       "title": "Who this page is not for",
-      "body": "If you came here to turn your own photo into a human face, or to recreate a specific real person's face from a picture, this generator cannot help you — it takes no photo input and does not imitate individuals, as explained above. If you simply need a plausible, unattributable human face for design, development or test data, everything you need is on this page. Curious how a random number becomes a photorealistic portrait in the first place? [The guide on how AI face generation works](/how-ai-face-generation-works/) walks through the whole pipeline, seed to download. And if parameters are more control than you need, [the one-click random face generator](/random-face-generator/) skips the settings entirely and hands you a face in a single tap."
+      "body": "If you came here to turn your own photo into a human face, or to recreate a specific real person's face from a picture, this generator cannot help you — it takes no photo input and does not imitate individuals, as explained above. If you simply need a plausible, unattributable human face for design, development or test data, everything you need is on this page. Curious how a random number becomes a photorealistic portrait in the first place? [The guide on how AI face generation works](/how-ai-face-generation-works/) walks through the whole pipeline, seed to download. And if parameters are more control than you need, the one-click [random face generator](/random-face-generator/) skips the settings entirely and hands you a face in a single tap."
     },
     {
       "id": "generate",
