@@ -249,11 +249,17 @@ export function FaceTool({
     [],
   );
 
+  // The action buttons stay enabled while a job runs (a disabled control
+  // reads as broken across a ~20s wait); the guards below make a tap during
+  // one a no-op instead of a second job, and the running state is signalled
+  // with data-busy / aria-busy plus the visible progress bar in the viewport.
   const generate = useCallback(() => {
+    if (stateRef.current === "working") return;
     void run(attrs, randomSeed());
   }, [attrs, run]);
 
   const randomFace = useCallback(() => {
+    if (stateRef.current === "working") return;
     setAttrs(initialAttrs);
     attrsRef.current = initialAttrs;
     void run(initialAttrs, randomSeed());
@@ -283,6 +289,7 @@ export function FaceTool({
   const submitSeed = useCallback(
     (event: { preventDefault(): void }) => {
       event.preventDefault();
+      if (stateRef.current === "working") return;
       const seed = seedText.trim();
       if (!seed) return;
       void run(attrs, seed);
@@ -408,11 +415,11 @@ export function FaceTool({
   const actions = (
     <div className="ss-controls">
       <div className="ss-actions capability-actions">
-        <PrimaryAction type="button" onClick={variant === "parametric" ? generate : randomFace} disabled={state === "working"} data-busy={state === "working" ? "" : undefined} data-jtbd-action="generate">
+        <PrimaryAction type="button" onClick={variant === "parametric" ? generate : randomFace} aria-busy={state === "working" || undefined} data-busy={state === "working" ? "" : undefined} data-jtbd-action="generate">
           {state === "working" ? ui.working : variant === "parametric" ? ui.generate : ui.generateRandom}
         </PrimaryAction>
         {variant === "parametric" ? (
-          <button type="button" className="ss-secondary" onClick={randomFace} disabled={state === "working"} data-jtbd-action="random">
+          <button type="button" className="ss-secondary" onClick={randomFace} aria-busy={state === "working" || undefined} data-jtbd-action="random">
             {ui.randomTrait}
           </button>
         ) : null}
@@ -439,7 +446,7 @@ export function FaceTool({
           />
           {/* type="button": Enter still submits the form; a submit button here
               makes this re-render control count as a second tool surface. */}
-          <button type="button" className="ss-secondary" disabled={state === "working"} onClick={submitSeed}>
+          <button type="button" className="ss-secondary" aria-busy={state === "working" || undefined} onClick={submitSeed}>
             {ui.makeExact}
           </button>
         </div>
