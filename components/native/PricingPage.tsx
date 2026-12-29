@@ -58,7 +58,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               features={["Sharper, print-ready exports of any face you generate", "Batch ZIP downloads — a whole set in one go", "Reproduce any face later from its seed", "Commercial-use proof with every image"]}
               billing="month"
               action={
-                <a className="ss-primary" href="/api/pay/checkout?plan=pro" data-shipsite-checkout="true" data-product="pro">
+                <a className="ss-primary" href="/api/pay/checkout?plan=pro" data-shipsite-cta="true" data-shipsite-moment="pricing" data-shipsite-checkout="true" data-shipsite-offer="pro" data-product="pro">
                   Get Pro — $1 first month
                 </a>
               }
@@ -73,7 +73,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               features={["A full year of Pro — every export sharper, every set in one batch", "One bill a year, nothing to renew every month"]}
               billing="year"
               action={
-                <a className="ss-primary" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout="true" data-product="pro-annual">
+                <a className="ss-primary" href="/api/pay/checkout?plan=pro-annual" data-shipsite-cta="true" data-shipsite-moment="pricing" data-shipsite-checkout="true" data-shipsite-offer="pro-annual" data-product="pro-annual">
                   Get Pro yearly
                 </a>
               }
@@ -88,7 +88,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               features={["Build a face library for every project — four times the downloads", "Favorites and team sharing keep every set organized", "Everything in Pro included: 2048 px exports, batch ZIPs, commercial-use proof"]}
               billing="month"
               action={
-                <a className="ss-primary" href="/api/pay/checkout?plan=studio" data-shipsite-checkout="true" data-product="studio">
+                <a className="ss-primary" href="/api/pay/checkout?plan=studio" data-shipsite-cta="true" data-shipsite-moment="pricing" data-shipsite-checkout="true" data-shipsite-offer="studio" data-product="studio">
                   Get Studio
                 </a>
               }
@@ -103,7 +103,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               features={["A year of face libraries for every project, shared with your team", "One bill a year — no monthly renewals to track"]}
               billing="year"
               action={
-                <a className="ss-primary" href="/api/pay/checkout?plan=studio-annual" data-shipsite-checkout="true" data-product="studio-annual">
+                <a className="ss-primary" href="/api/pay/checkout?plan=studio-annual" data-shipsite-cta="true" data-shipsite-moment="pricing" data-shipsite-checkout="true" data-shipsite-offer="studio-annual" data-product="studio-annual">
                   Get Studio yearly
                 </a>
               }
@@ -117,7 +117,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               terms="A one-time purchase, no subscription. Good for a single project."
               features={["20 sharp 2048 px downloads for one project", "Pay once, never expires — use them whenever the project needs them"]}
               action={
-                <a className="ss-primary" href="/api/pay/checkout?plan=face-pack" data-shipsite-checkout="true" data-product="face-pack">
+                <a className="ss-primary" href="/api/pay/checkout?plan=face-pack" data-shipsite-cta="true" data-shipsite-moment="pricing" data-shipsite-checkout="true" data-shipsite-offer="face-pack" data-product="face-pack">
                   Buy Face Pack — $19
                 </a>
               }
