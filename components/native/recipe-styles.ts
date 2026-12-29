@@ -86,7 +86,7 @@ select[data-flash]{animation:select-ring 1.2s ease-out;}
 .ss-face-tool .ss-tool-body{gap:var(--space-m);}
 /* the result slot: the viewport, and under it the export-moment offer (never covering the face or the free download) */
 .ss-result-rail{display:grid;gap:var(--space-s);}
-.ss-result-rail>.ss-export-offer{min-width:0;}
+.ss-result-rail>.ss-export-offer,.ss-result-rail>.ss-result-offer{min-width:0;}
 @media (min-width:900px){
   .ss-face-tool .ss-tool-body[data-split]{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start;}
   .ss-face-tool .ss-tool-body[data-split]>.ss-tool-part:first-child{order:2;}
@@ -97,12 +97,12 @@ select[data-flash]{animation:select-ring 1.2s ease-out;}
   /* the export-moment offer card keeps to the rail: title, action and terms on
      the left, bullets and the free-line on the right, so the loop fits one
      900px screen */
-  .ss-export-offer>section{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);}
-  .ss-export-offer>section>:nth-child(1){grid-area:1/1;}
-  .ss-export-offer>section>:nth-child(2){grid-area:1/2/3/3;}
-  .ss-export-offer>section>:nth-child(3){grid-area:2/1;}
-  .ss-export-offer>section>:nth-child(4){grid-area:3/1;}
-  .ss-export-offer>section>:nth-child(5){grid-area:3/2;}
+  .ss-export-offer>section,.ss-result-offer>section{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);}
+  .ss-export-offer>section>:nth-child(1),.ss-result-offer>section>:nth-child(1){grid-area:1/1;}
+  .ss-export-offer>section>:nth-child(2),.ss-result-offer>section>:nth-child(2){grid-area:1/2/3/3;}
+  .ss-export-offer>section>:nth-child(3),.ss-result-offer>section>:nth-child(3){grid-area:2/1;}
+  .ss-export-offer>section>:nth-child(4),.ss-result-offer>section>:nth-child(4){grid-area:3/1;}
+  .ss-export-offer>section>:nth-child(5),.ss-result-offer>section>:nth-child(5){grid-area:3/2;}
 }
 
 /* the viewport (the result half) */

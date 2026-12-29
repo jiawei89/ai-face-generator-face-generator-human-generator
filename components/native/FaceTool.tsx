@@ -476,6 +476,31 @@ export function FaceTool({
     </div>
   );
 
+  // The result-moment paywall (design.moments moment="result"): the upgrade is
+  // offered the moment the face is on screen, while the value is fresh. It
+  // reuses the export offer's copy verbatim — no new numbers, reviews or
+  // countdowns — and keeps its own moment, so the registry holds it alongside
+  // the export card instead of displacing it.
+  const resultOffer = (
+    <div className="ss-result-offer">
+      <PaywallMoments>
+        <OfferCard
+          moment="result"
+          offer={{
+            id: "pro-intro",
+            tierId: "pro",
+            button: ui.exportOfferButton,
+            terms: ui.exportOfferTerms,
+            href: "/api/pay/checkout?plan=pro",
+          }}
+          title={ui.exportOfferTitle}
+          bullets={ui.exportOfferBullets}
+          workaround={ui.exportOfferWorkaround}
+        />
+      </PaywallMoments>
+    </div>
+  );
+
   return (
     <div
       className="ss-face-tool-root"
@@ -496,7 +521,12 @@ export function FaceTool({
         result={
           <div className="ss-result-rail">
             {viewport}
-            {state === "result" && result ? exportOffer : null}
+            {state === "result" && result ? (
+              <>
+                {resultOffer}
+                {exportOffer}
+              </>
+            ) : null}
           </div>
         }
         options={options}
