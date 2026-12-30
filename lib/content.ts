@@ -74,6 +74,10 @@ export type PageContent = {
   updatedISO?: string;
   h1: string;
   heroText: string;
+  // One short line of tool guidance placed directly after the H1. HeroTool has
+  // no slot of its own, so a native page that sets it renders the line itself
+  // (as .ss-tool-hint) above the tool's children.
+  toolHint?: string;
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];

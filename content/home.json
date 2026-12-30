@@ -41,7 +41,7 @@
       "title": "Random face generator"
     },
     {
-      "body": "The whole generation runs on your device. Nothing is uploaded and nothing reaches a server, and the face you download exists only where you made it.",
+      "body": "The whole generation runs on your device. Nothing is uploaded and nothing reaches a server, and the face you download exists only where you made it. For the model behind it, read [how ai face generators work](/how-ai-face-generation-works/).",
       "id": "how-it-works",
       "steps": [
         {
