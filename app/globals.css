@@ -201,3 +201,14 @@
    hero's token instead. */
 main > :is(.ss-hero, .ss-section) + .ss-updated + .ss-section:not(.ss-band) { padding-block-start: 0; }
 main > .ss-hero:not(.ss-band) + .ss-section:not(.ss-band) { padding-block-start: 0; }
+
+/* The one-line tool hint a page may carry directly after the H1 (HeroTool has
+   no slot for it; the page renders it above the tool). It sits on the reading
+   measure in quiet text, so it never competes with the tool's first screen. */
+.ss-tool-hint {
+  max-inline-size: 68ch;
+  margin-block: 0 var(--ss-related);
+  margin-inline: auto;
+  text-align: center;
+  color: var(--text-muted);
+}

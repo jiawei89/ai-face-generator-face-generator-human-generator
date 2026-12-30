@@ -5,6 +5,7 @@
   "updatedISO": "2026-12-26",
   "h1": "AI Human Generator – Free, Realistic Human Faces",
   "heroText": "You want a realistic human face you can use right away, without copyright worries or likeness risk — and you want it from the browser, free, with no account. That is exactly what the generator on this page produces. One thing to know before you scroll: it does not convert your photo into a face. It synthesizes a photorealistic face from scratch, from a random seed and the parameters you choose. Set the gender, age and expression below, generate, and download a watermark-free PNG.",
+  "toolHint": "Set gender, age, expression, glasses and hair in the generator and download a free, watermark-free 512px PNG — no login.",
   "ctas": [
     {
       "label": "See how the model builds a face",
@@ -75,6 +76,53 @@
       "id": "not-for",
       "title": "Who this page is not for",
       "body": "If you came here to turn your own photo into a human face, or to recreate a specific real person's face from a picture, this generator cannot help you — it takes no photo input and does not imitate individuals, as explained above. If you simply need a plausible, unattributable human face for design, development or test data, everything you need is on this page. Curious how a random number becomes a photorealistic portrait in the first place? [The guide on how AI face generation works](/how-ai-face-generation-works/) walks through the whole pipeline, seed to download. And if parameters are more control than you need, the one-click [random face generator](/random-face-generator/) skips the settings entirely and hands you a face in a single tap."
+    },
+    {
+      "id": "free-no-login",
+      "title": "What you get without logging in: a record of one free generation",
+      "body": "Here is one free run on this page, recorded start to finish with nothing left out. We opened the page in an ordinary browser, set the controls to Female, Young and Smiling, and pressed Generate. The first press spent most of its time on a one-off step: the face model, about 130 MB, downloaded once while a progress bar named the stage. The portrait itself was then drawn on the machine's own hardware and appeared with its seed printed underneath it. The download button handed over a 512px PNG with no watermark on it. No email, no account, no upload happened at any point — the model stays in your browser after it loads, so every render after the first skips the download entirely. That is the whole deal: an AI human generator free of accounts, uploads and watermarks — a human generator online that runs in your browser and hands over the file."
+    },
+    {
+      "id": "face-to-full-body",
+      "title": "From face to full body: three steps to a complete person (follow along)",
+      "body": "Searches for an AI person generator usually want a whole character, not just a head. The honest split is this: this tool draws the hard half — the face — and hands you the file; you compose the body around it. Two of the three steps happen right here on the page.",
+      "items": [
+        {
+          "title": "Generate the face",
+          "body": "Set gender, age and expression in the generator above and render until a portrait fits your character. Every result shows its seed, so the one you pick can be rebuilt or tuned later."
+        },
+        {
+          "title": "Download the watermark-free PNG",
+          "body": "One click saves the 512px PNG to your device, free, and it drops straight into any editor that takes an image."
+        },
+        {
+          "title": "Compose the person around it",
+          "body": "Place the face on a body illustration, a character sheet or a mockup figure in your own design tool, and join hair, neck and clothing so head and body read as one. The finished person keeps the face's key property: it points to no real human."
+        }
+      ]
+    },
+    {
+      "id": "same-seed-tuning",
+      "title": "Fine-tune the same person with the same seed",
+      "body": "Every face this page draws is pinned to its seed — the number shown under the result. The same seed with the same settings rebuilds the identical portrait, on any device, which is what makes a generated person editable instead of a one-off. A concrete one you can reproduce in [the generator above](#generator): open More options, type 2026 into the seed field, set Female, Young and Smiling, and render. You get one fixed portrait — the same one every visitor with those settings gets. Now change a single control and render again with the seed held still: the same underlying person comes back with exactly that one trait moved. Glasses on, hair long, expression sad — each is a small, reversible edit to a person you can rebuild on demand."
+    },
+    {
+      "id": "questions",
+      "title": "Common questions: full body, signing in, commercial use",
+      "items": [
+        {
+          "title": "Does it produce full-body images?",
+          "body": "No — faces only. The model was built for portraits and this page keeps that boundary instead of over-claiming. For a whole figure, take the three steps above: generate the face here, compose the body in your own editor."
+        },
+        {
+          "title": "Do I need an account to use it?",
+          "body": "No. It is a free AI human generator — no login anywhere in the flow: no sign-in, no email, no watermark, and the download button never asks you to pay or sign up."
+        },
+        {
+          "title": "Can I use the faces commercially?",
+          "body": "Yes. Each face corresponds to no real person, so there is no likeness to license and no owner to clear. The FAQ below covers this in more detail."
+        }
+      ]
     },
     {
       "id": "generate",

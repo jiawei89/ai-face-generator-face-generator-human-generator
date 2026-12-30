@@ -63,6 +63,8 @@ export default function AiImageToHumanGeneratorPage({ route, content, config }: 
             nothing else above it; the honest "not a photo converter" lede sits
             under the tool (HeroTool's intro), the reading below the fold. */}
         <HeroTool id={GENERATOR_ID} title={content.h1} intro={content.heroText || undefined}>
+          {/* The page's one-line hint, right after the H1 and above the tool. */}
+          {content.toolHint ? <p className="ss-tool-hint">{content.toolHint}</p> : null}
           <FaceTool
             ui={ui}
             variant="parametric"
