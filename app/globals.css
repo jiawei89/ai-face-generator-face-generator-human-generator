@@ -212,3 +212,24 @@ main > .ss-hero:not(.ss-band) + .ss-section:not(.ss-band) { padding-block-start:
   text-align: center;
   color: var(--text-muted);
 }
+
+/* The kit narrows a tool-page section to the 64rem reading edge when its head
+   has h2 + .ss-lead, and lets "a three-step section … have just its heading
+   and list" keep the full feature width (frame.css:963–1005). That leaves a
+   heading-only trio section's three columns 38px outside the column line its
+   lead-bearing sibling trio uses. Extend the same edge — and the same heading
+   scale the narrowed variant uses — to the heading-only trio variant, so every
+   trio on the page shares one column line. */
+main > .ss-hero:has(.ss-tool) ~ .ss-section:not(.ss-band, .ss-closing) > .ss-container:not(:has(
+  .ss-cards, .ss-body[data-aside], .ss-tool, .ss-closing-action, img, video,
+  .ss-grid, .ss-sidebar, .ss-switcher, .ss-cluster, .ss-repel,
+  > .ss-body > .ss-flow > :not(p, .ss-set, .ss-figure, .ss-scroll)
+)):has(> .ss-body > .ss-flow > .ss-set > .ss-points[data-trio]):not(:has(> .ss-head > h2 + .ss-lead)) {
+  grid-column: feature;
+  inline-size: min(100%, 64rem);
+  margin-inline: auto;
+}
+main > .ss-hero:has(.ss-tool) ~ .ss-section:not(.ss-band, .ss-closing) > .ss-container:has(> .ss-body > .ss-flow > .ss-set > .ss-points[data-trio]):not(:has(> .ss-head > h2 + .ss-lead)) > .ss-head > h2 {
+  font-size: var(--step-2);
+  line-height: 1.22;
+}
