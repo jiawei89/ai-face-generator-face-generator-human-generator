@@ -88,6 +88,18 @@
   ],
   "faq":  [
    {
+     "question": "What is a random face generator?",
+     "answer": "It is a tool that creates a photorealistic face of a person who does not exist in one tap. This page runs the StyleGAN2 model entirely in your browser: one tap draws a seed and renders the face on your own device."
+   },
+   {
+     "question": "Are the random faces real people?",
+     "answer": "No. Every face is fully synthetic — drawn from a random seed by a generative model, so it belongs to no one and depicts no real person."
+   },
+   {
+     "question": "Can I download the random face?",
+     "answer": "Yes. The download is a watermark-free 512 × 512 px PNG, with no sign-up. If you need higher resolution, the paid plans sell it."
+   },
+   {
      "question": "Is the random face generator really free?",
      "answer": "Yes. The one-tap generator runs the whole render on your own machine, so an extra face costs nothing and there is no account. Each download is a 512 × 512 px PNG sized for profile pictures, avatars and mock-ups rather than print."
    },

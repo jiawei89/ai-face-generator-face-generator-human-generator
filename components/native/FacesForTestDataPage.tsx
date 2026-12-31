@@ -3,6 +3,7 @@
 // downloads, no sign-up — in the same chrome, type, palette and section
 // system as the other guides. Pure content — no tool, no sign-in, no checkout.
 import { Closing, Faq, Points, Section, inline } from "../Layout";
+import SectionTable from "./SectionTable";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -29,6 +30,7 @@ function renderSection(section: PageSection, cta: { label: string; href: string 
           items={section.items.map((item) => ({ title: item.title, text: item.body }))}
         />
       ) : null}
+      {section.table ? <SectionTable table={section.table} /> : null}
     </Section>
   );
 }

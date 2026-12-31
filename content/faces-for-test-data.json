@@ -94,6 +94,41 @@
       ]
     },
     {
+      "id": "fixture-workflow",
+      "title": "From download to fixture: naming, storing, versioning",
+      "body": "A downloaded portrait only becomes test data once it lives where your tests can find it, under a name that survives six months of churn. Because every render carries its seed, a workflow built on face images for test data gets a natural key for file names, manifests and fixture definitions — the binary itself never has to carry the identity.",
+      "items": [
+        {
+          "title": "Put the seed in the file name",
+          "body": "Name the download after its recipe — face-583142-female-adult-neutral-glasses.png rather than screenshot-2026-12-26-1403. A name like that is greppable, sorts into fixture folders cleanly, and still tells the next engineer which face images for test data run produced the file long after the original download is gone."
+        },
+        {
+          "title": "Commit the recipe, not the bytes",
+          "body": "A manifest of seeds and trait settings weighs a few dozen bytes; the portraits themselves are images you regenerate on demand. Repositories stay small, diffs stay readable, and a reviewer can approve face images for test data by reading one line — seed plus settings — instead of opening PNGs. The generator is free and runs in the browser, so rebuilding a set is a click, not a pipeline."
+        },
+        {
+          "title": "Keep one manifest per environment",
+          "body": "Staging fixtures and customer demo data serve different audiences, and reusing the same seed in both ties them together invisibly. Give each environment its own manifest and its own seeds, so the face images for test data shown in a customer demo can never surface in a colleague's integration run — or the other way round."
+        }
+      ]
+    },
+    {
+      "id": "coverage-matrix",
+      "title": "Which traits to pin, per fixture scenario",
+      "body": "Different fixture slots need different amounts of pinning. The table below maps the scenarios that come up most often to the traits worth fixing and the ones worth leaving to the draw, so each batch of face images for test data covers its slot without over-constraining the generator. Pin only what the test asserts; everything else stays on the random path, which is where the variety in a set comes from.",
+      "table": {
+        "caption": "Fixture scenarios and the traits that matter for each",
+        "columns": ["Fixture scenario", "Pin", "Leave unset"],
+        "rows": [
+          { "cells": ["Profile-card avatar", "Sex, adult age range", "Ethnicity, emotion, glasses, hair"] },
+          { "cells": ["Glasses on versus glasses off", "Seed, sex, age, emotion", "Glasses — flip it between renders"] },
+          { "cells": ["Friendly support avatar", "Emotion: smiling", "Sex, age, ethnicity, hair"] },
+          { "cells": ["A long list of distinct users", "Nothing — a fresh seed per record", "Every trait"] },
+          { "cells": ["Youth-oriented demo page", "Age: young", "Everything else"] }
+        ]
+      }
+    },
+    {
       "id": "why-not-real-photos",
       "title": "Why not real photos or stock portraits",
       "body": "The alternatives to generated faces each carry a cost that shows up exactly where test data lives: in repositories, screenshots and shared demos.",
@@ -113,9 +148,66 @@
       ]
     },
     {
+      "id": "what-faces-cannot-do",
+      "title": "Where synthetic faces stop fitting",
+      "body": "Honest limits belong next to the workflow, because a fixture that assumes more than the generator delivers fails quietly. Four boundaries matter when you source face images for test data from a synthetic model.",
+      "items": [
+        {
+          "title": "No likeness of a named person",
+          "body": "The trait controls steer broad attributes, not identities: there is no way to aim the generator at a specific individual's appearance, and no photograph goes in to be imitated. If a fixture needs a face resembling a particular actor or executive, a synthetic generator is the wrong source — use a licensed photo instead."
+        },
+        {
+          "title": "Traits bias the draw, they do not guarantee it",
+          "body": "A pinned trait shifts the distribution; it does not make every render obey. Check each portrait against what the fixture actually requires — the emotion you set, the glasses you switched on — and re-roll the ones that miss. With a fresh seed costing one click, accepting a wrong fixture is never worth it."
+        },
+        {
+          "title": "A synthetic set is not a census",
+          "body": "Random draws land across the model's range of human faces, but nothing enforces a demographic ratio. A test set that must reflect a specific population split needs its draws counted and rebalanced — generate more than you need, keep the ones that fit, record their seeds — rather than trusting randomness to deliver proportions."
+        },
+        {
+          "title": "Not evidence about anyone",
+          "body": "A synthetic portrait is a rendering, not a record: it certifies nothing about any real person's identity, age or history, and it must never appear in anything that reads as documentation, verification or forensic material."
+        }
+      ]
+    },
+    {
+      "id": "review-and-regression",
+      "title": "Fixtures in review and regression suites",
+      "body": "Test data lives longest in the places nobody watches: pull requests and regression suites. Both reward the same property the seed already provides — a face that can be named, diffed and argued about as text instead of pixels.",
+      "items": [
+        {
+          "title": "Diffs a reviewer can read",
+          "body": "A changed seed is one line in a manifest; a swapped photograph is a binary blob no reviewer can meaningfully approve. When fixtures are seeds, a pull request that refreshes avatars reads as a short list of numbers with a stated reason, and a reviewer can trace each entry back to its rendered portrait before approving it."
+        },
+        {
+          "title": "Layout tests without photo churn",
+          "body": "Suites that compare screenshots care about whether an avatar slot renders an image of the right size, not which human appears in it. Synthetic portraits keep that comparison focused on layout: a regenerated face still fills the slot at 512 px, so a pixel-diff failure points at the stylesheet rather than at a stock library quietly retiring a photo."
+        },
+        {
+          "title": "Record the seed where the failure lands",
+          "body": "When a test fails, the fastest question is which fixture produced the artefact. Print the seed into the test's log or the artefact's file name, and reproduction collapses into one line: seed, trait settings, the render that followed. That habit costs nothing while the suite is green and pays the first time it goes red."
+        }
+      ]
+    },
+    {
       "id": "free-versus-paid",
       "title": "What the free tier covers, and where paid starts",
       "body": "Everything in this guide runs on the free tier: generation happens in your browser, downloads are watermark-free PNGs, and there is no registration anywhere in the flow — nothing above asks for an account or a payment. What the paid plans on the [pricing page](/pricing/) add is aimed at volume and output size: batch downloads for building whole test sets at once, and higher-resolution exports. The exact plans, prices and allowances are on that page and change there, not here."
+    },
+    {
+      "id": "resolution-and-volume",
+      "title": "Resolution and volume: what the plans change",
+      "body": "Size and volume are the two axes the paid plans exist for. Every free download is a 512 × 512 px PNG with no watermark, and generation itself carries no cap; when a suite needs larger face images for test data, or hundreds of them a month, the plans on the [pricing page](/pricing/) price exactly that.",
+      "items": [
+        {
+          "title": "What 512 px covers",
+          "body": "A 512 × 512 px PNG covers the everyday face images for test data slots: profile cards, avatars, chat mock-ups and onboarding flows — which is what every fixture in this guide assumed. Screens at that scale render it crisply; print and hero-scale marketing art sit outside it."
+        },
+        {
+          "title": "What the plans add",
+          "body": "Pro downloads 50 images a month at up to 2048 px, Studio 200, and the one-time Face Pack sells 20 downloads that never expire — same generator, same workflow, higher resolution and bigger monthly download allowances. The comparison table on the [pricing page](/pricing/) holds the current numbers."
+        }
+      ]
     },
     {
       "id": "start-generating",
@@ -135,6 +227,14 @@
     {
       "question": "How do I get the same face again?",
       "answer": "Note the seed shown beside your result, then enter it in the Reuse a seed field and press Make exact — the same seed with the same trait settings rebuilds the identical face."
+    },
+    {
+      "question": "Can I generate as many faces as I want?",
+      "answer": "Generation on the free tier has no cap: every render happens in your browser and every download is a 512 px watermark-free PNG. Paid plans enter the picture for higher-resolution exports and monthly download allowances, not for basic generation."
+    },
+    {
+      "question": "Will the same seed draw the same face for a teammate?",
+      "answer": "Yes. The seed plus the trait settings is the complete recipe: anyone who enters that seed with those settings rebuilds the identical portrait on their own machine, with nothing sent anywhere — which is why a manifest of seeds works as a shared definition for face images for test data across a team."
     },
     {
       "question": "What resolution do I get?",
