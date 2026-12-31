@@ -75,7 +75,25 @@
     {
       "id": "not-for",
       "title": "Who this page is not for",
-      "body": "If you came here to turn your own photo into a human face, or to recreate a specific real person's face from a picture, this generator cannot help you — it takes no photo input and does not imitate individuals, as explained above. If you simply need a plausible, unattributable human face for design, development or test data, everything you need is on this page. Curious how a random number becomes a photorealistic portrait in the first place? [The guide on how AI face generation works](/how-ai-face-generation-works/) walks through the whole pipeline, seed to download. And if parameters are more control than you need, the one-click [random face generator](/random-face-generator/) skips the settings entirely and hands you a face in a single tap."
+      "body": "Whether this page helps depends on one thing: the face you need must come from a seed and parameters, never from a picture. Where that leaves each reason for arriving:",
+      "items": [
+        {
+          "title": "Turn your own photo into a human face",
+          "body": "This generator cannot help you. It takes no photo input and does not imitate individuals, as explained above — a number goes in, never an image."
+        },
+        {
+          "title": "Recreate a specific real person's face from a picture",
+          "body": "Out of scope for the same reason: the model never imitates individuals, so no picture of a person becomes their likeness here."
+        },
+        {
+          "title": "Get a plausible, unattributable face for design, development or test data",
+          "body": "You are in the right place — everything you need is on this page."
+        },
+        {
+          "title": "Curious how a random number becomes a portrait, or want it in one tap?",
+          "body": "[The guide on how AI face generation works](/how-ai-face-generation-works/) walks through the whole pipeline, seed to download. And if parameters are more control than you need, the one-click [random face generator](/random-face-generator/) skips the settings entirely and hands you a face in a single tap."
+        }
+      ]
     },
     {
       "id": "free-no-login",
@@ -120,7 +138,7 @@
         },
         {
           "title": "Can I use the faces commercially?",
-          "body": "Yes. Each face corresponds to no real person, so there is no likeness to license and no owner to clear. The FAQ below covers this in more detail."
+          "body": "Yes. A typical use: drop the PNG into a client mockup, an app's avatar slot or a test dataset and ship it — the seed printed under the face documents how it was made. The FAQ below covers commercial use in more detail."
         }
       ]
     },
