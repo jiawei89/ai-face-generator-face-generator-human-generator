@@ -16,6 +16,8 @@ import AiImageToHumanGeneratorPage from "./AiImageToHumanGeneratorPage";
 import FacesForTestDataPage from "./FacesForTestDataPage";
 import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
+import AiHumanGeneratorPage from "./AiHumanGeneratorPage";
+import AiFaceGeneratorFromPhotoPage from "./AiFaceGeneratorFromPhotoPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -40,5 +42,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/faces-for-test-data/": FacesForTestDataPage,
   "/refund/": RefundPage,
   "/terms/": TermsPage,
+  "/ai-human-generator/": AiHumanGeneratorPage,
+  "/ai-face-generator-from-photo/": AiFaceGeneratorFromPhotoPage,
 };
 
