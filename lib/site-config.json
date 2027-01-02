@@ -282,6 +282,28 @@
       "navLabel": "Faces for Test Data",
       "lastModified": "2026-12-26",
       "canonical": "/faces-for-test-data/"
+    },
+    {
+      "path": "/ai-human-generator/",
+      "contentKey": "ai-human-generator",
+      "role": "tool_adjacent",
+      "title": "AI Human Generator – Create a Person Who Doesn't Exist, Free",
+      "description": "A free AI human generator that runs in your browser: create a person who doesn't exist, portrait first, with a clear route to a full body. No login, no watermark.",
+      "index": true,
+      "navLabel": "AI Human Generator",
+      "lastModified": "2027-01-02",
+      "canonical": "/ai-human-generator/"
+    },
+    {
+      "path": "/ai-face-generator-from-photo/",
+      "contentKey": "ai-face-generator-from-photo",
+      "role": "guide",
+      "title": "AI Face Generator from Photo: Can It Be Done, How, and Is It Free?",
+      "description": "Can an AI face generator work from a photo? Yes — with a route that needs no upload. How photo-guided face generation works in your browser, free, no login, watermark-free download.",
+      "index": true,
+      "navLabel": "Face from Photo",
+      "lastModified": "2027-01-02",
+      "canonical": "/ai-face-generator-from-photo/"
     }
   ],
   "nav": [
@@ -300,6 +322,14 @@
     {
       "label": "Image to Human",
       "href": "/ai-image-to-human-generator/"
+    },
+    {
+      "label": "AI Human Generator",
+      "href": "/ai-human-generator/"
+    },
+    {
+      "label": "Face from Photo",
+      "href": "/ai-face-generator-from-photo/"
     },
     {
       "label": "How It Works",
